@@ -573,7 +573,41 @@ function fullFooter(src,onlyDisc){
     x.font=d.font;x.fillStyle=d.col;x.textBaseline="alphabetic";x.textAlign="center";
     d.lines.forEach((L,i)=>x.fillText(L.t,W/2,d.y+i*d.lh+d.fs*.95));
   }
-  return{canvas:c,W,H,fx,hasDisc:!!d};
+  return{canvas:c,W,H,fx,fw,hasDisc:!!d,disc:d};
+}
+/* Disclaimer do rodapé completo como texto editável (+ pílula escura, se ligada) */
+function fullFooterDiscPsd(FF,dx,dy){
+  const d=FF.disc;if(!d)return[];const W=FF.W,out=[];
+  if(d.shaded){const a=state.siteShade.a,bh=d.dh+2*d.py,bx=W/2-d.tw/2-d.px,by=d.y-d.py,bw=d.tw+2*d.px;
+    const x=Math.floor(bx),y=Math.floor(by),c=document.createElement("canvas");c.width=Math.ceil(bx+bw)-x;c.height=Math.ceil(by+bh)-y;
+    const g=c.getContext("2d");g.translate(-x,-y);g.fillStyle=`rgba(0,0,0,${a})`;rr(g,bx,by,bw,bh,Math.min(bh/2,d.fs*.9));g.fill();
+    out.push({name:"Fundo do disclaimer",left:x+dx,top:y+dy,canvas:c});}
+  const DS=state.disc||DEFAULT_DISC;
+  out.push(psdTextLayer({name:"Disclaimer",kind:"box",x:W/2-FF.fw/2-1,y:d.y+d.fs*(.95-PS_ASC),w:FF.fw+2,h:d.dh+d.lh,lh:d.lh,align:"center",
+    runs:discRuns(DS,d.fs,d.col),box:{x:W/2-d.tw/2-4,y:d.y-4,w:d.tw+8,h:d.dh+8},
+    draw:ctx=>{ctx.font=d.font;ctx.fillStyle=d.col;ctx.textBaseline="alphabetic";ctx.textAlign="center";
+      d.lines.forEach((L,i)=>ctx.fillText(L.t,W/2,d.y+i*d.lh+d.fs*.95));}},dx,dy));
+  return out;
+}
+/* Rodapé em camadas para o PSD: fundo, linhas e logos como imagem;
+   títulos como texto editável. (ox, oy) = posição no documento; sc = escala. */
+function footerPsdKids(L,ox,oy,sc){
+  const S=L.S,kids=[];
+  const ras=(name,e)=>{const x=Math.floor(e.x*sc),y=Math.floor(e.y*sc),w=Math.max(1,Math.ceil((e.x+e.w)*sc)-x),h=Math.max(1,Math.ceil((e.y+e.h)*sc)-y);
+    const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.translate(-x,-y);g.scale(sc,sc);fDrawEl(g,e,S);
+    return{name,left:ox+x,top:oy+y,canvas:c};};
+  kids.push(ras("Fundo",{type:"bg",x:0,y:0,w:L.W,h:L.H}));
+  L.els.filter(e=>e.type==="line").forEach((e,i)=>kids.push(ras("Linha "+(i+1),e)));
+  L.els.filter(e=>e.type==="logo"&&e.img).forEach(e=>kids.push(ras(e.name,e)));
+  L.els.filter(e=>e.type==="text").forEach(e=>{
+    const fs=e.size*sc,multi=e.lines&&e.lines.length>1,lh=(multi?e.lh:e.h)*sc;
+    const font=`${S.titleWeight} ${fs}px ${FONT}`;const mid=(multi?e.y+e.lh/2:e.y+e.h/2)*sc;
+    const t=multi?e.lines.join("\n"):e.text;const bx=(e.align==="center"?e.x-e.w/2:e.x)*sc;
+    kids.push(psdTextLayer({name:"Título – "+e.text,kind:"point",x:e.x*sc,y:baselineFrom(font,fs,mid,"middle"),align:e.align==="center"?"center":"left",
+      lh:multi?lh:0,track:S.upper?80:0,runs:[{t,w:S.titleWeight,fs,color:S.titleColor}],
+      box:{x:bx-4,y:e.y*sc-2,w:e.w*sc+8,h:e.h*sc+4},draw:g=>{g.scale(sc,sc);fDrawEl(g,e,S);}},ox,oy));
+  });
+  return kids;
 }
 function ftVPos(L){const m=Math.min(state.footer.settings.vMargin,VH-L.H);return{x:Math.round((VW-L.W)/2),y:VH-L.H-m};}
 function ftRender(){
@@ -609,16 +643,10 @@ function wireFooterTab(){
   $("ftPsdBtn").addEventListener("click",()=>busy($("ftPsdBtn"),"Gerando PSD…",async()=>{
     const [ag,JSZip]=await Promise.all([loadScript(AGPSD_URL,"agPsd"),loadScript(JSZIP_URL,"JSZip")]);
     await fontsReady();footerDirty=true;const L=footerLayout();if(!L)return;const S=L.S;
-    const layer=(name,e,bx,dx,dy)=>{const x=Math.floor(bx.x),y=Math.floor(bx.y),w=Math.max(1,Math.ceil(bx.x+bx.w)-x),h=Math.max(1,Math.ceil(bx.y+bx.h)-y);
-      const c=document.createElement("canvas");c.width=w;c.height=h;fDrawEl(c.getContext("2d"),e,S,x,y);return{name,left:x+dx,top:y+dy,canvas:c};};
-    const kidsAt=(dx,dy)=>{const kids=[layer("Fundo",{type:"bg",x:0,y:0,w:L.W,h:L.H},{x:0,y:0,w:L.W,h:L.H},dx,dy)];
-      L.els.filter(e=>e.type==="line").forEach((e,i)=>kids.push(layer("Linha "+(i+1),e,e,dx,dy)));
-      L.els.filter(e=>e.type==="text").forEach(e=>{const bx={x:(e.align==="center"?e.x-e.w/2:e.x)-4,y:e.y-2,w:e.w+8,h:e.h+4};kids.push(layer("Título – "+e.text,e,bx,dx,dy));});
-      L.els.filter(e=>e.type==="logo"&&e.img).forEach(e=>kids.push(layer(e.name,e,e,dx,dy)));return kids;};
     const ab=r=>({rect:r,guideIndices:[],presetName:"Custom",color:{r:255,g:255,b:255},backgroundType:3});
-    /* Prancheta = rodapé + disclaimer (camada própria) */
-    const FF=fullFooter(fCanvas(L)),DO=FF.hasDisc?fullFooter(fCanvas(L),true):null;
-    const withDisc=(dx,dy)=>{const k=kidsAt(dx+FF.fx,dy);if(DO)k.push({name:"Disclaimer",left:dx,top:dy,canvas:DO.canvas});return k;};
+    /* Prancheta = rodapé + disclaimer (texto editável, camada própria) */
+    const FF=fullFooter(fCanvas(L));
+    const withDisc=(dx,dy)=>[...footerPsdKids(L,dx+FF.fx,dy,1),...fullFooterDiscPsd(FF,dx,dy)];
     const ax=FF.W+200,vp=ftVPos(FF),PW=ax+VW,PH=Math.max(FF.H,VH);
     const comp=document.createElement("canvas");comp.width=PW;comp.height=PH;const cc=comp.getContext("2d");cc.drawImage(FF.canvas,0,0);const vert=ftVertical(L);cc.drawImage(vert,ax,0);
     const psd={width:PW,height:PH,canvas:comp,children:[
@@ -967,10 +995,64 @@ function drawMarked(ctx,t,cx,cy,fs,col){
     if(p.m){x+=fs*.04;ctx.fillText(p.t,x,cy-fs*.28);}else ctx.fillText(p.t,x,cy);
     x+=ctx.measureText(p.t).width;});
 }
+/* =========================================================
+   Textos editáveis no PSD
+   ---------------------------------------------------------
+   Cada texto das artes é descrito por um “spec” (posição, tamanho, peso,
+   cor, alinhamento e trechos em negrito). O mesmo spec:
+   - desenha o texto no canvas (prévia, PNG e pixels da camada do PSD);
+   - vira uma camada de texto do Photoshop, editável.
+   O PSD abre com os pixels idênticos aos do PNG; ao editar, o Photoshop
+   redesenha com a fonte Montserrat instalada no computador.
+   Ao gerar o PSD, PSD_SPLIT separa formas (pílula, botão) dos textos.
+   ========================================================= */
+let PSD_SPLIT=false;
+const PS_FONTS={"300":"Light","400":"Regular","500":"Medium","600":"SemiBold","700":"Bold","800":"ExtraBold","900":"Black"};
+function psFont(w,it){const n=PS_FONTS[String(w)]||"Regular";return"Montserrat-"+(it?(n==="Regular"?"Italic":n+"Italic"):n);}
+function psColor(c){const [r,g,b]=hexRgb(c);return{r,g,b};}
+/* Linha de base a partir do topo ou do meio da linha (como o canvas mede) */
+function fontAsc(font){mctx.font=font;const m=mctx.measureText("Hg");return[m.fontBoundingBoxAscent||0,m.fontBoundingBoxDescent||0];}
+function baselineFrom(font,fs,y,mode){const [a,d]=fontAsc(font);if(!a)return mode==="top"?y+fs*.97:y+fs*.36;return mode==="top"?y+a:y+(a-d)/2;}
+/* Primeira linha de um bloco: o Photoshop põe a linha de base a 0,968 em do topo da caixa (ascendente da Montserrat) */
+const PS_ASC=.968;
+/* spec → dados de texto do ag-psd (dx, dy: deslocamento da prancheta no documento) */
+function psdText(sp,dx,dy){
+  let text="";const runs=[];
+  const st=r=>({font:{name:psFont(r.w,r.it)},fontSize:r.fs,fillColor:psColor(r.color),autoLeading:!sp.lh,...(sp.lh?{leading:sp.lh}:{}),
+    tracking:sp.track||0,autoKerning:true,baselineShift:r.shift||0,fauxBold:false,fauxItalic:false});
+  sp.runs.forEach(r=>{if(!r.t)return;text+=r.t;runs.push({length:r.t.length,style:st(r)});});
+  if(!runs.length)return null;
+  const just=sp.align==="center"?"center":sp.align==="right"?"right":sp.align==="justify"?"justify-left":"left";
+  const T={text,transform:[1,0,0,1,sp.x+dx,sp.y+dy],antiAlias:"smooth",style:runs[0].style,styleRuns:runs,paragraphStyle:{justification:just}};
+  if(sp.kind==="box"){T.shapeType="box";T.boxBounds=[0,0,sp.w,sp.h];}else T.shapeType="point";
+  return T;
+}
+/* Camada de texto pronta para o PSD: pixels do próprio desenho + texto editável */
+function psdTextLayer(sp,dx,dy){
+  const b=sp.box;const x=Math.floor(b.x),y=Math.floor(b.y),w=Math.max(1,Math.ceil(b.x+b.w)-x),h=Math.max(1,Math.ceil(b.y+b.h)-y);
+  const c=document.createElement("canvas");c.width=w;c.height=h;const ctx=c.getContext("2d");ctx.translate(-x,-y);ctx.save();sp.draw(ctx);ctx.restore();
+  const L={name:sp.name,left:x+dx,top:y+dy,canvas:c};const t=psdText(sp,dx,dy);if(t)L.text=t;return L;
+}
+/* Texto rico (negrito) em parágrafos, com os espaços como o canvas usa */
+function richRuns(paras,fs,color){
+  const out=[];paras.forEach((runs,pi)=>{
+    const rs=runs.map(r=>({t:r.t.replace(/\s+/g," "),b:r.b}));
+    while(rs.length&&!rs[0].t.trim()){rs.shift();}if(rs.length)rs[0].t=rs[0].t.replace(/^ +/,"");
+    while(rs.length&&!rs[rs.length-1].t.trim()){rs.pop();}if(rs.length)rs[rs.length-1].t=rs[rs.length-1].t.replace(/ +$/,"");
+    if(pi>0)out.push({t:"\n",w:400,fs,color});
+    rs.forEach(r=>out.push({t:r.t,w:r.b?700:400,fs,color}));
+  });
+  return out;
+}
+/* Disclaimer: parágrafos com os espaços normalizados (como wrapPlain) */
+function discRuns(DS,fs,color){
+  const t=String(DS.text||"").split(/\n/).map(p=>p.trim().split(/\s+/).filter(Boolean).join(" ")).join("\n").replace(/^\n+|\n+$/g,"");
+  return[{t,w:DS.weight,it:!!DS.italic,fs,color}];
+}
 function buildLayers(f,preview){
   const B=BR(),CC=C();const W=f.w,H=f.h;const light=isLight(f);
   const panelColor=light?CC.white:B.primary;const textC=light?CC.black:CC.white;
-  const Ls=[];const add=(name,el,box,draw,meta)=>Ls.push({name,el,box,draw,meta});
+  const Ls=[];const add=(name,el,box,draw,meta,ex)=>Ls.push({name,el,box,draw,meta,...ex});
   const site=f.kind==="site",circ=f.kind==="circle";
   add("Fundo",null,{x:0,y:0,w:W,h:H},ctx=>{ctx.fillStyle=site?B.ph[1]:panelColor;ctx.fillRect(0,0,W,H);});
   const A=f.img;const bgim=img(state.bg.src);
@@ -1037,12 +1119,16 @@ function buildLayers(f,preview){
           drawDocPhoto(ctx,doc,cx,cy,r);
         },{i,cx,cy,r});
         const maxw=Math.max(d+gap-8,d*1.2);const ty=cy+r+d*.055;
-        add("Nome – "+(doc.name||"Doutor "+(i+1)),"docs",{x:cx-maxw/2-4,y:ty-2,w:maxw+8,h:nfs*1.25+cfs*1.25+8},ctx=>{
-          ctx.textAlign="center";ctx.textBaseline="top";
-          const nm=fmtName(doc.name),cr=formatCRM(doc.crm);
-          const s1=fitFont(ctx,nm,700,nfs,maxw,.6);ctx.fillStyle=nameC;ctx.fillText(nm,cx,ty);
-          fitFont(ctx,cr,500,cfs,maxw,.6);ctx.fillStyle=crmC;ctx.fillText(cr,cx,ty+s1*1.18);
-        });
+        const nm=fmtName(doc.name),cr=formatCRM(doc.crm);
+        const s1=fitFont(mctx,nm,700,nfs,maxw,.6),s2=fitFont(mctx,cr,500,cfs,maxw,.6);
+        const who=doc.name||"Doutor "+(i+1);
+        const line=(name,t,w,fs,top,color)=>({name,kind:"point",x:cx,y:baselineFrom(`${w} ${fs}px ${FONT}`,fs,top,"top"),align:"center",
+          runs:[{t,w,fs,color}],box:{x:cx-maxw/2-4,y:top-2,w:maxw+8,h:fs*1.3+4},
+          draw:ctx=>{ctx.textAlign="center";ctx.textBaseline="top";ctx.font=`${w} ${fs}px ${FONT}`;ctx.fillStyle=color;ctx.fillText(t,cx,top);}});
+        const texts=[];if(nm)texts.push(line("Nome – "+who,nm,700,s1,ty,nameC));if(cr)texts.push(line("CRM – "+who,cr,500,s2,ty+s1*1.18,crmC));
+        if(texts.length)add("Nome – "+who,"docs",{x:cx-maxw/2-4,y:ty-2,w:maxw+8,h:nfs*1.25+cfs*1.25+8},ctx=>{
+          if(!PSD_SPLIT)texts.forEach(t=>{ctx.save();t.draw(ctx);ctx.restore();});
+        },undefined,{texts,textOnly:true});
       });
     }
     /* Tags */
@@ -1050,12 +1136,17 @@ function buildLayers(f,preview){
       const T=f.tag,o=O(f.id,"tag"),s=o.s;const h=T.h*s,fs=T.fs*s,padX=fs*1.15;const x=T.x+o.x,y=T.y+o.y;
       const up=t=>state.tagUpper?t.toLocaleUpperCase("pt-BR"):t;
       const t1=up(state.tagText||"");const w1=t1?markWidth(t1,fs)+2*padX:0;
-      if(t1)add("Tag – "+t1,"tag",{x,y,w:w1,h},ctx=>{ctx.fillStyle=B.tagFill;rr(ctx,x,y,w1,h,h/2);ctx.fill();
-        drawMarked(ctx,t1,x+w1/2,y+h/2+fs*.04,fs,CC.white);});
+      const tagText=(name,t,tx,tw,col)=>{const cyy=y+h/2+fs*.04;
+        return{name,kind:"point",x:tx+tw/2,y:baselineFrom(`700 ${fs}px ${FONT}`,fs,cyy,"middle"),align:"center",
+          runs:markParts(t).map(p=>p.m?{t:p.t,w:700,fs:fs*.55,shift:fs*.28,color:col}:{t:p.t,w:700,fs,color:col}),
+          box:{x:tx,y,w:tw,h},draw:ctx=>drawMarked(ctx,t,tx+tw/2,cyy,fs,col)};};
+      if(t1){const tt=tagText("Tag – texto",t1,x,w1,CC.white);
+        add("Tag – "+t1,"tag",{x,y,w:w1,h},ctx=>{ctx.fillStyle=B.tagFill;rr(ctx,x,y,w1,h,h/2);ctx.fill();
+          if(!PSD_SPLIT)tt.draw(ctx);},undefined,{texts:[tt]});}
       const t2=up((state.eventTag||"").trim());
-      if(t2){const w2=markWidth(t2,fs)+2*padX;const x2=t1?x+w1+fs*.37:x;
+      if(t2){const w2=markWidth(t2,fs)+2*padX;const x2=t1?x+w1+fs*.37:x;const tt=tagText("Tag de evento – texto",t2,x2,w2,CC.black);
         add("Tag de evento – "+t2,"tag",{x:x2,y,w:w2,h},ctx=>{ctx.fillStyle=CC.white;rr(ctx,x2,y,w2,h,h/2);ctx.fill();
-          drawMarked(ctx,t2,x2+w2/2,y+h/2+fs*.04,fs,CC.black);});}
+          if(!PSD_SPLIT)tt.draw(ctx);},undefined,{texts:[tt]});}
     }
     /* Texto da notícia (+ subtítulo) */
     if(f.head&&!isHidden(f,"head")){
@@ -1066,20 +1157,28 @@ function buildLayers(f,preview){
       /* Encolhe o texto para caber no espaço do formato */
       const M=(flow&&flow.hm)||headMetrics(f);
       const {fs,lh,sfs,slh,lines,sub,bh,hasSub,maxW}=M;y=clamp(y,f.h*.02,Math.max(f.h*.02,f.h*.98-bh));const subY=y+lines.length*lh+fs*.1;
+      /* Caixa de parágrafo: a 1ª linha de base fica em y + 0,92 fs, como no canvas */
+      const para=(name,src,ls,ty,tfs,tlh)=>({name,kind:"box",x,y:ty+tfs*(.92-PS_ASC),w:maxW+2,h:ls.length*tlh+tlh,lh:tlh,align:al,
+        runs:richRuns(parseRich(src||""),tfs,textC),box:{x:x-6,y:ty-6,w:maxW+12,h:ls.length*tlh+12},
+        draw:ctx=>drawRich(ctx,ls,x,ty,tfs,tlh,maxW,al,textC)});
+      const texts=[para("Texto da notícia",state.headline,lines,y,fs,lh)];
+      if(hasSub)texts.push(para("Subtítulo",state.subtitle,sub,subY,sfs,slh));
       add("Texto da notícia","head",{x:x-6,y:y-6,w:maxW+12,h:bh+16},ctx=>{
-        drawRich(ctx,lines,x,y,fs,lh,maxW,al,textC);
-        if(hasSub)drawRich(ctx,sub,x,subY,sfs,slh,maxW,al,textC);
-      });
+        if(!PSD_SPLIT)texts.forEach(t=>t.draw(ctx));
+      },undefined,{texts,textOnly:true});
     }
     /* Botão */
     if(f.cta&&!isHidden(f,"cta")){
       const Cb=f.ctaBox,o=O(f.id,"cta"),s=o.s;const w=Cb.w*s,h=Cb.h*s;const x=Cb.cx+o.x-w/2,y=(flow&&flow.cta!=null?flow.cta:Cb.y)+o.y;const bw=4*s;
+      const t=(state.cta||"").toLocaleUpperCase("pt-BR");const fs=fitFont(mctx,t,800,Cb.fs*s,w-44*s,.5);const cyy=y+h/2+fs*.05;
+      const tt={name:"Botão – texto",kind:"point",x:x+w/2,y:baselineFrom(`800 ${fs}px ${FONT}`,fs,cyy,"middle"),align:"center",
+        runs:[{t,w:800,fs,color:CC.black}],box:{x,y,w,h},
+        draw:ctx=>{ctx.fillStyle=CC.black;ctx.font=`800 ${fs}px ${FONT}`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(t,x+w/2,cyy);}};
       add("Botão – "+state.cta,"cta",{x:x-2,y:y-2,w:w+4,h:h+4},ctx=>{
         const g=ctx.createLinearGradient(x,0,x+w,0);g.addColorStop(0,B.ctaA);g.addColorStop(1,B.ctaB);
         ctx.fillStyle=g;rr(ctx,x,y,w,h,12*s);ctx.fill();ctx.fillStyle="#ffffff";rr(ctx,x+bw,y+bw,w-2*bw,h-2*bw,9*s);ctx.fill();
-        const t=(state.cta||"").toLocaleUpperCase("pt-BR");const fs=fitFont(ctx,t,800,Cb.fs*s,w-44*s,.5);
-        ctx.fillStyle=CC.black;ctx.font=`800 ${fs}px ${FONT}`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(t,x+w/2,y+h/2+fs*.05);
-      });
+        if(!PSD_SPLIT&&t)tt.draw(ctx);
+      },undefined,t?{texts:[tt]}:undefined);
     }
   }
   /* Rodapé (o mesmo da aba Rodapé) + disclaimer logo abaixo dele.
@@ -1095,19 +1194,21 @@ function buildLayers(f,preview){
     disc={...m,x:(F.left!=null?F.left:(f.w-m.maxW)/2)+m.od.x,y:fy+fh2+(fh2?m.gap:0)+m.od.y};
   }
   if(fc&&!isHidden(f,"foot")){const x=fx,y=fy,w=fwid,h=fh2;
-    add("Rodapé","foot",{x,y,w,h},ctx=>{ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(fc,x,y,w,h);});}
+    add("Rodapé","foot",{x,y,w,h},ctx=>{ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(fc,x,y,w,h);},
+      undefined,{foot:{x,y,w,h}});}
   /* Site e Site OBR e Hemo: fundo preto transparente só ao redor do disclaimer */
   if(disc&&site&&state.siteShade&&state.siteShade.on){const d=disc,a=state.siteShade.a;
     const tw=Math.max(...d.lines.map(L=>L.w)),px=d.fs*.9,py=d.fs*.45;
     const bx=d.x+(d.maxW-tw)/2-px,by=d.y-py,bw=tw+2*px,bh=d.dh+2*py;
     add("Fundo do disclaimer","disc",{x:bx,y:by,w:bw,h:bh},ctx=>{ctx.fillStyle=`rgba(0,0,0,${a})`;rr(ctx,bx,by,bw,bh,Math.min(bh/2,d.fs*.9));ctx.fill();});}
   if(disc){const d=disc;
-    add("Disclaimer","disc",{x:d.x-4,y:d.y-4,w:d.maxW+8,h:d.dh+8},ctx=>{
-      ctx.font=d.font;ctx.fillStyle=d.col;ctx.textBaseline="alphabetic";ctx.textAlign="left";
-      d.lines.forEach((L,i)=>{const by=d.y+i*d.lh+d.fs*.95;
-        ctx.fillText(L.t,d.x+(d.maxW-L.w)/2,by);   /* sempre centralizado */
-      });
-    });}
+    const tt={name:"Disclaimer",kind:"box",x:d.x-1,y:d.y+d.fs*(.95-PS_ASC),w:d.maxW+2,h:d.dh+d.lh,lh:d.lh,align:"center",
+      runs:discRuns(DS,d.fs,d.col),box:{x:d.x-4,y:d.y-4,w:d.maxW+8,h:d.dh+8},
+      draw:ctx=>{ctx.font=d.font;ctx.fillStyle=d.col;ctx.textBaseline="alphabetic";ctx.textAlign="left";
+        d.lines.forEach((L,i)=>{const by=d.y+i*d.lh+d.fs*.95;
+          ctx.fillText(L.t,d.x+(d.maxW-L.w)/2,by);   /* sempre centralizado */
+        });}};
+    add("Disclaimer","disc",{x:d.x-4,y:d.y-4,w:d.maxW+8,h:d.dh+8},ctx=>{if(!PSD_SPLIT)tt.draw(ctx);},undefined,{texts:[tt],textOnly:true});}
   return Ls;
 }
 /* =========================================================
@@ -2149,11 +2250,19 @@ function wireExport(){
     for(const f of list){
       const p=pos[f.id];cc.drawImage(renderFull(f),p.x,p.y);const kids=[];
       buildLayers(f,false).forEach(L=>{
-        const bx=Math.max(0,Math.floor(L.box.x)),by=Math.max(0,Math.floor(L.box.y));
-        const bx2=Math.min(f.w,Math.ceil(L.box.x+L.box.w)),by2=Math.min(f.h,Math.ceil(L.box.y+L.box.h));
-        const w=bx2-bx,h=by2-by;if(w<=0||h<=0)return;
-        const c=document.createElement("canvas");c.width=w;c.height=h;const ctx=c.getContext("2d");ctx.translate(-bx,-by);ctx.save();L.draw(ctx);ctx.restore();
-        kids.push({name:L.name,left:p.x+bx,top:p.y+by,canvas:c});
+        /* Rodapé montado no gerador: vira um grupo com os títulos editáveis */
+        const FL=L.foot&&!(state.footer.useImport&&state.footer.importSrc)?footerLayout():null;
+        if(FL){kids.push({name:"Rodapé",opened:false,children:footerPsdKids(FL,p.x+L.foot.x,p.y+L.foot.y,L.foot.w/FL.W)});return;}
+        if(!L.textOnly){
+          const bx=Math.max(0,Math.floor(L.box.x)),by=Math.max(0,Math.floor(L.box.y));
+          const bx2=Math.min(f.w,Math.ceil(L.box.x+L.box.w)),by2=Math.min(f.h,Math.ceil(L.box.y+L.box.h));
+          const w=bx2-bx,h=by2-by;
+          if(w>0&&h>0){const c=document.createElement("canvas");c.width=w;c.height=h;const ctx=c.getContext("2d");ctx.translate(-bx,-by);ctx.save();
+            /* PSD_SPLIT: a forma sai sem o texto, que vem logo acima como camada de texto */
+            PSD_SPLIT=true;try{L.draw(ctx);}finally{PSD_SPLIT=false;}ctx.restore();
+            kids.push({name:L.name,left:p.x+bx,top:p.y+by,canvas:c});}
+        }
+        (L.texts||[]).forEach(sp=>kids.push(psdTextLayer(sp,p.x,p.y)));
       });
       children.push({name:f.name+" "+f.w+"×"+f.h,opened:false,artboard:{rect:{top:p.y,left:p.x,bottom:p.y+f.h,right:p.x+f.w},guideIndices:[],presetName:"Custom",color:{r:255,g:255,b:255},backgroundType:1},children:kids});
     }
