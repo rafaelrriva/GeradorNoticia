@@ -395,10 +395,11 @@ details.acc:not([open]){gap:0}
 
 /* Importar notícia (.docx) */
 .docimp{border:1.5px dashed var(--brand-2);background:var(--brand-soft)}
-.docimp.over{border-color:var(--brand);background:#fff}
+.docimp.over{border-color:var(--brand);background:var(--surface)}
 .docimp-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .docimp-lang{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
-.docimp-lang select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);font:inherit;font-weight:500;background:#fff}
+.docimp-lang select{width:auto;padding:6px 8px;border-radius:8px;border:1.5px solid var(--brand);font:inherit;font-weight:600;background:var(--surface);color:var(--ink)}
+.docimp-lang select option{background:var(--surface);color:var(--ink)}
 
 /* =========================================================
    Importar rodapé (importar-rodape.js)
