@@ -1647,7 +1647,10 @@ function renderSideThumbs(){document.querySelectorAll(".doc .ph").forEach(c=>{if
 /* Texto rico */
 function wireRte(el,key){
   el.addEventListener("input",()=>{state[key]=richToHtml(parseRichNode(el));scheduleAll();save();});
-  el.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==="b"){e.preventDefault();document.execCommand("bold");state[key]=richToHtml(parseRichNode(el));scheduleAll();save();}});
+  el.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();
+    if(k==="b"){e.preventDefault();document.execCommand("bold");state[key]=richToHtml(parseRichNode(el));scheduleAll();save();}
+    /* Ctrl + R → ® (como nos campos de tag), em vez de recarregar a página */
+    else if(k==="r"&&!e.shiftKey){e.preventDefault();e.stopPropagation();document.execCommand("insertText",false,"®");state[key]=richToHtml(parseRichNode(el));scheduleAll();save();}});
   el.addEventListener("paste",e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData("text/plain");document.execCommand("insertText",false,t);});
 }
 function setRtes(){$("rte").innerHTML=richToHtml(parseRich(state.headline||""));$("rteSub").innerHTML=richEmpty(state.subtitle)?"":richToHtml(parseRich(state.subtitle||""));}
