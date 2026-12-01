@@ -17,6 +17,19 @@ dados/medicos/        fotos dos doutores (JPG 800 × 800)
 dados/rodapes/        PNG de cada rodapé salvo
 ```
 
+## Banco de dados pelo GitHub (chave de API)
+
+No site publicado (GitHub Pages), o banco (doutores, logos, cores, sombra e rodapés salvos) é editado com uma chave do GitHub, como no Gerador de rodapé:
+
+1. No GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. **Repository access → Only select repositories** → marque este repositório.
+3. **Repository permissions → Contents → Read and write**.
+4. No gerador, clique em **Conectar GitHub** (no topo ou na aba Banco de dados), cole a chave e conecte.
+
+Cada alteração vira **um commit** com as imagens e o `dados/banco.json` / `logos/logos.json` atualizados, e aparece para todos em 1 a 2 minutos. A chave fica só no navegador de quem conectou (marque “Lembrar neste navegador” para não precisar colar de novo); **Desconectar GitHub** apaga a chave. Nunca coloque a chave nos arquivos do site.
+
+Dentro do artefato do Claude o GitHub fica bloqueado; lá as alterações ficam no banco do próprio artefato.
+
 ## Notícias em vários idiomas
 
 Em **Conteúdo › Importar notícia (.docx)**, com o idioma em **Todos (PT, EN, ES)**, cada bloco “Título:/Subtítulo:” do documento vira uma versão da arte (na ordem PT, EN, ES). Os botões **PT / EN / ES** (em Conteúdo e em Gerar notícia) trocam o idioma aberto.

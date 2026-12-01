@@ -451,3 +451,10 @@ dialog.xwide{width:min(980px,96vw)}
 .hist-cur{align-self:flex-start;font-size:11px;font-weight:700;color:var(--brand);background:var(--surface);border-radius:999px;padding:2px 8px}
 .hist-act{display:flex;align-items:center;gap:6px;flex:none}
 @media(max-width:600px){.top .histbtn{margin-left:0}}
+
+/* ---------- Conexão com o GitHub ---------- */
+.adminchip .btn{font-size:12px;padding:5px 10px}
+.admhelp{font-size:13px;color:var(--muted)}
+.admhelp summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.admhelp ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.admhelp code{font-size:12px}

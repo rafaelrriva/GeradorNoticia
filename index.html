@@ -52,7 +52,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23563f99'/%3E%3Crect x='6' y='19' width='20' height='7' rx='2' fill='%23f3f3f3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=202612011430">
+<link rel="stylesheet" href="style.css?v=202612011650">
 </head>
 <body>
 <!-- ============ TOPO: título, abas e status do banco ============ -->
@@ -69,7 +69,7 @@
   <!-- Status do banco: “Somente leitura” ou a conta/repositório conectados -->
   <div class="adminchip" id="adminChip">
     <span class="dot"></span><span id="adminWho">Somente leitura</span>
-    
+    <button class="btn small" id="adminBtn" type="button" hidden>Conectar GitHub</button>
   </div>
 </header>
 
@@ -347,7 +347,7 @@
   <div class="dbbanner" id="dbBanner">
     <svg class="i" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
     <span id="dbBannerTxt"></span>
-    
+    <button class="btn small" id="dbBannerBtn" type="button" hidden>Conectar GitHub</button>
   </div>
   <div class="dbgrid">
     <div class="card" id="cardColors">
@@ -512,9 +512,33 @@
     <div class="dlg-actions"><button class="btn" id="irCancel" type="button">Cancelar</button><button class="btn primary" id="irApply" type="button" disabled>Recriar rodapé</button></div>
   </div>
 </dialog>
+<!-- ============ ÁREA DO ADMINISTRADOR (GitHub) ============
+     Conecta o site ao repositório com uma chave do GitHub (fine-grained
+     token, “Contents: Read and write” só neste repositório), como no
+     Gerador de rodapé. A chave fica guardada só neste navegador. -->
+<dialog id="admDlg">
+  <form method="dialog" class="dlg" onsubmit="return false">
+    <div class="dlg-head"><h2>Conectar o banco ao GitHub</h2><button class="ico del" id="admX" type="button" aria-label="Fechar">×</button></div>
+    <p class="note">Com a chave do GitHub, o que você incluir, editar ou excluir no banco (logos, doutores, cores, sombra e rodapés salvos) vira um commit no repositório e vale para todos que usam o gerador em 1 a 2 minutos.</p>
+    <div class="field"><label for="admRepo">Repositório</label><input class="txt" id="admRepo" placeholder="usuario/GeradorNoticia" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="admBranch">Branch</label><input class="txt" id="admBranch" placeholder="main" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="admToken">Chave do GitHub (token)</label><input class="txt" id="admToken" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"></div>
+    <label class="check"><input type="checkbox" id="admRemember" checked> Lembrar neste navegador</label>
+    <details class="admhelp"><summary>Como gerar a chave</summary>
+      <ol>
+        <li>No GitHub: <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+        <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque este repositório.</li>
+        <li>Em <b>Repository permissions</b>, mude <b>Contents</b> para <b>Read and write</b>.</li>
+        <li>Gere a chave, copie (começa com <code>github_pat_</code>) e cole aqui.</li>
+      </ol>
+    </details>
+    <p class="note" id="admNote" role="alert"></p>
+    <div class="dlg-actions"><button class="btn" id="admCancel" type="button">Cancelar</button><button class="btn primary" id="admConnect" type="button">Conectar</button></div>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <!-- Todo o comportamento da página está em script.js -->
-<script src="script.js?v=202612011430"></script>
+<script src="script.js?v=202612011650"></script>
 <script src="importar-rodape.js?v=202611301720"></script>
 <script>document.querySelectorAll(".acc > summary button").forEach(b=>b.addEventListener("click",e=>e.preventDefault()));</script>
 </body>

@@ -1762,6 +1762,7 @@ const docId=id=>String(id).replace(/[^A-Za-z0-9_\-~:@+]/g,"_").slice(0,180)||"x"
 
 /* Base + alterações = o que vale agora */
 function effective(){
+  if(ghk.on)return{logos:clone(base.logos||{grupo:[],farmaceuticas:[],templates:[]}),banco:clone(base.banco||emptyBancoJson())};
   const logos=clone(ov.logos||base.logos||{grupo:[],farmaceuticas:[],templates:[]});
   const banco=clone(base.banco||emptyBancoJson());
   if(ov.geral){if(ov.geral.cores)banco.cores=clone(ov.geral.cores);if(ov.geral.aparencia)banco.aparencia=clone(ov.geral.aparencia);}
@@ -1783,9 +1784,9 @@ async function connectStore(){
   Object.assign(cap,{db,assets,user});
   if(!db){renderAdminUI();return;}
   let can=null;try{can=user?await user.can("data.write"):null;}catch(e){}
-  gh.on=can!==false;
+  gh.on=ghk.on||can!==false;
   const timer=setTimeout(()=>{if(!ov.ready)setStatus("O banco do artefato ainda não respondeu. Mostrando a versão publicada; as alterações aparecem quando ele responder.");},10000);
-  const fail=e=>{console.error(e);clearTimeout(timer);if(e&&e.code==="revoked"){gh.on=false;renderAdminUI();}};
+  const fail=e=>{console.error(e);clearTimeout(timer);if(e&&e.code==="revoked"){gh.on=ghk.on;renderAdminUI();}};
   const ready=s=>{if(!s.metadata.fromCache&&!ov.ready){ov.ready=true;clearTimeout(timer);renderAdminUI();}};
   db.doc("config/logos").onSnapshot(s=>{const d=s.exists?s.data():null;ov.logos=d&&d.manifest?clone(d.manifest):null;ready(s);remerge();},fail);
   db.doc("config/geral").onSnapshot(s=>{ov.geral=s.exists?clone(s.data()):null;remerge();},fail);
@@ -1794,8 +1795,121 @@ async function connectStore(){
   renderAllData();
 }
 
+/* =========================================================
+   Banco no GitHub (chave de API) — igual ao Gerador de rodapé
+   ---------------------------------------------------------
+   No site publicado (GitHub Pages), quem conecta uma chave do GitHub
+   (fine-grained token com “Contents: Read and write” só neste
+   repositório) edita o banco direto no repositório:
+     1. lê logos/logos.json e dados/banco.json do repositório (versão mais nova)
+     2. aplica a mudança
+     3. cria UM commit com as imagens novas + os JSON que mudaram
+     4. o GitHub Pages republica em 1–2 minutos (até lá, as imagens novas
+        aparecem a partir da memória desta página)
+   A chave fica só neste navegador (localStorage, ou sessionStorage se
+   “Lembrar” estiver desmarcado). Nunca coloque a chave nos arquivos do site.
+   Dentro do artefato do Claude o GitHub fica bloqueado; lá vale o banco
+   do artefato (abaixo).
+   ========================================================= */
+const ADMIN_KEY="noticia-admin-v1";
+const RODAPE_KEY="rodape-admin-v1";   /* chave salva pelo Gerador de rodapé: usada só para preencher o formulário */
+const ghk={on:false,repo:"",branch:"main",token:"",login:""};
+function guessRepo(){const h=location.hostname;if(!h.endsWith(".github.io"))return"";const owner=h.split(".")[0];const first=location.pathname.split("/").filter(Boolean)[0];return owner+"/"+(first||h);}
+function loadAdmin(){let raw=null;try{raw=localStorage.getItem(ADMIN_KEY)||sessionStorage.getItem(ADMIN_KEY);}catch(e){}if(raw){try{Object.assign(ghk,JSON.parse(raw));}catch(e){}}ghk.on=false;}
+function storeAdmin(remember){const data=JSON.stringify({repo:ghk.repo,branch:ghk.branch,token:ghk.token,login:ghk.login});
+  try{localStorage.removeItem(ADMIN_KEY);sessionStorage.removeItem(ADMIN_KEY);(remember?localStorage:sessionStorage).setItem(ADMIN_KEY,data);}catch(e){}}
+function forgetAdmin(){try{localStorage.removeItem(ADMIN_KEY);sessionStorage.removeItem(ADMIN_KEY);}catch(e){}Object.assign(ghk,{on:false,token:"",login:""});}
+/* Chamada à API do GitHub com a chave */
+async function ghApi(path,opts={}){
+  const headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+ghk.token,"X-GitHub-Api-Version":"2022-11-28"};
+  if(opts.body)headers["Content-Type"]="application/json";
+  const res=await fetch("https://api.github.com"+path,{...opts,headers,cache:"no-store"});
+  if(!res.ok){const err=new Error("GitHub "+res.status);err.status=res.status;try{err.body=await res.json();}catch(e){}throw err;}
+  return res.status===204?null:res.json();
+}
+/* Diagnóstico em 4 etapas, para dizer exatamente o que corrigir:
+   chave válida → enxerga o repositório → branch existe → pode gravar
+   (cria um blob de teste, que não muda nenhum arquivo) */
+async function verifyAdmin(){
+  const why=e=>(e&&e.body&&e.body.message)?" (GitHub: “"+e.body.message+"”)":"";
+  try{const u=await ghApi("/user");ghk.login=u.login||"";}
+  catch(e){if(e.status===401)throw{msg:"Chave inválida ou expirada. Copie a chave completa (começa com github_pat_) ou gere uma nova."};if(!e.status)throw e;}
+  let r;
+  try{r=await ghApi("/repos/"+ghk.repo);}
+  catch(e){
+    if(e.status===404)throw{msg:"A chave não enxerga o repositório “"+ghk.repo+"”. Confira: (1) o nome no formato usuario/repositorio; (2) na chave, “Repository access” inclui este repositório; (3) o “Resource owner” da chave é a conta ou organização dona do repositório."};
+    if(e.status===403)throw{msg:"O GitHub bloqueou a chave neste repositório. Se ele pertence a uma organização, a chave pode estar aguardando aprovação"+why(e)+"."};
+    throw e;
+  }
+  if(r.permissions&&r.permissions.push===false)throw{msg:"Sua conta do GitHub só tem leitura neste repositório. O dono precisa adicioná-la em Settings → Collaborators."};
+  try{await ghApi("/repos/"+ghk.repo+"/git/ref/heads/"+encodeURIComponent(ghk.branch));}
+  catch(e){if(e.status===404){if(r.default_branch&&r.default_branch!==ghk.branch)ghk.branch=r.default_branch;else throw{msg:"A branch “"+ghk.branch+"” não existe neste repositório."};}else throw e;}
+  try{await ghApi("/repos/"+ghk.repo+"/git/blobs",{method:"POST",body:JSON.stringify({content:"teste",encoding:"utf-8"})});}
+  catch(e){if(e.status===403||e.status===404)throw{msg:"A chave enxerga o repositório, mas não pode gravar. No GitHub, edite a chave e mude “Contents” para “Read and write”"+why(e)+"."};throw e;}
+  ghk.on=true;gh.on=true;
+}
+/* Lê um JSON direto do repositório (sem esperar o Pages) */
+async function readRepoJson(path){
+  try{
+    const d=await ghApi("/repos/"+ghk.repo+"/contents/"+path+"?ref="+encodeURIComponent(ghk.branch));
+    const bytes=Uint8Array.from(atob(d.content.replace(/\s/g,"")),c=>c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }catch(e){if(e.status===404)return null;throw e;}
+}
+/* JSON com 2 espaços e sem quebra de linha no fim, como os arquivos do repositório
+   (assim cada commit só muda as linhas que mudaram de verdade) */
+const serializeManifest=m=>JSON.stringify(m,null,2);
+const serializeBanco=b=>JSON.stringify(b,null,2);
+/* Cria UM commit com vários arquivos (Git Data API).
+   files: [{path, base64} | {path, text} | {path, delete:true}] */
+async function commitFiles(message,files){
+  const R="/repos/"+ghk.repo+"/git";
+  const ref=await ghApi(R+"/ref/heads/"+encodeURIComponent(ghk.branch));const baseSha=ref.object.sha;
+  const bc=await ghApi(R+"/commits/"+baseSha);
+  const tree=[];
+  for(const f of files){
+    if(f.delete){tree.push({path:f.path,mode:"100644",type:"blob",sha:null});continue;}
+    const blob=await ghApi(R+"/blobs",{method:"POST",body:JSON.stringify(f.base64?{content:f.base64,encoding:"base64"}:{content:f.text,encoding:"utf-8"})});
+    tree.push({path:f.path,mode:"100644",type:"blob",sha:blob.sha});
+  }
+  const nt=await ghApi(R+"/trees",{method:"POST",body:JSON.stringify({base_tree:bc.tree.sha,tree})});
+  const commit=await ghApi(R+"/commits",{method:"POST",body:JSON.stringify({message,tree:nt.sha,parents:[baseSha]})});
+  await ghApi(R+"/refs/heads/"+encodeURIComponent(ghk.branch),{method:"PATCH",body:JSON.stringify({sha:commit.sha})});
+}
+/* Publica no GitHub. Se outra pessoa publicou ao mesmo tempo (409/422),
+   lê de novo e tenta outra vez (até 3 vezes; na última ignora apagar
+   arquivos antigos, caso já tenham sido apagados à mão). */
+async function publishGitHub(message,build){
+  for(let attempt=0;attempt<3;attempt++){
+    const [m0,b0]=await Promise.all([readRepoJson(LOGOS_PATH),readRepoJson(BANCO_PATH)]);
+    const logos=m0||{grupo:[],farmaceuticas:[],templates:[]},banco=b0||emptyBancoJson();
+    const before={l:m0?serializeManifest(m0):"",b:b0?serializeBanco(b0):""};
+    const plan=build({logos,banco})||{files:[]};
+    /* Apagar só arquivos do repositório (itens salvos antes no artefato guardam um endereço, não um caminho) */
+    const files=(plan.files||[]).filter(f=>!(f.delete&&(attempt===2||/:\/\/|\/_blob\//.test(f.path))));
+    const lt=serializeManifest(logos),bt=serializeBanco(banco);
+    if(lt!==before.l)files.push({path:LOGOS_PATH,text:lt});
+    if(bt!==before.b)files.push({path:BANCO_PATH,text:bt});
+    if(!files.length)return;
+    try{
+      await commitFiles(message,files);
+      /* Imagens novas: até o Pages republicar, vêm da memória desta página */
+      files.forEach(f=>{if(f.base64&&!pendingSrc[f.path]){const ext=f.path.split(".").pop().toLowerCase();pendingSrc[f.path]="data:"+(MIME[ext]||"image/png")+";base64,"+f.base64;}});
+      base={logos,banco};applyData(logos,banco);return;
+    }catch(e){if((e.status===409||e.status===422)&&attempt<2)continue;throw e;}
+  }
+}
+
 function ghError(e){
   if(e&&e.msg)return e.msg;
+  /* Erros da API do GitHub (têm status HTTP) */
+  if(e&&e.status){
+    if(e.status===401)return"Chave inválida ou expirada. Gere uma nova chave no GitHub.";
+    if(e.status===403)return"O GitHub recusou a gravação. Confira se a chave tem “Contents: Read and write” e se não expirou"+((e.body&&e.body.message)?" (GitHub: “"+e.body.message+"”)":"")+".";
+    if(e.status===404)return"Repositório, branch ou arquivo não encontrado. Desconecte o GitHub e conecte de novo.";
+    return"O GitHub recusou a operação (erro "+e.status+"). Tente de novo em instantes.";
+  }
+  if(ghk.on&&!(e&&e.code))return"Sem conexão com o GitHub. Verifique a internet e tente de novo.";
   const c=e&&e.code;
   if(c==="quota_exceeded")return"O banco do artefato está cheio. Exclua itens que não usa e tente de novo.";
   if(c==="not_granted"||c==="revoked"||c==="capability_disabled")return"Você não tem permissão para alterar o banco deste artefato.";
@@ -1812,6 +1926,7 @@ function b64ToBlob(b64,type){const bin=atob(b64);const u=new Uint8Array(bin.leng
    As imagens vão para o armazenamento do artefato e o JSON passa a
    guardar o endereço delas; depois só os itens que mudaram são gravados. */
 async function publish(message,build){
+  if(ghk.on){setBusy(true);try{await publishGitHub(message,build);}finally{setBusy(false);}return;}
   if(!gh.on||!cap.db)throw{msg:cap.db?"Você não tem permissão para alterar o banco deste artefato.":"Abra o gerador pelo artefato no Claude para salvar alterações no banco."};
   setBusy(true);
   try{
@@ -1849,15 +1964,16 @@ async function publish(message,build){
 function setBusy(on){document.body.classList.toggle("saving",on);renderAdminUI(on);}
 
 async function loadData(){
-  if(location.protocol==="file:"){
+  if(location.protocol==="file:"&&!ghk.on){
     setStatus("Abra o gerador pelo artefato no Claude (ou por um endereço http). Aberto como arquivo, os dados não carregam.");
     renderAllData();return;
   }
   try{
-    if(!base.logos&&!base.banco){const [m,b]=await Promise.all([readPublicJson(LOGOS_PATH),readPublicJson(BANCO_PATH)]);base={logos:m,banco:b};}
+    if(ghk.on){const [m,b]=await Promise.all([readRepoJson(LOGOS_PATH),readRepoJson(BANCO_PATH)]);base={logos:m,banco:b};}
+    else if(!base.logos&&!base.banco){const [m,b]=await Promise.all([readPublicJson(LOGOS_PATH),readPublicJson(BANCO_PATH)]);base={logos:m,banco:b};}
   }catch(e){
     console.error(e);
-    setStatus("Não foi possível ler os dados publicados (logos/logos.json ou dados/banco.json).");
+    setStatus(ghk.on?ghError(e):"Não foi possível ler os dados publicados (logos/logos.json ou dados/banco.json).");
     toast("Erro ao carregar o banco de dados.",5000);
   }
   const e=effective();applyData(e.logos,e.banco);
@@ -2196,18 +2312,49 @@ function pickLogo(sec){
 
 /* ---------- Interface do administrador ---------- */
 function setStatus(t){$("ftStatus").textContent=t;}
+/* Três situações: GitHub conectado (site publicado), banco do artefato
+   (dentro do Claude) ou somente leitura. O botão “Conectar GitHub” só
+   aparece fora do artefato, onde a API do GitHub funciona. */
 function renderAdminUI(saving){
-  const on=gh.on;
+  const on=gh.on,git=ghk.on,inArt=!!cap.db||!!(window.claude&&typeof claude.use==="function");
   $("adminChip").classList.toggle("on",on);
-  $("adminWho").textContent=saving?"Salvando…":on?"Pode editar o banco":cap.db?"Somente leitura":"Banco publicado";
+  $("adminWho").textContent=saving?(git?"Gravando no GitHub…":"Salvando…")
+    :git?(ghk.login?"@"+ghk.login+" · ":"")+ghk.repo:on?"Pode editar o banco":inArt?"Somente leitura":"Banco publicado";
+  const showBtn=git||!inArt;
+  ["adminBtn","dbBannerBtn"].forEach(id=>{$(id).hidden=!showBtn;$(id).textContent=git?"Desconectar GitHub":"Conectar GitHub";});
   $("dbBanner").classList.toggle("on",on);
-  $("dbBannerTxt").textContent=on
-    ?"Tudo o que você incluir, editar ou excluir aqui fica salvo neste artefato e aparece na hora para todos que o abrem."
-    :cap.db?"Somente leitura. Você pode usar o banco nas artes; para incluir, editar ou excluir, peça ao dono do artefato acesso de edição."
-    :"Mostrando o banco publicado. Para salvar alterações, abra o gerador pelo artefato no Claude.";
-  if(dataLoaded)setStatus(on?"Logos enviados ficam salvos no artefato, para todos.":"Logos enviados por aqui ficam só neste navegador.");
+  $("dbBannerTxt").textContent=git
+    ?"Conectado ao GitHub como "+(ghk.login?"@"+ghk.login:"administrador")+" em "+ghk.repo+". Cada alteração vira um commit e aparece para todos em 1 a 2 minutos."
+    :on?"Tudo o que você incluir, editar ou excluir aqui fica salvo neste artefato e aparece na hora para todos que o abrem."
+    :inArt?"Somente leitura. Você pode usar o banco nas artes; para incluir, editar ou excluir, peça ao dono do artefato acesso de edição."
+    :"Somente leitura. Todos podem usar o banco nas artes; para incluir, editar ou excluir, conecte a chave do GitHub.";
+  if(dataLoaded)setStatus(git?"Logos enviados são publicados no GitHub, para todos.":on?"Logos enviados ficam salvos no artefato, para todos.":"Logos enviados por aqui ficam só neste navegador.");
+}
+function openAdminDlg(){
+  /* Sem chave salva aqui: aproveita a do Gerador de rodapé (mesmo navegador), mas com este repositório */
+  let tok=ghk.token;if(!tok){try{const r=JSON.parse(localStorage.getItem(RODAPE_KEY)||sessionStorage.getItem(RODAPE_KEY)||"null");if(r&&r.token)tok=r.token;}catch(e){}}
+  $("admRepo").value=ghk.repo||guessRepo()||"rafaelrriva/GeradorNoticia";$("admBranch").value=ghk.branch||"main";$("admToken").value=tok||"";$("admNote").textContent="";
+  $("admDlg").showModal();
+}
+async function adminToggle(){
+  if(ghk.on){forgetAdmin();gh.on=false;colorDraft=lookDraft=null;base={logos:null,banco:null};renderAdminUI();await loadData();
+    toast("GitHub desconectado. A chave foi apagada deste navegador.",4000);}
+  else openAdminDlg();
 }
 function wireAdmin(){
+  $("adminBtn").addEventListener("click",adminToggle);$("dbBannerBtn").addEventListener("click",adminToggle);
+  const close=()=>$("admDlg").close();$("admCancel").addEventListener("click",close);$("admX").addEventListener("click",close);
+  $("admConnect").addEventListener("click",async()=>{
+    ghk.repo=$("admRepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\.git$/,"").replace(/\/+$/,"");
+    ghk.branch=$("admBranch").value.trim()||"main";ghk.token=$("admToken").value.trim();
+    if(!/^[^/\s]+\/[^/\s]+$/.test(ghk.repo)){$("admNote").textContent="Informe o repositório no formato usuario/repositorio.";return;}
+    if(!ghk.token){$("admNote").textContent="Cole a chave (token) do GitHub.";return;}
+    const btn=$("admConnect");btn.disabled=true;btn.textContent="Conectando…";
+    try{await verifyAdmin();storeAdmin($("admRemember").checked);close();renderAdminUI();await loadData();toast("GitHub conectado: as alterações do banco viram commits em "+ghk.repo+".",4000);}
+    catch(e){ghk.on=false;gh.on=false;renderAdminUI();
+      $("admNote").textContent=(e&&!e.status&&!e.msg&&cap.db)?"Dentro do artefato do Claude o GitHub fica bloqueado. Conecte pelo site publicado (GitHub Pages).":ghError(e);}
+    finally{btn.disabled=false;btn.textContent="Conectar";}
+  });
   $("draftPublish").addEventListener("click",publishLook);
   $("draftDiscard").addEventListener("click",()=>{colorDraft=lookDraft=null;renderColors();syncLookUI();colorsChanged();});
 }
@@ -2422,6 +2569,8 @@ async function restoreState(){
   fontsReady().then(()=>footerChanged(false,true));
   /* Chave salva? Confere em silêncio; depois lê o banco (do repositório
      com a chave, ou do site sem ela) */
+  /* Chave do GitHub salva? Confere em silêncio antes de ler o banco */
+  loadAdmin();if(ghk.token&&ghk.repo){try{await verifyAdmin();}catch(e){ghk.on=false;gh.on=false;}renderAdminUI();}
   await loadData();connectStore();
   /* Rodapé ainda sem “Realização” preenchida: usa o template da marca */
   const r=realizacao();if(!r.logos.length){r.logos=brandLogos(state.brand).map(ref=>({ref,scale:1}));footerChanged(true);}
