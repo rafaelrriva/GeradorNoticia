@@ -214,7 +214,7 @@ function freshState(){
     docs:[{id:uid(),name:"Dr. Fabio Kater",crm:"CRM: 99.002",src:null,cx:.5,cy:.42,z:1},
           {id:uid(),name:"Dr. Pedro Uson",crm:"CRM-SP: 148243",src:null,cx:.5,cy:.42,z:1}],
     off:{},customFormats:[],hiddenFormats:[],
-    footer:freshFooter()};
+    footer:freshFooter(),pid:uid(),langs:null};
 }
 let state=null;   /* criado em init(), depois que todas as declarações existem */
 let sel=null;
@@ -233,7 +233,7 @@ const IDB={p:null,
   open(){if(!this.p)this.p=new Promise((res,rej)=>{try{const r=indexedDB.open("gerador-artes",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}});return this.p;},
   async get(k){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction("kv").objectStore("kv").get(k);t.onsuccess=()=>res(t.result);t.onerror=()=>rej(t.error);});},
   async set(k,v){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}};
-let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{IDB.set("state",JSON.parse(JSON.stringify(state))).catch(()=>{});},500);}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{syncLangCur();IDB.set("state",JSON.parse(JSON.stringify(state))).catch(()=>{});histSchedule();},500);}
 
 /* =========================================================
    Biblioteca de logos (a mesma em todas as abas)
@@ -1489,7 +1489,8 @@ function renderBrands(){
       const sw=document.createElement("span");sw.style.background=v;const t=document.createElement("small");t.textContent=n+" "+v;d.append(sw,t);ic.append(d);});}
 }
 function setBrand(id){
-  state.brand=id;state.tagText=BRAND_META[id].tag;$("tagText").value=state.tagText;
+  state.brand=id;state.tagText=trTag(BRAND_META[id].tag,curLangCode());$("tagText").value=state.tagText;
+  if(state.langs)state.langs.list.forEach((l,i)=>{if(i!==state.langs.cur&&l.v)l.v.tagText=trTag(BRAND_META[id].tag,l.code);});
   realizacao().logos=brandLogos(id).map(ref=>({ref,scale:1}));
   renderBrands();footerChanged(true);
 }
@@ -2227,21 +2228,29 @@ const AGPSD_URL="https://cdn.jsdelivr.net/npm/ag-psd@30.2.0/dist/bundle.js";
 async function busy(btn,label,fn){const h=btn.innerHTML;btn.disabled=true;btn.textContent=label;try{await fn();}catch(e){console.error(e);toast("Não foi possível gerar o arquivo. Verifique a conexão e tente de novo.",4500);}finally{btn.disabled=false;btn.innerHTML=h;}}
 /* Nome do PNG = nome do layout (ex.: “Feed com CTA.png”) */
 const fmtFile=f=>(String(f.name||f.id).replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim()||f.id)+".png";
-async function downloadOne(f){await fontsReady();footerDirty=true;saveBlob(await toBlob(renderFull(f)),fmtFile(f));}
+/* Com vários idiomas, o PNG avulso leva o código do idioma aberto (ex.: “Feed PT.png”) */
+const langTag=()=>state.langs&&state.langs.list.length>1?" "+curLangCode():"";
+async function downloadOne(f){await fontsReady();footerDirty=true;saveBlob(await toBlob(renderFull(f)),fmtFile(f).replace(/\.png$/,langTag()+".png"));}
 function wireExport(){
   $("pngsBtn").addEventListener("click",()=>busy($("pngsBtn"),"Gerando PNGs…",async()=>{
     const list=visibleFormats();if(!list.length){toast("Ative ao menos um formato.");return;}
     const JSZip=await loadScript(JSZIP_URL,"JSZip");await fontsReady();footerDirty=true;
     const zip=new JSZip();const base=fileBase();
-    const used=new Set();
-    for(const f of list){let fn=fmtFile(f);for(let i=2;used.has(fn.toLowerCase());i++)fn=fmtFile(f).replace(/\.png$/," ("+i+").png");
-      used.add(fn.toLowerCase());zip.file(fn,await toBlob(renderFull(f)));}
+    /* Vários idiomas: uma pasta por idioma (PT/, EN/, ES/) */
+    await forEachLang(async L=>{
+      const dir=L?L.code+"/":"";const used=new Set();
+      for(const f of list){let fn=fmtFile(f);for(let i=2;used.has(fn.toLowerCase());i++)fn=fmtFile(f).replace(/\.png$/," ("+i+").png");
+        used.add(fn.toLowerCase());zip.file(dir+fn,await toBlob(renderFull(f)));}
+    });
     saveBlob(await zip.generateAsync({type:"blob"}),base+"-pngs.zip");
   }));
   $("psdBtn").addEventListener("click",()=>busy($("psdBtn"),"Gerando PSD…",async()=>{
     const list=visibleFormats();if(!list.length){toast("Ative ao menos um formato.");return;}
     const [ag,JSZip]=await Promise.all([loadScript(AGPSD_URL,"agPsd"),loadScript(JSZIP_URL,"JSZip")]);
     await fontsReady();footerDirty=true;
+    /* Vários idiomas: um PSD por idioma dentro do mesmo .zip */
+    const zip=new JSZip(),name=fileBase();
+    await forEachLang(async LG=>{
     const GAP=160,MAXROW=5600;const pos={};let x=0,y=0,rowH=0,PW=0;
     list.forEach(f=>{if(x>0&&x+f.w>MAXROW){x=0;y+=rowH+GAP;rowH=0;}pos[f.id]={x,y};x+=f.w+GAP;rowH=Math.max(rowH,f.h);PW=Math.max(PW,x-GAP);});
     const PH=y+rowH;
@@ -2267,8 +2276,9 @@ function wireExport(){
       children.push({name:f.name+" "+f.w+"×"+f.h,opened:false,artboard:{rect:{top:p.y,left:p.x,bottom:p.y+f.h,right:p.x+f.w},guideIndices:[],presetName:"Custom",color:{r:255,g:255,b:255},backgroundType:1},children:kids});
     }
     const bytes=ag.writePsdUint8Array({width:PW,height:PH,canvas:comp,children},{generateThumbnail:true});
+    zip.file(name+(LG?"-"+LG.code:"")+".psd",bytes);
+    });
     /* O Claude não entrega arquivos .psd soltos: o PSD vai dentro de um .zip */
-    const zip=new JSZip(),name=fileBase();zip.file(name+".psd",bytes);
     await saveBlob(await zip.generateAsync({type:"blob"}),name+"-psd.zip");
   }));
 }
@@ -2342,7 +2352,7 @@ function applyStateToUI(){
   setRtes();syncSideBg();syncLookUI();renderBrands();renderDocs();syncFtSettings();renderSwatches();
   buildFormats();buildBoards();renderFmtChips();
   footerDirty=true;renderFtTemplates();renderFtLib();renderInspector();showTab(state.tab||"content");save();
-  syncDisc();renderCpFmt();syncFlow();
+  syncDisc();renderCpFmt();syncFlow();renderLangs();
 }
 /* Disclaimer: campos ⇄ estado */
 function syncDisc(){const D=state.disc;$("discText").value=D.text;$("ftDiscText").value=D.text;$("discSize").value=D.size;$("discSizeO").textContent=D.size+" px";$("discWeight").value=D.weight;
@@ -2382,18 +2392,22 @@ function wireDisc(){
   $("idEditColors").addEventListener("click",()=>showTab("db"));
   window.addEventListener("resize",()=>{if(state.tab==="content")scheduleAll();});
 }
+/* Estado salvo (no navegador ou nas últimas notícias) → estado completo e atual */
+function normalizeState(s){
+  const d=freshState();
+  const st={...d,...s,v:5,bg:{...d.bg,...s.bg},footer:{...d.footer,...s.footer,settings:{...FDEF,...(s.footer&&s.footer.settings)}},
+    customFormats:s.customFormats||[],hiddenFormats:s.hiddenFormats||[],off:s.off||{},disc:{...DEFAULT_DISC,...(s.disc||{})},flow:{...DEFAULT_FLOW,...(s.flow||{})},footScale:s.footScale||1,headScale:s.headScale||1,siteShade:{on:false,a:.4,...(s.siteShade||{})},
+    pid:s.pid||uid(),langs:s.langs&&Array.isArray(s.langs.list)&&s.langs.list.length?s.langs:null};
+  delete st.colors;delete st.look;
+  if(s.v<5)st.tab="content";   /* nova primeira aba */
+  if(s.v<3)Object.values(st.off).forEach(a=>{if(a&&a.head)delete a.head.al;});
+  if(st.langs)st.langs.cur=clamp(st.langs.cur|0,0,st.langs.list.length-1);
+  return st;
+}
 async function restoreState(){
   try{
     const s=await IDB.get("state");
-    if(s&&s.v>=1){
-      const d=freshState();
-      state={...d,...s,v:5,bg:{...d.bg,...s.bg},footer:{...d.footer,...s.footer,settings:{...FDEF,...(s.footer&&s.footer.settings)}},
-        customFormats:s.customFormats||[],hiddenFormats:s.hiddenFormats||[],off:s.off||{},disc:{...DEFAULT_DISC,...(s.disc||{})},flow:{...DEFAULT_FLOW,...(s.flow||{})},footScale:s.footScale||1,headScale:s.headScale||1,siteShade:{on:false,a:.4,...(s.siteShade||{})}};
-      delete state.colors;delete state.look;
-      if(s.v<5)state.tab="content";   /* nova primeira aba */
-      if(s.v<3)Object.values(state.off).forEach(a=>{if(a&&a.head)delete a.head.al;});
-      return;
-    }
+    if(s&&s.v>=1){state=normalizeState(s);return;}
   }catch(e){}
   /* Primeira vez neste site: aproveita o rodapé montado no Gerador de rodapé antigo */
   try{const old=JSON.parse(localStorage.getItem("rodape-logos-v1")||"null");
@@ -2402,7 +2416,7 @@ async function restoreState(){
 (async function init(){
   state=freshState();
   loadLocalLogos();rebuildLib();buildFormats();
-  wireStatic();wireFooterTab();wireUpload();wireDocDlg();wireLogoEd();wireExport();wireAdmin();wireDisc();wireCrop();wireFlow();wireDocImport();
+  wireStatic();wireFooterTab();wireUpload();wireDocDlg();wireLogoEd();wireExport();wireAdmin();wireDisc();wireCrop();wireFlow();wireDocImport();wireHistory();
   await restoreState();
   applyStateToUI();renderAdminUI();
   fontsReady().then(()=>footerChanged(false,true));
@@ -2411,7 +2425,130 @@ async function restoreState(){
   await loadData();connectStore();
   /* Rodapé ainda sem “Realização” preenchida: usa o template da marca */
   const r=realizacao();if(!r.logos.length){r.logos=brandLogos(state.brand).map(ref=>({ref,scale:1}));footerChanged(true);}
+  histReady=true;
 })();
+
+/* =========================================================
+   Idiomas
+   ---------------------------------------------------------
+   Uma notícia importada com PT, EN e ES vira três versões da mesma arte.
+   Cada idioma guarda os próprios textos e ajustes (LANG_KEYS); marca,
+   imagem de fundo, doutores, rodapé e formatos são os mesmos para todos.
+   O idioma ativo fica no próprio estado (o resto do código não muda);
+   os outros ficam em state.langs.list[i].v. Trocar de idioma guarda o
+   ativo e carrega o escolhido.
+   ========================================================= */
+const LANG_KEYS=["tagText","eventTag","headline","subtitle","cta","disc","off","headScale","footScale","flow"];
+const LANG_INFO=[{code:"PT",label:"Português"},{code:"EN",label:"Inglês"},{code:"ES",label:"Espanhol"}];
+const pickLang=()=>Object.fromEntries(LANG_KEYS.map(k=>[k,clone(state[k])]));
+const curLangCode=()=>state&&state.langs?state.langs.list[state.langs.cur].code:"PT";
+function syncLangCur(){const L=state&&state.langs;if(L&&L.list[L.cur])L.list[L.cur].v=pickLang();}
+function setLang(i,quiet){
+  const L=state.langs;if(!L||i===L.cur||!L.list[i])return;
+  syncLangCur();L.cur=i;Object.assign(state,clone(L.list[i].v));
+  if(!quiet){sel=null;applyStateToUI();scheduleAll();}
+}
+/* Exporta cada idioma em sequência e volta ao idioma que estava aberto */
+async function forEachLang(fn){
+  const L=state.langs;if(!L||L.list.length<2){await fn(null);return;}
+  const orig=L.cur;
+  try{for(let i=0;i<L.list.length;i++){setLang(i,true);footerDirty=true;await fn(L.list[i]);}}
+  finally{setLang(orig,true);footerDirty=true;scheduleAll();}
+}
+function renderLangs(){
+  const L=state.langs,on=!!(L&&L.list.length>1);
+  document.querySelectorAll("[data-langwrap]").forEach(w=>w.hidden=!on);
+  document.querySelectorAll("[data-langs]").forEach(g=>{g.textContent="";if(!on)return;
+    L.list.forEach((l,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",i===L.cur?"true":"false");
+      b.title=l.label;const c=document.createElement("b");c.textContent=l.code;b.append(c,document.createTextNode(" "+l.label));
+      b.addEventListener("click",()=>setLang(i));g.append(b);});});
+}
+/* Traduções simples dos textos padrão (tag da marca e botão) */
+const TAG_TR={"oncologia":{EN:"Oncology",ES:"Oncología"},"hematologia":{EN:"Hematology",ES:"Hematología"}};
+const CTA_TR={"assista agora":{EN:"WATCH NOW",ES:"MIRA AHORA"},"saiba mais":{EN:"LEARN MORE",ES:"MÁS INFORMACIÓN"},"leia mais":{EN:"READ MORE",ES:"LEER MÁS"},
+  "leia agora":{EN:"READ NOW",ES:"LEE AHORA"},"acesse agora":{EN:"ACCESS NOW",ES:"ACCEDE AHORA"},"acesse":{EN:"ACCESS",ES:"ACCEDE"},"inscreva-se":{EN:"SIGN UP",ES:"INSCRÍBETE"},
+  "confira":{EN:"CHECK IT OUT",ES:"DESCÚBRELO"},"assista":{EN:"WATCH",ES:"MIRA"}};
+function trFrom(map,t,code){const r=map[String(t||"").trim().toLocaleLowerCase("pt-BR")];return code!=="PT"&&r&&r[code]?r[code]:t;}
+function trTag(t,code){const r=trFrom(TAG_TR,t,code);return r;}
+function trCta(t,code){const r=trFrom(CTA_TR,t,code);return r;}
+
+/* =========================================================
+   Últimas notícias
+   ---------------------------------------------------------
+   As 5 notícias editadas por último ficam guardadas neste navegador
+   (IndexedDB, chave “history”), cada uma com todos os idiomas, imagem,
+   doutores, rodapé e ajustes. A notícia aberta é atualizada sozinha
+   alguns segundos depois de cada alteração. Importar um .docx ou
+   começar uma nova notícia abre um projeto novo; o anterior continua na lista.
+   ========================================================= */
+const HIST_MAX=5;let histT,histReady=false;
+function histTitle(s){
+  const h=String(s.headline||"").replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+  return(s.eventTag?s.eventTag+" – ":"")+(h||"Sem título");
+}
+function histThumb(){
+  const f=FORMATS.find(x=>x.id==="feed")||FORMATS[0];if(!f)return null;
+  const c=renderFull(f),t=document.createElement("canvas"),k=240/f.w;t.width=240;t.height=Math.round(f.h*k);
+  const g=t.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(c,0,0,t.width,t.height);return t.toDataURL("image/jpeg",.8);
+}
+async function histUpsert(){
+  if(!histReady||!state)return;
+  syncLangCur();const snap=clone(state);let thumb=null;try{thumb=histThumb();}catch(e){}
+  const e={pid:state.pid,title:histTitle(state),at:Date.now(),langs:state.langs?state.langs.list.map(l=>l.code):[],brand:state.brand,thumb,s:snap};
+  const list=(await IDB.get("history"))||[];
+  await IDB.set("history",[e,...list.filter(x=>x.pid!==e.pid)].slice(0,HIST_MAX));
+  if($("histDlg").open)renderHistory();
+}
+function histSchedule(){if(!histReady)return;clearTimeout(histT);histT=setTimeout(()=>histUpsert().catch(()=>{}),2500);}
+async function histFlush(){clearTimeout(histT);await histUpsert().catch(()=>{});}
+async function histOpen(pid){
+  if(pid===state.pid){$("histDlg").close();return;}
+  const list=(await IDB.get("history"))||[];const e=list.find(x=>x.pid===pid);if(!e){toast("Essa notícia não está mais na lista.");return;}
+  await histFlush();
+  state=normalizeState(clone(e.s));state.tab=state.tab==="db"||state.tab==="foot"?state.tab:"content";sel=null;
+  applyStateToUI();footerChanged(true,true);scheduleAll();save();
+  $("histDlg").close();toast("Notícia aberta: “"+e.title.slice(0,60)+"”.",3500);
+}
+/* Nova notícia: mantém marca, rodapé, disclaimer e formatos; zera texto, imagem e doutores */
+async function histNew(){
+  await histFlush();
+  const d=freshState();
+  state={...d,brand:state.brand,tagText:BRAND_META[state.brand].tag,tagUpper:state.tagUpper,cta:state.cta,footer:state.footer,disc:state.disc,flow:state.flow,
+    customFormats:state.customFormats,hiddenFormats:state.hiddenFormats,siteShade:state.siteShade,zoom:state.zoom,cpFmt:state.cpFmt,
+    headline:"",subtitle:"",eventTag:"",docs:[],tab:"content"};
+  sel=null;applyStateToUI();footerChanged(true,true);scheduleAll();save();
+  $("histDlg").close();toast("Nova notícia. A anterior continua em Últimas notícias.",3500);
+}
+async function histDelete(pid){
+  const list=(await IDB.get("history"))||[];await IDB.set("history",list.filter(x=>x.pid!==pid));renderHistory();
+}
+async function renderHistory(){
+  const box=$("histList");const list=(await IDB.get("history").catch(()=>null))||[];
+  box.textContent="";
+  if(!list.length){const p=document.createElement("p");p.className="note";p.textContent="Nenhuma notícia guardada ainda. Elas aparecem aqui conforme você edita.";box.append(p);return;}
+  list.forEach(e=>{
+    const cur=e.pid===state.pid;
+    const it=document.createElement("div");it.className="hist-item"+(cur?" cur":"");
+    const th=document.createElement("div");th.className="hist-th";
+    if(e.thumb){const im=document.createElement("img");im.src=e.thumb;im.alt="";th.append(im);}
+    const info=document.createElement("div");info.className="hist-info";
+    const t=document.createElement("b");t.textContent=e.title;
+    const m=document.createElement("small");
+    m.textContent=(BRAND_META[e.brand]?BRAND_META[e.brand].name+" · ":"")+new Date(e.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+(e.langs&&e.langs.length>1?" · "+e.langs.join(" / "):"");
+    info.append(t,m);
+    if(cur){const c=document.createElement("span");c.className="hist-cur";c.textContent="Aberta agora";info.append(c);}
+    const act=document.createElement("div");act.className="hist-act";
+    if(!cur){const o=document.createElement("button");o.type="button";o.className="btn small primary";o.textContent="Abrir";o.addEventListener("click",()=>histOpen(e.pid));act.append(o);
+      const x=document.createElement("button");x.type="button";x.className="ico del";x.setAttribute("aria-label","Tirar da lista");x.title="Tirar da lista";x.textContent="×";
+      x.addEventListener("click",()=>histDelete(e.pid));act.append(x);}
+    it.append(th,info,act);box.append(it);
+  });
+}
+function wireHistory(){
+  $("histBtn").addEventListener("click",async()=>{await histFlush();await renderHistory();$("histDlg").showModal();});
+  $("histX").addEventListener("click",()=>$("histDlg").close());
+  $("histNew").addEventListener("click",histNew);
+}
 
 /* =========================================================
    Importar notícia de um .docx
@@ -2464,21 +2601,26 @@ async function importDocx(file){
   const isTitle=t=>/^t[íi]tulo\s*[:：]/i.test(t),isSub=t=>/^subt[íi]tulo\s*[:：]/i.test(t);
   const starts=paras.map((p,i)=>isTitle(p.text)?i:-1).filter(i=>i>=0);
   if(!starts.length){note.textContent="Não encontrei “Título:” no documento. O modelo esperado tem “Título:” e “Subtítulo:”.";return;}
-  const want=+$("docImpLang").value||0,bi=Math.min(want,starts.length-1);
-  const from=starts[bi],to=bi+1<starts.length?starts[bi+1]:paras.length;
-  const block=paras.slice(from,to);
-  const title=stripLabel(block[0].text,/^t[íi]tulo/i);
-  const subP=block.find(p=>isSub(p.text));const subtitle=subP?stripLabel(subP.text,/^subt[íi]tulo/i):"";
-  const body=block.map(p=>p.text).join(" ");
+  const sel0=$("docImpLang").value,all=sel0==="all";
+  /* Cada bloco: título (tag do evento + texto da notícia) e subtítulo */
+  const blockAt=bi=>{
+    const from=starts[bi],to=bi+1<starts.length?starts[bi+1]:paras.length;
+    const block=paras.slice(from,to);
+    const title=stripLabel(block[0].text,/^t[íi]tulo/i);
+    const subP=block.find(p=>isSub(p.text));const subtitle=subP?stripLabel(subP.text,/^subt[íi]tulo/i):"";
+    /* Título: “Evento – Estudo: texto” */
+    const parts=title.split(/\s+[–—-]\s+/);
+    let ev="",head=title;
+    if(parts.length>1&&parts[0].length<=45){ev=parts[0];head=parts.slice(1).join(" – ");}
+    return{ev,headline:headlineFrom(head),subtitle:$("docImpSub").checked&&subtitle?safeTxt(subtitle):"",body:block.map(p=>p.text).join(" ")};
+  };
+  const want=all?0:(+sel0||0),bi=Math.min(want,starts.length-1);
+  const multi=all&&starts.length>1;
+  const idx=multi?starts.slice(0,LANG_INFO.length).map((_,i)=>i):[bi];
+  const blocks=idx.map(blockAt);
 
-  /* Título: “Evento – Estudo: texto” */
-  const parts=title.split(/\s+[–—-]\s+/);
-  let ev="",head=title;
-  if(parts.length>1&&parts[0].length<=45){ev=parts[0];head=parts.slice(1).join(" – ");}
-  state.eventTag=ev;$("eventTag").value=ev;
-  state.headline=headlineFrom(head);
-  state.subtitle=$("docImpSub").checked&&subtitle?safeTxt(subtitle):"";
-  setRtes();
+  /* Notícia nova: a anterior fica guardada em Últimas notícias */
+  await histFlush();state.pid=uid();
 
   /* Imagem sugerida: a primeira depois de “Sugestão de imagem” (ou a primeira do documento) */
   const sug=paras.findIndex(p=>/sugest[ãa]o de imagem/i.test(p.text));
@@ -2490,25 +2632,39 @@ async function importDocx(file){
       if(f){const ext=path.split(".").pop().toLowerCase();const blob=new Blob([await f.async("uint8array")],{type:MIME[ext]||"image/jpeg"});
         try{state.bg.src=await fileToDataUrl(blob,3600,"image/jpeg",.92);state.bg.g={cx:.5,cy:.5,z:1};state.bg.per={};syncSideBg();gotImg=true;}catch(e){console.warn(e);}}}}
 
-  /* Doutores do banco citados no texto (nome completo, sem acento e sem “Dr.”) */
+  /* Doutores do banco citados no texto de qualquer idioma (nome completo, sem acento e sem “Dr.”) */
   const plain=t=>" "+slug(t).replace(/-/g," ")+" ";
-  const hay=plain(body);
+  const hay=plain(blocks.map(b=>b.body).join(" "));
   const found=bank.doctors.filter(d=>{const n=plain(String(d.name||"").replace(/^(dra?|prof[ae]?)\.?\s+/i,"")).trim();return n.split(" ").length>=2&&hay.includes(" "+n+" ");}).slice(0,MAXDOCS);
   if(found.length)state.docs=found.map(d=>({id:uid(),dbId:d.id,syncedAt:d.updatedAt,name:d.name,crm:d.crm,src:d.src,cx:d.cx,cy:d.cy,z:d.z}));
-  renderDocs();scheduleAll();save();
+
+  /* Textos: um idioma só, ou uma versão por idioma (com os ajustes atuais como ponto de partida) */
+  const ptTag=BRAND_META[state.brand].tag,ptCta=state.langs?(state.langs.list[0].v||{}).cta||state.cta:state.cta;
+  if(multi){
+    const base=pickLang();
+    const list=blocks.map((b,i)=>{const L=LANG_INFO[i];
+      return{code:L.code,label:L.label,v:{...clone(base),eventTag:b.ev,headline:b.headline,subtitle:b.subtitle,tagText:trTag(ptTag,L.code),cta:trCta(ptCta,L.code)}};});
+    state.langs={cur:0,list};Object.assign(state,clone(list[0].v));
+  }else{
+    const b=blocks[0];state.langs=null;
+    state.eventTag=b.ev;state.headline=b.headline;state.subtitle=b.subtitle;
+  }
+  sel=null;applyStateToUI();scheduleAll();save();
 
   const langs=["português","inglês","espanhol"];
-  const msg=["Importado ("+langs[bi]+(bi!==want?", o documento não tem "+langs[want]:"")+")"];
-  msg.push(ev?"tag “"+ev+"”":"sem tag de evento");
+  const msg=[multi?"Importado em "+blocks.length+" idiomas ("+idx.map(i=>LANG_INFO[i].code).join(", ")+"): troque o idioma nos botões PT / EN / ES"
+    :"Importado ("+langs[bi]+(!all&&bi!==want?", o documento não tem "+langs[want]:"")+")"];
+  msg.push(blocks[0].ev?"tag “"+blocks[0].ev+"”":"sem tag de evento");
   msg.push(gotImg?"imagem de fundo aplicada":"sem imagem no documento");
   msg.push(found.length?"doutores: "+found.map(d=>d.name).join(", "):"nenhum doutor do banco citado no texto (os da arte foram mantidos)");
   note.textContent=msg.join(" · ")+". Revise o texto antes de exportar.";
-  toast("Notícia importada de “"+file.name+"”.",3500);
+  toast("Notícia importada de “"+file.name+"”"+(multi?" em "+blocks.length+" idiomas":"")+".",3500);
 }
 function wireDocImport(){
   const box=$("docImp"),inp=$("docImpFile");
-  try{const l=localStorage.getItem("gerador-docimp-lang");if(l!=null)$("docImpLang").value=l;$("docImpSub").checked=localStorage.getItem("gerador-docimp-sub")==="1";}catch(e){}
-  $("docImpLang").addEventListener("change",()=>{try{localStorage.setItem("gerador-docimp-lang",$("docImpLang").value);}catch(e){}});
+  /* Chave nova (…-lang2): o padrão passa a ser “Todos os idiomas” */
+  try{const l=localStorage.getItem("gerador-docimp-lang2");if(l!=null)$("docImpLang").value=l;$("docImpSub").checked=localStorage.getItem("gerador-docimp-sub")==="1";}catch(e){}
+  $("docImpLang").addEventListener("change",()=>{try{localStorage.setItem("gerador-docimp-lang2",$("docImpLang").value);}catch(e){}});
   $("docImpSub").addEventListener("change",()=>{try{localStorage.setItem("gerador-docimp-sub",$("docImpSub").checked?"1":"0");}catch(e){}});
   $("docImpBtn").addEventListener("click",()=>inp.click());
   inp.addEventListener("change",()=>{const f=inp.files[0];inp.value="";if(f)importDocx(f);});

@@ -432,3 +432,22 @@ dialog.xwide{width:min(980px,96vw)}
 .ltile .pend{position:absolute;left:4px;right:4px;bottom:4px;border:0;border-radius:6px;padding:3px 0;font-size:10.5px;font-weight:700;background:#fdf0dc;color:#8a5300;cursor:pointer}
 .ltile .pend:hover{background:#e08a00;color:#fff}
 .ltile.pending:hover .nm{opacity:0}
+
+/* ---------- Idiomas e últimas notícias ---------- */
+.langs button b{font-weight:800;letter-spacing:.02em}
+.langstep{border:1.5px solid var(--brand);background:var(--brand-soft)}
+.langstep h3{display:flex;align-items:center;gap:8px}
+.langstep .brands{align-self:flex-start;flex-wrap:wrap}
+.top .histbtn{margin-left:auto}
+.top .histbtn+.adminchip{margin-left:0}
+.hist-list{display:flex;flex-direction:column;gap:8px;max-height:min(60vh,560px);overflow:auto;margin:10px 0}
+.hist-item{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.hist-item.cur{border-color:var(--brand);background:var(--brand-soft)}
+.hist-th{width:64px;height:80px;flex:none;border-radius:8px;overflow:hidden;background:var(--board)}
+.hist-th img{width:100%;height:100%;object-fit:cover;display:block}
+.hist-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hist-info b{font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hist-info small{color:var(--muted);font-size:12px}
+.hist-cur{align-self:flex-start;font-size:11px;font-weight:700;color:var(--brand);background:var(--surface);border-radius:999px;padding:2px 8px}
+.hist-act{display:flex;align-items:center;gap:6px;flex:none}
+@media(max-width:600px){.top .histbtn{margin-left:0}}
