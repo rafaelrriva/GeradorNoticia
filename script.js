@@ -1,7 +1,8 @@
 /* =====================================================================
-   GERADOR DE ARTES — script.js (versão GitHub Pages)
+   GERADOR DE ARTES — script.js (artefato do Claude)
    ---------------------------------------------------------------------
-   Site 100% estático. O “banco de dados” é o próprio repositório:
+   Página única publicada como artefato. A BASE do banco são os
+   arquivos publicados junto com ela:
 
      logos/logos.json        lista de logos e templates
      logos/grupo/*.png       logos do grupo
@@ -10,16 +11,16 @@
                              rodapés salvos
      dados/medicos/*.jpg     fotos dos doutores
 
-   Qualquer pessoa usa o site lendo esses arquivos. Quem conecta a
-   chave do GitHub (Área do administrador) grava no repositório: cada
-   alteração vira UM commit, e o GitHub Pages republica em 1–2 minutos.
+   O que alguém inclui, edita ou exclui pelo site fica no banco do
+   próprio artefato (e as imagens novas no armazenamento dele), por
+   cima dessa base, e aparece na hora para todos que o abrem.
 
    Partes
      1. Constantes, utilidades, estado, biblioteca de logos,
         motor do rodapé e aba Rodapé
      2. Formatos, texto rico, desenho das artes, pranchetas,
         inspetor de posição e barra lateral da notícia
-     3. Conexão com o GitHub (leitura e gravação), aba Banco de dados,
+     3. Banco do artefato (leitura e gravação), aba Banco de dados,
         exportação e início
    ===================================================================== */
 
@@ -157,7 +158,22 @@ function ask({title,msg="",input=null,yes="OK"}){
   });
 }
 /* Download: link temporário (funciona em qualquer navegador) */
-function saveBlob(blob,filename){
+/* Dentro do artefato do Claude o navegador bloqueia o link de download;
+   ali o arquivo é entregue pela capacidade “downloads” (o Claude pede
+   confirmação). Fora do artefato, usa o link temporário. */
+let dlCap=null;
+const dlReady=(window.claude&&typeof claude.use==="function")?claude.use("downloads").then(d=>dlCap=d).catch(()=>null):Promise.resolve(null);
+async function saveBlob(blob,filename){
+  const d=dlCap||await dlReady;
+  if(d){
+    try{await d.save({filename,data:blob});}
+    catch(e){const c=e&&e.code;
+      if(c==="declined")return;
+      if(c==="rate_limited")toast("Já há um download aguardando confirmação. Conclua ou espere um instante e tente de novo.",5000);
+      else if(c==="host_unavailable")toast("Este app não consegue salvar arquivos. Abra o gerador no navegador ou no computador.",6000);
+      else toast("Não foi possível baixar o arquivo ("+(c||"erro")+"). Tente de novo.",5000);}
+    return;
+  }
   const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
 }
@@ -169,28 +185,10 @@ function img(src){
   let e=imgs.get(src);
   if(!e){const im=new Image();e={im,ok:false,err:false};imgs.set(src,e);
     im.onload=()=>{e.ok=true;onImgLoaded();};
-    /* Se o endereço do site falhar (arquivo ainda não publicado no Pages, ou
-       aberto fora do GitHub Pages) e a chave estiver conectada, busca o
-       arquivo direto no repositório. */
-    im.onerror=()=>{
-      if(!e.tried&&gh.on&&/^(logos|dados)\//.test(src)){e.tried=true;
-        repoFileUrl(src.split("/").map(decodeURIComponent).join("/")).then(u=>{if(u)im.src=u;else e.err=true;}).catch(()=>{e.err=true;});}
-      else e.err=true;};
+    im.onerror=()=>{e.err=true;};
     im.decoding="async";im.src=src;}
   return e.ok?e.im:null;
 }
-/* Arquivo do repositório como endereço local (blob), via API — funciona com repositório privado */
-async function repoFileUrl(path){
-  const d=await ghApi("/repos/"+gh.repo+"/contents/"+path.split("/").map(encodeURIComponent).join("/")+"?ref="+encodeURIComponent(gh.branch));
-  let bytes;
-  if(d.content&&(!d.encoding||d.encoding==="base64"))bytes=Uint8Array.from(atob(d.content.replace(/\s/g,"")),c=>c.charCodeAt(0));
-  else if(d.sha){const bl=await ghApi("/repos/"+gh.repo+"/git/blobs/"+d.sha);bytes=Uint8Array.from(atob(bl.content.replace(/\s/g,"")),c=>c.charCodeAt(0));}
-  else return null;
-  const ext=path.split(".").pop().toLowerCase();
-  return URL.createObjectURL(new Blob([bytes],{type:ext==="png"?"image/png":ext==="webp"?"image/webp":"image/jpeg"}));
-}
-/* Imagens que falharam ganham nova chance quando a chave é conectada */
-function retryFailedImgs(){for(const [k,e] of imgs)if(e.err&&!e.tried)imgs.delete(k);}
 let imgT;function onImgLoaded(){clearTimeout(imgT);imgT=setTimeout(()=>{footerChanged(false,true);renderSideThumbs();renderDbDocs();renderDbLogos();if($("pickDlg").open&&pickRender)pickRender();},30);}
 
 /* =========================================================
@@ -253,7 +251,10 @@ const LOCAL_KEY="rodape-logos-locais-v1";   // mesma chave do Gerador de rodapé
 /* Imagens publicadas nesta sessão: enquanto o Pages não republica,
    a imagem vem daqui (endereço → data URL) */
 const pendingSrc={};
-const fileSrc=path=>pendingSrc[path]||path.split("/").map(encodeURIComponent).join("/");
+const fileSrc=path=>{if(pendingSrc[path])return pendingSrc[path];
+  /* Arquivo enviado pelo site: o banco guarda o endereço do armazenamento do artefato */
+  const i=path.search(/https?:\/\/|\/_blob\//);if(i>=0)return path.slice(i);
+  return path.split("/").map(encodeURIComponent).join("/");};
 
 function applyManifest(m){
   const gid=n=>"g_"+slug(n).replace(/-/g,"");
@@ -267,7 +268,7 @@ function rebuildLib(){
   lib.clear();
   GROUP_LOGOS.forEach(l=>lib.set(l.id,{...l,group:"grupo",builtin:true}));
   PHARMA_LOGOS.forEach(l=>lib.set(l.id,{...l,group:"farma",builtin:!!l.src}));
-  localLogos.forEach(d=>{const prev=lib.get(d.id);lib.set(d.id,{id:d.id,name:d.name||(prev&&prev.name)||"Logo",group:d.group==="grupo"?"grupo":"farma",src:d.dataUrl,local:true});});
+  localLogos.forEach(d=>{const prev=lib.get(d.id);lib.set(d.id,{id:d.id,name:d.name||(prev&&prev.name)||"Logo",group:d.group==="grupo"?"grupo":"farma",src:d.dataUrl,local:true,pending:!!d.pending});});
 }
 function loadLocalLogos(){try{localLogos=JSON.parse(localStorage.getItem(LOCAL_KEY)||"[]");}catch(e){localLogos=[];}}
 function saveLocalLogos(){try{localStorage.setItem(LOCAL_KEY,JSON.stringify(localLogos));return true;}catch(e){return false;}}
@@ -432,7 +433,12 @@ function logoTile(l,{onPick,draggable}){
   const t=document.createElement("div");t.className="ltile"+(l.src?"":" missing");t.tabIndex=0;t.title=l.name;
   if(l.src){
     const im=document.createElement("img");im.alt=l.name;im.src=l.src;im.loading="lazy";t.append(im);
-    const nm=document.createElement("div");nm.className="nm";nm.textContent=l.name+(l.local?" · só neste navegador":"");t.append(nm);
+    const nm=document.createElement("div");nm.className="nm";nm.textContent=l.name+(l.pending?" · pendente":l.local?" · só neste navegador":"");t.append(nm);
+    /* Logo provisório criado pelo “Importar rodapé”: falta importar o arquivo de verdade */
+    if(l.pending){t.classList.add("pending");
+      const pb=document.createElement("button");pb.type="button";pb.className="pend";pb.textContent="Pendente · importar";
+      pb.title="Este logo é um recorte provisório do rodapé importado. Clique para importar o arquivo do logo.";
+      pb.addEventListener("click",e=>{e.stopPropagation();irOpenPendingUpload(l);});t.append(pb);}
     if(draggable){t.draggable=true;t.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/x-logo",l.id);e.dataTransfer.effectAllowed="copy";});}
     if(onPick){t.addEventListener("click",onPick);t.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onPick();}});}
     if(l.local){
@@ -641,9 +647,11 @@ function openUpload(opts={}){
   $("upGroupField").hidden=!!(opts.slot||opts.replace);$("upPrev").hidden=true;$("upSave").disabled=$("upDownload").disabled=true;$("upNote").textContent="";
   $("upTitle").textContent=opts.replace?("Trocar logo – "+opts.replace.name):opts.slot?((gh.on?"Publicar logo – ":"Enviar logo – ")+opts.name):(gh.on?"Publicar logo":"Enviar logo");
   $("upSave").textContent=gh.on?"Publicar para todos":"Salvar logo";
-  $("upLocalNote").textContent=gh.on?"Modo administrador: o logo é publicado no GitHub e aparece para todos em 1 a 2 minutos."
-    :"O logo fica salvo só neste navegador. Para disponibilizar para todos, conecte a chave do GitHub (Área do administrador).";
-  $("upFile").value="";openDlg($("upDlg"));
+  $("upLocalNote").textContent=gh.on?"O logo fica salvo no artefato e aparece na hora para todos."
+    :"O logo fica salvo só neste navegador (você não tem permissão para alterar o banco do artefato).";
+  $("upFile").value="";$("upKey").checked=!opts.presetUrl;openDlg($("upDlg"));
+  /* Recorte vindo do “Importar rodapé”: já entra como arquivo escolhido */
+  if(opts.presetUrl)fetch(opts.presetUrl).then(r=>r.blob()).then(b=>takeLogoFile(new File([b],(slug(opts.name)||"logo")+".png",{type:"image/png"}))).catch(()=>{});
 }
 async function takeLogoFile(f){
   if(!/^image\//.test(f.type)&&!/\.(png|jpe?g|svg|webp)$/i.test(f.name)){$("upNote").textContent="Formato não suportado. Use PNG, JPG, SVG ou WEBP.";return;}
@@ -677,6 +685,7 @@ async function saveLocalLogo(){
   localLogos=localLogos.filter(d=>d.id!==docId);localLogos.push({id:docId,name,group,dataUrl:url});
   const ok=saveLocalLogos();libChanged();
   toast(ok?"Logo “"+name+"” salvo neste navegador.":"Logo adicionado até recarregar a página (armazenamento do navegador cheio).",4000);
+  return docId;
 }
 function deleteLocalLogo(l){
   localLogos=localLogos.filter(d=>d.id!==l.id);saveLocalLogos();
@@ -693,8 +702,12 @@ function wireUpload(){
     if(!upBlob)return;
     const btn=$("upSave");btn.disabled=true;btn.textContent=gh.on?"Publicando…":"Salvando…";
     try{
-      if(gh.on){await adminPublishLogo(name);toast("“"+name+"” publicado. Aparece para todos em 1 a 2 minutos.",5000);}
-      else await saveLocalLogo();
+      let newId;
+      if(gh.on){await adminPublishLogo(name);toast("“"+name+"” salvo no banco.",4000);
+        const grp=upCtx.replace?upCtx.replace.group:upCtx.slot?"farma":$("upGroup").value;
+        newId=upCtx.replace?upCtx.replace.id:upCtx.slot||(grp==="grupo"?"g_"+slug(name).replace(/-/g,""):"f_"+slug(name));}
+      else newId=await saveLocalLogo();
+      if(upCtx.onDone)upCtx.onDone(newId);   /* ex.: troca o logo pendente pelo importado */
       closeDlg($("upDlg"));
     }catch(e){console.error(e);$("upNote").textContent=gh.on?ghError(e):"Não foi possível salvar. Tente de novo.";}
     finally{btn.disabled=false;btn.textContent=gh.on?"Publicar para todos":"Salvar logo";}
@@ -1616,37 +1629,136 @@ function bankFromJson(j){
 /* =========================================================
    Leitura dos dados
    ---------------------------------------------------------
-   Sem chave: lê os arquivos publicados no site (GitHub Pages).
-   Com chave: lê direto do repositório pela API (sempre a versão mais
-   nova, sem esperar o Pages republicar).
+   Lê os arquivos publicados junto com a página (a base do banco).
    ========================================================= */
 async function readPublicJson(path){
   const r=await fetch(path,{cache:"no-cache"});
   if(r.status===404)return null;if(!r.ok)throw new Error("HTTP "+r.status);
   return r.json();
 }
-async function readRepoJson(path){
-  try{
-    const d=await ghApi("/repos/"+gh.repo+"/contents/"+path+"?ref="+encodeURIComponent(gh.branch));
-    const bytes=Uint8Array.from(atob(d.content.replace(/\s/g,"")),c=>c.charCodeAt(0));
-    return JSON.parse(new TextDecoder().decode(bytes));
-  }catch(e){if(e.status===404)return null;throw e;}
+/* =========================================================
+   Banco de dados do artefato (sem GitHub)
+   ---------------------------------------------------------
+   BASE: os arquivos publicados junto com a página — logos/logos.json,
+   dados/banco.json e as imagens das pastas logos/ e dados/.
+   ALTERAÇÕES feitas pelo site ficam no banco do artefato (db) e as
+   imagens novas no armazenamento do artefato (assets):
+     config/logos          lista completa de logos e templates
+     config/geral          cores e sombra das fotos
+     medicos/<id>          um documento por doutor
+     rodapes/<id>          um documento por rodapé salvo
+   Um item excluído vira {id, removido:true}. O que a página mostra é a
+   base com as alterações por cima, e muda ao vivo quando outra pessoa
+   salva.
+   ========================================================= */
+const gh={on:false};                       /* true = este visitante pode alterar o banco */
+const cap={db:null,assets:null,user:null,tried:false};
+let base={logos:null,banco:null};
+const ov={logos:null,geral:null,medicos:new Map(),rodapes:new Map(),ready:false};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const docId=id=>String(id).replace(/[^A-Za-z0-9_\-~:@+]/g,"_").slice(0,180)||"x";
+
+/* Base + alterações = o que vale agora */
+function effective(){
+  const logos=clone(ov.logos||base.logos||{grupo:[],farmaceuticas:[],templates:[]});
+  const banco=clone(base.banco||emptyBancoJson());
+  if(ov.geral){if(ov.geral.cores)banco.cores=clone(ov.geral.cores);if(ov.geral.aparencia)banco.aparencia=clone(ov.geral.aparencia);}
+  const merge=(list,map)=>{const out=[],seen=new Set();
+    (list||[]).forEach(x=>{seen.add(x.id);const o=map.get(x.id);if(o){if(!o.removido)out.push(clone(o));}else out.push(x);});
+    for(const [id,o] of map)if(!seen.has(id)&&!o.removido)out.push(clone(o));
+    return out;};
+  banco.medicos=merge(banco.medicos,ov.medicos);
+  banco.rodapes=merge(banco.rodapes,ov.rodapes);
+  return{logos,banco};
 }
+let remergeT;function remerge(){clearTimeout(remergeT);remergeT=setTimeout(()=>{const e=effective();applyData(e.logos,e.banco);},80);}
+
+/* Liga o banco do artefato: lê as alterações e acompanha ao vivo */
+async function connectStore(){
+  if(cap.tried)return;cap.tried=true;
+  if(!window.claude||typeof claude.use!=="function"){renderAdminUI();return;}
+  const [db,assets,user]=await Promise.all([claude.use("db"),claude.use("assets"),claude.use("user")]);
+  Object.assign(cap,{db,assets,user});
+  if(!db){renderAdminUI();return;}
+  let can=null;try{can=user?await user.can("data.write"):null;}catch(e){}
+  gh.on=can!==false;
+  const timer=setTimeout(()=>{if(!ov.ready)setStatus("O banco do artefato ainda não respondeu. Mostrando a versão publicada; as alterações aparecem quando ele responder.");},10000);
+  const fail=e=>{console.error(e);clearTimeout(timer);if(e&&e.code==="revoked"){gh.on=false;renderAdminUI();}};
+  const ready=s=>{if(!s.metadata.fromCache&&!ov.ready){ov.ready=true;clearTimeout(timer);renderAdminUI();}};
+  db.doc("config/logos").onSnapshot(s=>{const d=s.exists?s.data():null;ov.logos=d&&d.manifest?clone(d.manifest):null;ready(s);remerge();},fail);
+  db.doc("config/geral").onSnapshot(s=>{ov.geral=s.exists?clone(s.data()):null;remerge();},fail);
+  ["medicos","rodapes"].forEach(k=>db.collection(k).onSnapshot(s=>{
+    const m=new Map();s.docs.forEach(d=>{const x=clone(d.data());x.id=x.id||d.id;m.set(x.id,x);});ov[k]=m;remerge();},fail));
+  renderAllData();
+}
+
+function ghError(e){
+  if(e&&e.msg)return e.msg;
+  const c=e&&e.code;
+  if(c==="quota_exceeded")return"O banco do artefato está cheio. Exclua itens que não usa e tente de novo.";
+  if(c==="not_granted"||c==="revoked"||c==="capability_disabled")return"Você não tem permissão para alterar o banco deste artefato.";
+  if(c==="resource_exhausted")return"Muitas alterações seguidas. Espere alguns segundos e tente de novo.";
+  if(c==="invalid_argument")return"O item ficou grande demais para o banco. Use uma imagem menor.";
+  return"Não foi possível salvar agora. Tente de novo em instantes.";
+}
+const MIME={png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",svg:"image/svg+xml"};
+function b64ToBlob(b64,type){const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type});}
+
+/* Salva uma mudança no banco.
+   build({logos, banco}) altera cópias do que vale agora e devolve
+   {files}: imagens novas ({path, base64}) ou a apagar ({path, delete}).
+   As imagens vão para o armazenamento do artefato e o JSON passa a
+   guardar o endereço delas; depois só os itens que mudaram são gravados. */
+async function publish(message,build){
+  if(!gh.on||!cap.db)throw{msg:cap.db?"Você não tem permissão para alterar o banco deste artefato.":"Abra o gerador pelo artefato no Claude para salvar alterações no banco."};
+  setBusy(true);
+  try{
+    const before=effective(),cur=effective();
+    const logos=cur.logos,banco=cur.banco;
+    const plan=build({logos,banco})||{files:[]};
+    const urls={};
+    for(const f of plan.files||[]){
+      if(f.delete){
+        const i=f.path.indexOf("/_blob/");
+        if(i>=0&&cap.assets){try{await cap.assets.delete(f.path.slice(i+7).split(/[/?#]/)[0]);}catch(e){console.warn(e);}}
+        continue;
+      }
+      if(!cap.assets)throw{msg:"Você não tem permissão para enviar imagens neste artefato. Peça ao dono acesso de edição."};
+      const ext=f.path.split(".").pop().toLowerCase();
+      const blob=f.base64?b64ToBlob(f.base64,MIME[ext]||"image/png"):new Blob([f.text||""],{type:"text/plain"});
+      const a=await cap.assets.upload(blob);
+      const fn=f.path.split("/").pop();urls[fn]=a.url;
+      if(pendingSrc[f.path])pendingSrc[f.path.slice(0,f.path.length-fn.length)+a.url]=pendingSrc[f.path];
+    }
+    const fix=o=>{if(o)for(const k of["arquivo","imagem"])if(typeof o[k]==="string"&&urls[o[k]])o[k]=urls[o[k]];};
+    (logos.grupo||[]).forEach(fix);(logos.farmaceuticas||[]).forEach(fix);(banco.medicos||[]).forEach(fix);(banco.rodapes||[]).forEach(fix);
+    const J=JSON.stringify,db=cap.db;
+    if(J(before.logos)!==J(logos)){await db.doc("config/logos").set({manifest:logos,atualizado:nowIso()});ov.logos=clone(logos);}
+    if(J(before.banco.cores)!==J(banco.cores)||J(before.banco.aparencia)!==J(banco.aparencia)){
+      const g={cores:banco.cores||{},aparencia:banco.aparencia||{}};await db.doc("config/geral").set(g);ov.geral=clone(g);}
+    for(const k of["medicos","rodapes"]){
+      const a=new Map((before.banco[k]||[]).map(x=>[x.id,x])),b=new Map((banco[k]||[]).map(x=>[x.id,x]));
+      for(const [id,x] of b)if(!a.has(id)||J(a.get(id))!==J(x)){await db.doc(k+"/"+docId(id)).set(x);ov[k].set(id,clone(x));}
+      for(const [id] of a)if(!b.has(id)){const r={id,removido:true,atualizado:nowIso()};await db.doc(k+"/"+docId(id)).set(r);ov[k].set(id,r);}
+    }
+    const e=effective();applyData(e.logos,e.banco);
+  }finally{setBusy(false);}
+}
+function setBusy(on){document.body.classList.toggle("saving",on);renderAdminUI(on);}
+
 async function loadData(){
-  if(location.protocol==="file:"&&!gh.on){
-    setStatus("Abra o site por um endereço http (GitHub Pages ou servidor local). Aberto como arquivo, os dados não carregam.");
+  if(location.protocol==="file:"){
+    setStatus("Abra o gerador pelo artefato no Claude (ou por um endereço http). Aberto como arquivo, os dados não carregam.");
     renderAllData();return;
   }
-  if(gh.on)retryFailedImgs();
   try{
-    const read=gh.on?readRepoJson:readPublicJson;
-    const [m,b]=await Promise.all([read(LOGOS_PATH),read(BANCO_PATH)]);
-    applyData(m,b);
+    if(!base.logos&&!base.banco){const [m,b]=await Promise.all([readPublicJson(LOGOS_PATH),readPublicJson(BANCO_PATH)]);base={logos:m,banco:b};}
   }catch(e){
     console.error(e);
-    setStatus(gh.on?ghError(e):"Não foi possível ler os dados (logos/logos.json ou dados/banco.json). Confira se os arquivos existem e se o JSON está válido.");
+    setStatus("Não foi possível ler os dados publicados (logos/logos.json ou dados/banco.json).");
     toast("Erro ao carregar o banco de dados.",5000);
   }
+  const e=effective();applyData(e.logos,e.banco);
 }
 function applyData(m,b){
   manifest=m||{grupo:[],farmaceuticas:[],templates:[]};applyManifest(manifest);
@@ -1666,111 +1778,6 @@ function renderAllData(){
   footerChanged(false,true);
 }
 
-/* =========================================================
-   Conexão com o GitHub (Área do administrador)
-   ---------------------------------------------------------
-   A chave (fine-grained token com “Contents: Read and write” só neste
-   repositório) fica APENAS neste navegador — localStorage, ou
-   sessionStorage se “Lembrar” estiver desmarcado. Usa a mesma chave
-   salva pelo Gerador de rodapé (“rodape-admin-v1”), então quem já
-   estava conectado continua conectado.
-   ========================================================= */
-const ADMIN_KEY="rodape-admin-v1";
-const gh={on:false,repo:"",branch:"main",token:"",login:""};
-function guessRepo(){const h=location.hostname;if(!h.endsWith(".github.io"))return"";const owner=h.split(".")[0];const first=location.pathname.split("/").filter(Boolean)[0];return owner+"/"+(first||h);}
-function loadAdmin(){let raw=null;try{raw=localStorage.getItem(ADMIN_KEY)||sessionStorage.getItem(ADMIN_KEY);}catch(e){}if(raw){try{Object.assign(gh,JSON.parse(raw));}catch(e){}}gh.on=false;}
-function storeAdmin(remember){const data=JSON.stringify({repo:gh.repo,branch:gh.branch,token:gh.token,login:gh.login});
-  try{localStorage.removeItem(ADMIN_KEY);sessionStorage.removeItem(ADMIN_KEY);(remember?localStorage:sessionStorage).setItem(ADMIN_KEY,data);}catch(e){}}
-function forgetAdmin(){try{localStorage.removeItem(ADMIN_KEY);sessionStorage.removeItem(ADMIN_KEY);}catch(e){}Object.assign(gh,{on:false,token:"",login:""});}
-
-/* Chamada à API do GitHub com a chave */
-async function ghApi(path,opts={}){
-  const headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+gh.token,"X-GitHub-Api-Version":"2022-11-28"};
-  if(opts.body)headers["Content-Type"]="application/json";
-  const res=await fetch("https://api.github.com"+path,{...opts,headers,cache:"no-store"});
-  if(!res.ok){const err=new Error("GitHub "+res.status);err.status=res.status;try{err.body=await res.json();}catch(e){}throw err;}
-  return res.status===204?null:res.json();
-}
-function ghError(e){
-  if(e&&e.msg)return e.msg;
-  if(!e||!e.status)return"Sem conexão com o GitHub. Verifique a internet e tente de novo.";
-  if(e.status===401)return"Chave inválida ou expirada. Gere uma nova chave no GitHub.";
-  if(e.status===403)return"O GitHub recusou a gravação. Confira se a chave tem “Contents: Read and write” e se não expirou"+((e.body&&e.body.message)?" (GitHub: “"+e.body.message+"”)":"")+".";
-  if(e.status===404)return"Repositório, branch ou arquivo não encontrado. Saia do modo administrador e conecte de novo.";
-  return"O GitHub recusou a operação (erro "+e.status+"). Tente de novo em instantes.";
-}
-/* Diagnóstico em 4 etapas: chave válida → enxerga o repositório →
-   branch existe → pode gravar (blob de teste, que não muda nada) */
-async function verifyAdmin(){
-  const why=e=>(e&&e.body&&e.body.message)?" (GitHub: “"+e.body.message+"”)":"";
-  try{const u=await ghApi("/user");gh.login=u.login||"";}
-  catch(e){if(e.status===401)throw{msg:"Chave inválida ou expirada. Copie a chave completa (começa com github_pat_) ou gere uma nova."};if(!e.status)throw e;}
-  let r;
-  try{r=await ghApi("/repos/"+gh.repo);}
-  catch(e){
-    if(e.status===404)throw{msg:"A chave não enxerga o repositório “"+gh.repo+"”. Confira: (1) o nome no formato usuario/repositorio; (2) na chave, “Repository access” inclui este repositório; (3) o “Resource owner” da chave é a conta ou organização dona do repositório."};
-    if(e.status===403)throw{msg:"O GitHub bloqueou a chave neste repositório. Se ele pertence a uma organização, a chave pode estar aguardando aprovação"+why(e)+"."};
-    throw e;
-  }
-  if(r.permissions&&r.permissions.push===false)throw{msg:"Sua conta do GitHub só tem leitura neste repositório. O dono precisa adicioná-la em Settings → Collaborators."};
-  try{await ghApi("/repos/"+gh.repo+"/git/ref/heads/"+encodeURIComponent(gh.branch));}
-  catch(e){if(e.status===404){if(r.default_branch&&r.default_branch!==gh.branch)gh.branch=r.default_branch;else throw{msg:"A branch “"+gh.branch+"” não existe neste repositório."};}else throw e;}
-  try{await ghApi("/repos/"+gh.repo+"/git/blobs",{method:"POST",body:JSON.stringify({content:"teste",encoding:"utf-8"})});}
-  catch(e){if(e.status===403||e.status===404)throw{msg:"A chave enxerga o repositório, mas não pode gravar. No GitHub, edite a chave e mude “Contents” para “Read and write”"+why(e)+"."};throw e;}
-  gh.on=true;
-}
-
-/* logos.json no mesmo formato legível do Gerador de rodapé (um item por linha) */
-function serializeManifest(m){
-  const item=x=>"{"+Object.entries(x).map(([k,v])=>JSON.stringify(k)+": "+(Array.isArray(v)?"["+v.map(s=>JSON.stringify(s)).join(", ")+"]":JSON.stringify(v))).join(", ")+"}";
-  const keys=["grupo","farmaceuticas","templates",...Object.keys(m).filter(k=>!["grupo","farmaceuticas","templates"].includes(k))];
-  const parts=keys.map(k=>Array.isArray(m[k])?"  "+JSON.stringify(k)+": [\n"+m[k].map(x=>"    "+item(x)).join(",\n")+"\n  ]":"  "+JSON.stringify(k)+": "+JSON.stringify(m[k]));
-  return"{\n"+parts.join(",\n\n")+"\n}\n";
-}
-const serializeBanco=b=>JSON.stringify(b,null,2)+"\n";
-
-/* Cria UM commit com vários arquivos (Git Data API).
-   files: [{path, base64} | {path, text} | {path, delete:true}] */
-async function commitFiles(message,files){
-  const R="/repos/"+gh.repo+"/git";
-  const ref=await ghApi(R+"/ref/heads/"+encodeURIComponent(gh.branch));const baseSha=ref.object.sha;
-  const base=await ghApi(R+"/commits/"+baseSha);
-  const tree=[];
-  for(const f of files){
-    if(f.delete){tree.push({path:f.path,mode:"100644",type:"blob",sha:null});continue;}
-    const blob=await ghApi(R+"/blobs",{method:"POST",body:JSON.stringify(f.base64?{content:f.base64,encoding:"base64"}:{content:f.text,encoding:"utf-8"})});
-    tree.push({path:f.path,mode:"100644",type:"blob",sha:blob.sha});
-  }
-  const nt=await ghApi(R+"/trees",{method:"POST",body:JSON.stringify({base_tree:base.tree.sha,tree})});
-  const commit=await ghApi(R+"/commits",{method:"POST",body:JSON.stringify({message,tree:nt.sha,parents:[baseSha]})});
-  await ghApi(R+"/refs/heads/"+encodeURIComponent(gh.branch),{method:"PATCH",body:JSON.stringify({sha:commit.sha})});
-}
-
-/* Publica uma mudança no banco.
-   build({logos, banco}) altera as cópias mais novas dos dois JSON e
-   devolve {files} (imagens novas ou a apagar). Só os JSON que mudaram
-   entram no commit. Se outra pessoa publicou ao mesmo tempo (409/422),
-   lê de novo e tenta outra vez (até 3 vezes). */
-async function publish(message,build){
-  if(!gh.on)throw{msg:"Conecte a chave do GitHub (Área do administrador) para alterar o banco."};
-  setBusy(true);
-  try{
-    for(let attempt=0;attempt<3;attempt++){
-      const [m0,b0]=await Promise.all([readRepoJson(LOGOS_PATH),readRepoJson(BANCO_PATH)]);
-      const logos=m0||{grupo:[],farmaceuticas:[],templates:[]},banco=b0||emptyBancoJson();
-      const before={l:serializeManifest(logos),b:b0?serializeBanco(b0):""};
-      const plan=build({logos,banco})||{files:[]};
-      const files=(plan.files||[]).filter(f=>!(attempt===2&&f.delete));
-      const lt=serializeManifest(logos),bt=serializeBanco(banco);
-      if(lt!==before.l)files.push({path:LOGOS_PATH,text:lt});
-      if(bt!==before.b)files.push({path:BANCO_PATH,text:bt});
-      if(!files.length)return;
-      try{await commitFiles(message,files);applyData(logos,banco);return;}
-      catch(e){if((e.status===409||e.status===422)&&attempt<2)continue;throw e;}
-    }
-  }finally{setBusy(false);}
-}
-function setBusy(on){document.body.classList.toggle("saving",on);if(on)$("adminWho").dataset.prev=$("adminWho").textContent;renderAdminUI(on);}
 const nowIso=()=>new Date().toISOString();
 function pickFilename(name,used,ext){const base=slug(name)||"arquivo";let fn=base+"-"+stamp()+ext;for(let i=2;used.has(fn);i++)fn=base+"-"+stamp()+"-"+i+ext;return fn;}
 
@@ -1807,7 +1814,7 @@ async function adminRemoveLogo(l){
       if(i<0)return{files:[]};const old=list.splice(i,1)[0];
       return{files:old.arquivo?[{path:"logos/"+folder+"/"+old.arquivo,delete:true}]:[]};
     });
-    toast("“"+l.name+"” removido. Some para todos em 1 a 2 minutos.",5000);
+    toast("“"+l.name+"” removido do banco.",4000);
   }catch(e){console.error(e);toast(ghError(e),7000);}
 }
 
@@ -1815,11 +1822,11 @@ async function adminRemoveLogo(l){
    Aba Banco de dados
    ---------------------------------------------------------
    Cores + sombra, doutores, logos e rodapés salvos. Todos podem ver e
-   usar; só quem conectou a chave do GitHub altera. Cores e sombra são
-   editadas como rascunho (prévia na hora em todas as artes) e só vão
-   para o repositório ao clicar em “Publicar”.
+   usar; quem tem permissão de edição no artefato altera. Cores e sombra
+   são editadas como rascunho (prévia na hora em todas as artes) e só
+   vão para o banco ao clicar em “Publicar”.
    ========================================================= */
-function needAdmin(){if(gh.on)return true;toast("Para alterar o banco, conecte a chave do GitHub (Área do administrador).",4500);openAdminDlg();return false;}
+function needAdmin(){if(gh.on)return true;toast(cap.db?"Você não tem permissão para alterar o banco deste artefato. Peça ao dono acesso de edição.":"Abra o gerador pelo artefato no Claude para alterar o banco.",5000);return false;}
 
 /* ---------- Cores e sombra ---------- */
 function colorField(label,get,set){
@@ -1860,7 +1867,7 @@ async function publishLook(){
       return{files:[]};
     });
     colorDraft=lookDraft=null;renderColors();syncLookUI();colorsChanged();
-    toast("Cores e sombra publicadas. Valem para todos em 1 a 2 minutos.",4500);
+    toast("Cores e sombra salvas. Já valem para todos.",4000);
   }catch(e){console.error(e);toast(ghError(e),7000);}
 }
 
@@ -2090,36 +2097,15 @@ function setStatus(t){$("ftStatus").textContent=t;}
 function renderAdminUI(saving){
   const on=gh.on;
   $("adminChip").classList.toggle("on",on);
-  $("adminWho").textContent=saving?"Gravando no GitHub…":on?((gh.login?"@"+gh.login+" · ":"")+gh.repo):"Somente leitura";
-  $("adminBtn").textContent=on?"Sair":"Conectar GitHub";
+  $("adminWho").textContent=saving?"Salvando…":on?"Pode editar o banco":cap.db?"Somente leitura":"Banco publicado";
   $("dbBanner").classList.toggle("on",on);
   $("dbBannerTxt").textContent=on
-    ?"Conectado como "+(gh.login?"@"+gh.login:"administrador")+" em "+gh.repo+". Cada alteração vira um commit e aparece para todos em 1 a 2 minutos."
-    :"Somente leitura. Todos podem usar o banco nas artes; para incluir, editar ou excluir, conecte a chave do GitHub.";
-  $("dbBannerBtn").textContent=on?"Sair":"Conectar GitHub";
-  if(dataLoaded)setStatus(on?"Modo administrador: logos enviados são publicados para todos.":"Logos enviados por aqui ficam só neste navegador. Para liberar para todos, conecte a chave do GitHub.");
-}
-function openAdminDlg(){
-  $("admRepo").value=gh.repo||guessRepo();$("admBranch").value=gh.branch||"main";$("admToken").value=gh.token||"";$("admNote").textContent="";
-  openDlg($("admDlg"));
-}
-function adminToggle(){
-  if(gh.on){forgetAdmin();colorDraft=lookDraft=null;renderAllData();loadData();toast("Você saiu do modo administrador e a chave foi apagada deste navegador.",4000);}
-  else openAdminDlg();
+    ?"Tudo o que você incluir, editar ou excluir aqui fica salvo neste artefato e aparece na hora para todos que o abrem."
+    :cap.db?"Somente leitura. Você pode usar o banco nas artes; para incluir, editar ou excluir, peça ao dono do artefato acesso de edição."
+    :"Mostrando o banco publicado. Para salvar alterações, abra o gerador pelo artefato no Claude.";
+  if(dataLoaded)setStatus(on?"Logos enviados ficam salvos no artefato, para todos.":"Logos enviados por aqui ficam só neste navegador.");
 }
 function wireAdmin(){
-  $("adminBtn").addEventListener("click",adminToggle);$("dbBannerBtn").addEventListener("click",adminToggle);$("ftAdminLink").addEventListener("click",adminToggle);
-  const close=()=>closeDlg($("admDlg"));$("admCancel").addEventListener("click",close);$("admX").addEventListener("click",close);
-  $("admConnect").addEventListener("click",async()=>{
-    gh.repo=$("admRepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\.git$/,"").replace(/\/+$/,"");
-    gh.branch=$("admBranch").value.trim()||"main";gh.token=$("admToken").value.trim();
-    if(!/^[^/\s]+\/[^/\s]+$/.test(gh.repo)){$("admNote").textContent="Informe o repositório no formato usuario/repositorio.";return;}
-    if(!gh.token){$("admNote").textContent="Cole a chave (token) do GitHub.";return;}
-    const btn=$("admConnect");btn.disabled=true;btn.textContent="Conectando…";
-    try{await verifyAdmin();storeAdmin($("admRemember").checked);close();renderAllData();await loadData();toast("Modo administrador ativado.",3000);}
-    catch(e){gh.on=false;renderAdminUI();$("admNote").textContent=ghError(e);}
-    finally{btn.disabled=false;btn.textContent="Conectar";}
-  });
   $("draftPublish").addEventListener("click",publishLook);
   $("draftDiscard").addEventListener("click",()=>{colorDraft=lookDraft=null;renderColors();syncLookUI();colorsChanged();});
 }
@@ -2138,18 +2124,22 @@ function loadScript(src,g){return new Promise((res,rej)=>{if(window[g])return re
 const JSZIP_URL="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
 const AGPSD_URL="https://cdn.jsdelivr.net/npm/ag-psd@30.2.0/dist/bundle.js";
 async function busy(btn,label,fn){const h=btn.innerHTML;btn.disabled=true;btn.textContent=label;try{await fn();}catch(e){console.error(e);toast("Não foi possível gerar o arquivo. Verifique a conexão e tente de novo.",4500);}finally{btn.disabled=false;btn.innerHTML=h;}}
-async function downloadOne(f){await fontsReady();footerDirty=true;saveBlob(await toBlob(renderFull(f)),fileBase()+"-"+f.id+"-"+f.w+"x"+f.h+".png");}
+/* Nome do PNG = nome do layout (ex.: “Feed com CTA.png”) */
+const fmtFile=f=>(String(f.name||f.id).replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim()||f.id)+".png";
+async function downloadOne(f){await fontsReady();footerDirty=true;saveBlob(await toBlob(renderFull(f)),fmtFile(f));}
 function wireExport(){
   $("pngsBtn").addEventListener("click",()=>busy($("pngsBtn"),"Gerando PNGs…",async()=>{
     const list=visibleFormats();if(!list.length){toast("Ative ao menos um formato.");return;}
     const JSZip=await loadScript(JSZIP_URL,"JSZip");await fontsReady();footerDirty=true;
     const zip=new JSZip();const base=fileBase();
-    for(const f of list)zip.file(base+"-"+f.id+"-"+f.w+"x"+f.h+".png",await toBlob(renderFull(f)));
+    const used=new Set();
+    for(const f of list){let fn=fmtFile(f);for(let i=2;used.has(fn.toLowerCase());i++)fn=fmtFile(f).replace(/\.png$/," ("+i+").png");
+      used.add(fn.toLowerCase());zip.file(fn,await toBlob(renderFull(f)));}
     saveBlob(await zip.generateAsync({type:"blob"}),base+"-pngs.zip");
   }));
   $("psdBtn").addEventListener("click",()=>busy($("psdBtn"),"Gerando PSD…",async()=>{
     const list=visibleFormats();if(!list.length){toast("Ative ao menos um formato.");return;}
-    const ag=await loadScript(AGPSD_URL,"agPsd");
+    const [ag,JSZip]=await Promise.all([loadScript(AGPSD_URL,"agPsd"),loadScript(JSZIP_URL,"JSZip")]);
     await fontsReady();footerDirty=true;
     const GAP=160,MAXROW=5600;const pos={};let x=0,y=0,rowH=0,PW=0;
     list.forEach(f=>{if(x>0&&x+f.w>MAXROW){x=0;y+=rowH+GAP;rowH=0;}pos[f.id]={x,y};x+=f.w+GAP;rowH=Math.max(rowH,f.h);PW=Math.max(PW,x-GAP);});
@@ -2168,7 +2158,9 @@ function wireExport(){
       children.push({name:f.name+" "+f.w+"×"+f.h,opened:false,artboard:{rect:{top:p.y,left:p.x,bottom:p.y+f.h,right:p.x+f.w},guideIndices:[],presetName:"Custom",color:{r:255,g:255,b:255},backgroundType:1},children:kids});
     }
     const bytes=ag.writePsdUint8Array({width:PW,height:PH,canvas:comp,children},{generateThumbnail:true});
-    saveBlob(new Blob([bytes],{type:"image/vnd.adobe.photoshop"}),fileBase()+".psd");
+    /* O Claude não entrega arquivos .psd soltos: o PSD vai dentro de um .zip */
+    const zip=new JSZip(),name=fileBase();zip.file(name+".psd",bytes);
+    await saveBlob(await zip.generateAsync({type:"blob"}),name+"-psd.zip");
   }));
 }
 
@@ -2176,8 +2168,8 @@ function wireExport(){
    Abas e início
    ---------------------------------------------------------
    Troca de abas, ligação dos campos aos eventos e init(): carrega o
-   trabalho salvo neste navegador, desenha a interface, reconecta a
-   chave do GitHub (se salva) e lê o banco.
+   trabalho salvo neste navegador, desenha a interface, lê o banco
+   publicado e liga o banco do artefato.
    ========================================================= */
 function showTab(t){
   state.tab=t;save();
@@ -2300,15 +2292,119 @@ async function restoreState(){
 }
 (async function init(){
   state=freshState();
-  loadAdmin();loadLocalLogos();rebuildLib();buildFormats();
-  wireStatic();wireFooterTab();wireUpload();wireDocDlg();wireLogoEd();wireExport();wireAdmin();wireDisc();wireCrop();wireFlow();
+  loadLocalLogos();rebuildLib();buildFormats();
+  wireStatic();wireFooterTab();wireUpload();wireDocDlg();wireLogoEd();wireExport();wireAdmin();wireDisc();wireCrop();wireFlow();wireDocImport();
   await restoreState();
   applyStateToUI();renderAdminUI();
   fontsReady().then(()=>footerChanged(false,true));
   /* Chave salva? Confere em silêncio; depois lê o banco (do repositório
      com a chave, ou do site sem ela) */
-  if(gh.token&&gh.repo){try{await verifyAdmin();}catch(e){gh.on=false;}renderAdminUI();}
-  await loadData();
+  await loadData();connectStore();
   /* Rodapé ainda sem “Realização” preenchida: usa o template da marca */
   const r=realizacao();if(!r.logos.length){r.logos=brandLogos(state.brand).map(ref=>({ref,scale:1}));footerChanged(true);}
 })();
+
+/* =========================================================
+   Importar notícia de um .docx
+   ---------------------------------------------------------
+   O documento segue o modelo da redação: “Sugestão de imagem” (com a
+   imagem logo abaixo), “Título:” e “Subtítulo:”, repetidos em PT, EN e
+   ES. Do bloco do idioma escolhido:
+     título antes do travessão → tag do evento (ex.: “UEG® Week 2026”)
+     título depois do travessão → texto da notícia (nome do estudo em
+                                  negrito, quando vem antes de “:”)
+     subtítulo                 → subtítulo (se marcado)
+     imagem sugerida           → imagem de fundo
+     nomes do banco de doutores citados no texto → doutores da arte
+   ========================================================= */
+const W_NS="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+function docxParas(xml){
+  const doc=new DOMParser().parseFromString(xml,"application/xml");
+  return [...doc.getElementsByTagNameNS(W_NS,"p")].map(p=>{
+    let text="";
+    for(const n of p.getElementsByTagNameNS(W_NS,"*")){
+      if(n.localName==="t")text+=n.textContent;
+      else if(n.localName==="tab")text+=" ";
+      else if(n.localName==="br")text+=" ";
+    }
+    const imgs=[...p.getElementsByTagName("*")].filter(n=>n.localName==="blip").map(n=>n.getAttribute("r:embed")||n.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","embed")).filter(Boolean);
+    return{text:text.replace(/\s+/g," ").trim(),imgs};
+  });
+}
+const stripLabel=(t,re)=>t.replace(re,"").replace(/^\s*[:：]\s*/,"").trim();
+const safeTxt=t=>String(t).replace(/[<>]/g,"");
+function headlineFrom(t){
+  /* “PROFILE: seguimento…” → <b>PROFILE:</b> seguimento… */
+  const m=t.match(/^([^:]{2,40}):\s+(.+)$/);
+  return m?"<b>"+safeTxt(m[1])+":</b> "+safeTxt(m[2]):safeTxt(t);
+}
+async function importDocx(file){
+  const note=$("docImpNote");note.textContent="Lendo “"+file.name+"”…";
+  let JSZip;
+  try{JSZip=await loadScript(JSZIP_URL,"JSZip");}catch(e){note.textContent="Não foi possível carregar o leitor de .docx. Verifique a conexão e tente de novo.";return;}
+  let zip;
+  try{zip=await JSZip.loadAsync(file);}catch(e){note.textContent="Esse arquivo não parece um .docx válido. Salve como Documento do Word (.docx) e tente de novo.";return;}
+  const docXml=zip.file("word/document.xml");
+  if(!docXml){note.textContent="Não encontrei o texto do documento. Confira se é um .docx do Word.";return;}
+  const paras=docxParas(await docXml.async("string"));
+  const relsF=zip.file("word/_rels/document.xml.rels");const rels={};
+  if(relsF){const r=new DOMParser().parseFromString(await relsF.async("string"),"application/xml");
+    [...r.getElementsByTagName("Relationship")].forEach(x=>rels[x.getAttribute("Id")]=x.getAttribute("Target"));}
+
+  /* Blocos por idioma: cada “Título:” começa um bloco */
+  const isTitle=t=>/^t[íi]tulo\s*[:：]/i.test(t),isSub=t=>/^subt[íi]tulo\s*[:：]/i.test(t);
+  const starts=paras.map((p,i)=>isTitle(p.text)?i:-1).filter(i=>i>=0);
+  if(!starts.length){note.textContent="Não encontrei “Título:” no documento. O modelo esperado tem “Título:” e “Subtítulo:”.";return;}
+  const want=+$("docImpLang").value||0,bi=Math.min(want,starts.length-1);
+  const from=starts[bi],to=bi+1<starts.length?starts[bi+1]:paras.length;
+  const block=paras.slice(from,to);
+  const title=stripLabel(block[0].text,/^t[íi]tulo/i);
+  const subP=block.find(p=>isSub(p.text));const subtitle=subP?stripLabel(subP.text,/^subt[íi]tulo/i):"";
+  const body=block.map(p=>p.text).join(" ");
+
+  /* Título: “Evento – Estudo: texto” */
+  const parts=title.split(/\s+[–—-]\s+/);
+  let ev="",head=title;
+  if(parts.length>1&&parts[0].length<=45){ev=parts[0];head=parts.slice(1).join(" – ");}
+  state.eventTag=ev;$("eventTag").value=ev;
+  state.headline=headlineFrom(head);
+  state.subtitle=$("docImpSub").checked&&subtitle?safeTxt(subtitle):"";
+  setRtes();
+
+  /* Imagem sugerida: a primeira depois de “Sugestão de imagem” (ou a primeira do documento) */
+  const sug=paras.findIndex(p=>/sugest[ãa]o de imagem/i.test(p.text));
+  const withImg=paras.slice(Math.max(0,sug)).find(p=>p.imgs.length)||paras.find(p=>p.imgs.length);
+  let gotImg=false;
+  if(withImg){const target=rels[withImg.imgs[0]];
+    if(target){const path=target.startsWith("/")?target.slice(1):"word/"+target.replace(/^\.\//,"");
+      const f=zip.file(path);
+      if(f){const ext=path.split(".").pop().toLowerCase();const blob=new Blob([await f.async("uint8array")],{type:MIME[ext]||"image/jpeg"});
+        try{state.bg.src=await fileToDataUrl(blob,3600,"image/jpeg",.92);state.bg.g={cx:.5,cy:.5,z:1};state.bg.per={};syncSideBg();gotImg=true;}catch(e){console.warn(e);}}}}
+
+  /* Doutores do banco citados no texto (nome completo, sem acento e sem “Dr.”) */
+  const plain=t=>" "+slug(t).replace(/-/g," ")+" ";
+  const hay=plain(body);
+  const found=bank.doctors.filter(d=>{const n=plain(String(d.name||"").replace(/^(dra?|prof[ae]?)\.?\s+/i,"")).trim();return n.split(" ").length>=2&&hay.includes(" "+n+" ");}).slice(0,MAXDOCS);
+  if(found.length)state.docs=found.map(d=>({id:uid(),dbId:d.id,syncedAt:d.updatedAt,name:d.name,crm:d.crm,src:d.src,cx:d.cx,cy:d.cy,z:d.z}));
+  renderDocs();scheduleAll();save();
+
+  const langs=["português","inglês","espanhol"];
+  const msg=["Importado ("+langs[bi]+(bi!==want?", o documento não tem "+langs[want]:"")+")"];
+  msg.push(ev?"tag “"+ev+"”":"sem tag de evento");
+  msg.push(gotImg?"imagem de fundo aplicada":"sem imagem no documento");
+  msg.push(found.length?"doutores: "+found.map(d=>d.name).join(", "):"nenhum doutor do banco citado no texto (os da arte foram mantidos)");
+  note.textContent=msg.join(" · ")+". Revise o texto antes de exportar.";
+  toast("Notícia importada de “"+file.name+"”.",3500);
+}
+function wireDocImport(){
+  const box=$("docImp"),inp=$("docImpFile");
+  try{const l=localStorage.getItem("gerador-docimp-lang");if(l!=null)$("docImpLang").value=l;$("docImpSub").checked=localStorage.getItem("gerador-docimp-sub")==="1";}catch(e){}
+  $("docImpLang").addEventListener("change",()=>{try{localStorage.setItem("gerador-docimp-lang",$("docImpLang").value);}catch(e){}});
+  $("docImpSub").addEventListener("change",()=>{try{localStorage.setItem("gerador-docimp-sub",$("docImpSub").checked?"1":"0");}catch(e){}});
+  $("docImpBtn").addEventListener("click",()=>inp.click());
+  inp.addEventListener("change",()=>{const f=inp.files[0];inp.value="";if(f)importDocx(f);});
+  box.addEventListener("dragover",e=>{if([...e.dataTransfer.types].includes("Files")){e.preventDefault();e.stopPropagation();box.classList.add("over");}});
+  box.addEventListener("dragleave",()=>box.classList.remove("over"));
+  box.addEventListener("drop",e=>{e.preventDefault();e.stopPropagation();box.classList.remove("over");
+    const f=[...e.dataTransfer.files].find(f=>/\.docx$/i.test(f.name));if(f)importDocx(f);else toast("Solte um arquivo .docx.");});
+}

@@ -1,0 +1,4578 @@
+{
+  "cores": {
+    "tribemd": {
+      "escura": "#563f99",
+      "clara": "#b58fff"
+    },
+    "oncologia": {
+      "escura": "#144c6f",
+      "clara": "#69c3c4"
+    },
+    "hemo": {
+      "escura": "#b52b2b",
+      "clara": "#ed1c24"
+    },
+    "branca": "#f3f3f3",
+    "preta": "#2a2a2a"
+  },
+  "aparencia": {
+    "sombra_fotos": 0.196
+  },
+  "medicos": [
+    {
+      "id": "d_acy-telles-de-souza-quixada",
+      "nome": "Acy Telles de Souza Quixada",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_adriana-scheliga",
+      "nome": "Adriana Scheliga",
+      "crm": "",
+      "arquivo": "adriana-scheliga.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_ajay-kirtane",
+      "nome": "Ajay Kirtane",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_aknar-calabrich",
+      "nome": "Aknar Calabrich",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_alberto-colella-cervone",
+      "nome": "Alberto Colella Cervone",
+      "crm": "CRM-SP: 169442",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_alessandra-akemi-kawassaki-joh",
+      "nome": "Alessandra Akemi Kawassaki Johann",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_alessandro-pasqualotto",
+      "nome": "Alessandro Pasqualotto",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_alexander-benchimol",
+      "nome": "Alexander Benchimol",
+      "crm": "CRM-RJ: 66031-0",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_alexandre-azevedo",
+      "nome": "Alexandre Azevedo",
+      "crm": "CRM-SP: 101604 - RQE 42484",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_alexandre-jacome",
+      "nome": "Alexandre Jacome",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_alexandre-kajita",
+      "nome": "Alexandre Kajita",
+      "crm": "CRM-SP: 138387 - RQE 97234",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_ana-carolina-gandia-bonini",
+      "nome": "Ana Carolina Gandia Bonini",
+      "crm": "",
+      "arquivo": "ana-carolina-gandia-bonini.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_ana-carolina-salles",
+      "nome": "Ana Carolina Salles",
+      "crm": "",
+      "arquivo": "ana-carolina-salles.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_ana-garrido",
+      "nome": "Ana Garrido",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_ana-gelatti",
+      "nome": "Ana Gelatti",
+      "crm": "",
+      "arquivo": "ana-gelatti.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_ana-izabela-kazzi",
+      "nome": "Ana Izabela Kazzi",
+      "crm": "CRM-MG: 52563",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_ana-luzia-schriefer",
+      "nome": "Ana Lúzia Schriefer",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_andrea-bauer",
+      "nome": "Andrea Bauer",
+      "crm": "",
+      "arquivo": "andrea-bauer.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_andrea-shimada",
+      "nome": "Andrea Shimada",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_andrei-sposito",
+      "nome": "Andrei Sposito",
+      "crm": "",
+      "arquivo": "andrei-sposito.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_andressa-azeredo",
+      "nome": "Andressa Azeredo",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_andressa-heimbecher",
+      "nome": "Andressa Heimbecher",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_andrezza-bertolaci-medina",
+      "nome": "Andrezza Bertolaci Medina",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_andre-dias-americo",
+      "nome": "André Dias Américo",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_andre-zimerman",
+      "nome": "André Zimerman",
+      "crm": "",
+      "arquivo": "andre-zimerman.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_anelisa-coutinho",
+      "nome": "Anelisa Coutinho",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_angelo-brito",
+      "nome": "Angelo Brito",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_antonio-aurelio",
+      "nome": "Antonio Aurelio",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_antonio-c-p-chagas",
+      "nome": "Antonio C. P. Chagas",
+      "crm": "CRM-SP: 30143",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_antonio-carlos-buzaid",
+      "nome": "Antonio Carlos Buzaid",
+      "crm": "",
+      "arquivo": "antonio-carlos-buzaid.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_antonio-cury",
+      "nome": "Antonio Cury",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_antonio-dal-pizzol",
+      "nome": "Antonio Dal Pizzol",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_apoena-alves-lobato",
+      "nome": "Apoena Alves Lobato",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_arnaldo-colombo",
+      "nome": "Arnaldo Colombo",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_aumilto-silva",
+      "nome": "Aumilto Silva",
+      "crm": "",
+      "arquivo": "aumilto-silva.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_breno-gusmao",
+      "nome": "Breno Gusmão",
+      "crm": "CRM-SP: 166471",
+      "arquivo": "breno-gusmao.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_brian-slomovitz",
+      "nome": "Brian Slomovitz",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_bruno-halpern",
+      "nome": "Bruno Halpern",
+      "crm": "CRM-SP: 124905 - RQE 55372",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_bruno-kosa-lino-duarte",
+      "nome": "Bruno Kosa Lino Duarte",
+      "crm": "CRM-SP: 134782",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_bruno-mahler-mioto",
+      "nome": "Bruno Mahler Mioto",
+      "crm": "CRM-SP: 112007 - RQE 89316",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_bruno-nazar",
+      "nome": "Bruno Nazar",
+      "crm": "CRM-RJ: 765767 - RQE 27193",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_byeong-keuk-kim",
+      "nome": "Byeong-Keuk Kim",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_caio-disserol",
+      "nome": "Caio Disserol",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_camila-yamada",
+      "nome": "Camila Yamada",
+      "crm": "CRM-SP: 118900",
+      "arquivo": "camila-yamada.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_carlos-barrios",
+      "nome": "Carlos Barrios",
+      "crm": "",
+      "arquivo": "carlos-barrios.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_carlos-eduardo-montenegro",
+      "nome": "Carlos Eduardo Montenegro",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_carlos-dos-anjos",
+      "nome": "Carlos dos Anjos",
+      "crm": "",
+      "arquivo": "carlos-dos-anjos.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_carmita-abdo",
+      "nome": "Carmita Abdo",
+      "crm": "CRM: 22932 - RQE 6285",
+      "arquivo": "carmita-abdo.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_caroline-secatto",
+      "nome": "Caroline Secatto",
+      "crm": "",
+      "arquivo": "caroline-secatto.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_catarina-de-moraes-braga",
+      "nome": "Catarina de Moraes Braga",
+      "crm": "CRM: 24552 - RQE 10008",
+      "arquivo": "catarina-de-moraes-braga.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_celso-arrais",
+      "nome": "Celso Arrais",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_christine-parseghian",
+      "nome": "Christine Parseghian",
+      "crm": "",
+      "arquivo": "christine-parseghian.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_cintia-cercato",
+      "nome": "Cintia Cercato",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_cladia-ottaiano",
+      "nome": "Cladia Ottaiano",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_clara-lapa",
+      "nome": "Clara Lapa",
+      "crm": "CRM-SP: 38520 - RQE 32024",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_clarissa-baldotto",
+      "nome": "Clarissa Baldotto",
+      "crm": "CRM-RJ: 5270531-4",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_claudia-maccali",
+      "nome": "Claudia Maccali",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_claudio-rocha",
+      "nome": "Claudio Rocha",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_claudia-souza",
+      "nome": "Cláudia Souza",
+      "crm": "CRM-MG: 32525 - RQE 13768",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_cristina-saura",
+      "nome": "Cristina Saura",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_cesar-fernandes",
+      "nome": "César Fernandes",
+      "crm": "CRM: 25734 - RQE 8368",
+      "arquivo": "cesar-fernandes.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_cicero-martins",
+      "nome": "Cícero Martins",
+      "crm": "CRM-CE: 20537",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_dalva-poyares",
+      "nome": "Dalva Poyares",
+      "crm": "CRM-SP: 52457",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_dana-chase",
+      "nome": "Dana Chase",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_daniel-coutinho",
+      "nome": "Daniel Coutinho",
+      "crm": "CRM-MT: 6083",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_daniel-girardi",
+      "nome": "Daniel Girardi",
+      "crm": "CRM-DF: 23440",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_daniel-martinez",
+      "nome": "Daniel Martinez",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_daniel-preto",
+      "nome": "Daniel Preto",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_daniel-vargas",
+      "nome": "Daniel Vargas",
+      "crm": "",
+      "arquivo": "daniel-vargas.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_daniel-wagner",
+      "nome": "Daniel Wagner",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_daniela-dornelles-rosa",
+      "nome": "Daniela Dornelles Rosa",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_daniela-pezzutti",
+      "nome": "Daniela Pezzutti",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_danilo-tavares",
+      "nome": "Danilo Tavares",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_deepak-bhatt-md-mph-mba-facc-f",
+      "nome": "Deepak Bhatt",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_denis-jardim",
+      "nome": "Denis Jardim",
+      "crm": "CRM-SP: 124598 - RQE 79798",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_denise-franco",
+      "nome": "Denise Franco",
+      "crm": "CRM-SP: 54481 - RQE 18096",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_diego-falci",
+      "nome": "Diego Falci",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_diego-villa-cle",
+      "nome": "Diego Villa Clé",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_dimytri-siqueira",
+      "nome": "Dimytri Siqueira",
+      "crm": "CRM-SP: 114851 - RQE 75231",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_diogo-bugano",
+      "nome": "Diogo Bugano",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_divaka-perera",
+      "nome": "Divaka Perera",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_duilio-rocha-filho",
+      "nome": "Duílio Rocha Filho",
+      "crm": "CRM-CE: 8309 - RQE 3545",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_debora-gagliato",
+      "nome": "Débora Gagliato",
+      "crm": "",
+      "arquivo": "debora-gagliato.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:42:55"
+    },
+    {
+      "id": "d_edileide-de-barros-correia",
+      "nome": "Edileide de Barros Correia",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_eduardo-cordioli",
+      "nome": "Eduardo Cordioli",
+      "crm": "CRM: 90587 - RQE 58058",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_eduardo-doria-filho",
+      "nome": "Eduardo Doria Filho",
+      "crm": "CRM-RJ: 1321285 - RQE 53956",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_elenaide-coutinho-nunes",
+      "nome": "Elenaide Coutinho Nunes",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_erica-lammerhirt-ottoni",
+      "nome": "Erica Lammerhirt Ottoni",
+      "crm": "CRM-RS: 31154",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_erica-silva",
+      "nome": "Erica Silva",
+      "crm": "CRM-MG: 57377",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_erika-paniago",
+      "nome": "Erika Paniago",
+      "crm": "CRM-RJ: 690422 - RQE 23.560-23.561",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_erika-ruiz-garcia",
+      "nome": "Erika Ruiz García",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fabiana-rached",
+      "nome": "Fabiana Rached",
+      "crm": "CRM-SP: 112035 - RQE 110404",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fabianne-carlesse",
+      "nome": "Fabianne Carlesse",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fabio-fernandes",
+      "nome": "Fabio Fernandes",
+      "crm": "CRM-SP: 75597",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fabio-kater",
+      "nome": "Fabio Kater",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fabio-schutz",
+      "nome": "Fabio Schutz",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fabio-sandoli-brito",
+      "nome": "Fabio Sândoli Brito",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_federico-losco",
+      "nome": "Federico Losco",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_felipe-malafaia",
+      "nome": "Felipe Malafaia",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_felipe-moraes",
+      "nome": "Felipe Moraes",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_felippe-previdi",
+      "nome": "Felippe Previdi",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_felix-ramires",
+      "nome": "Felix Ramires",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fernanda-antonacio",
+      "nome": "Fernanda Antonacio",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fernanda-casarotto",
+      "nome": "Fernanda Casarotto",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fernanda-colombo",
+      "nome": "Fernanda Colombo",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fernando-barroso-duarte",
+      "nome": "Fernando Barroso Duarte",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fernando-herz-wolff",
+      "nome": "Fernando Herz Wolff",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fernando-maluf",
+      "nome": "Fernando Maluf",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fernando-pericole",
+      "nome": "Fernando Pericole",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fernando-vidigal",
+      "nome": "Fernando Vidigal",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_filipe-f-justus",
+      "nome": "Filipe F. Justus",
+      "crm": "CRM-PR: 36632",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_flavio-tarasoutchi",
+      "nome": "Flavio Tarasoutchi",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_flavio-telles",
+      "nome": "Flavio Telles",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_flavia-bittar",
+      "nome": "Flávia Bittar",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_francelise-cavassin",
+      "nome": "Francelise Cavassin",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_francois-clement-bidard",
+      "nome": "François-Clément Bidard",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_frederico-dall-orto",
+      "nome": "Frederico Dall Orto",
+      "crm": "CRM-MG: 40743",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_fabio-pires",
+      "nome": "Fábio Pires",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_gabriel-scarpioni-barbosa",
+      "nome": "Gabriel Scarpioni Barbosa",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_gerald-prager",
+      "nome": "Gerald Prager",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_ghassan-k-abou-alfa",
+      "nome": "Ghassan K. Abou-Alfa",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_gilson-gabriel-viana-veloso",
+      "nome": "Gilson Gabriel Viana Veloso",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_gilson-viana-veloso",
+      "nome": "Gilson Viana Veloso",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_giovanni-luidi",
+      "nome": "Giovanni Luidi",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_giovanni-de-manzoni",
+      "nome": "Giovanni de Manzoni",
+      "crm": "",
+      "arquivo": "giovanni-de-manzoni.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_gisah-guilgen",
+      "nome": "Gisah Guilgen",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_glaucia-carneiro",
+      "nome": "Glaucia Carneiro",
+      "crm": "CRM: 100551 - RQE 27619",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_graziela-dal-mollin",
+      "nome": "Graziela Dal Mollin",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_guilherme-harada",
+      "nome": "Guilherme Harada",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_guilherme-perini",
+      "nome": "Guilherme Perini",
+      "crm": "CRM-SP: 114634",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_gustavo-bretas",
+      "nome": "Gustavo Bretas",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_gustavo-fernandes",
+      "nome": "Gustavo Fernandes",
+      "crm": "CRM: 16558",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_gustavo-schvartsman",
+      "nome": "Gustavo Schvartsman",
+      "crm": "CRM-SP: 156477 - RQE 87552",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_hamilton-cirne",
+      "nome": "Hamilton Cirne",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_helano-carioca-freitas",
+      "nome": "Helano Carioca Freitas",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_henrique-ribeiro",
+      "nome": "Henrique Ribeiro",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_ibraim-masciarelli",
+      "nome": "Ibraim Masciarelli",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_iuri-neville",
+      "nome": "Iuri Neville",
+      "crm": "CRM: 142464",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_ivna-girard-cunha-vieira-lima",
+      "nome": "Ivna Girard Cunha Vieira Lima",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_jacob-sands",
+      "nome": "Jacob Sands",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_james-farley-rafael-maciel",
+      "nome": "James Farley Rafael Maciel",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_jayr-schmidt-filho",
+      "nome": "Jayr Schmidt Filho",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_jerusa-karina-miqueloto",
+      "nome": "Jerusa Karina Miqueloto",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_jessica-natuline-ianof",
+      "nome": "Jessica Natuline Ianof",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_joost-daemen",
+      "nome": "Joost Daemen",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_jordi-rimola",
+      "nome": "Jordi Rimola",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_jose-carlos-nicolau",
+      "nome": "José Carlos Nicolau",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_jose-rocha-faria-neto",
+      "nome": "José Rocha Faria Neto",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_joyce-maria-annichino-bizzacch",
+      "nome": "Joyce Maria Annichino Bizzacchi",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_joao-paulo-ayub",
+      "nome": "João Paulo Ayub",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_joao-paulo-de-vasconcelos-leit",
+      "nome": "João Paulo de Vasconcelos Leitão",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_joao-pedro-dutra",
+      "nome": "João Pedro Dutra",
+      "crm": "CRM-SC: 26943",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_joao-ricardo-fernandes",
+      "nome": "João Ricardo Fernandes",
+      "crm": "CRM-SP: 116051",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_joao-salles",
+      "nome": "João Salles",
+      "crm": "CRM-SP: 83123 - RQE 43764",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_juliana-matos-pessoa",
+      "nome": "Juliana Matos Pessoa",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_juliana-ominelli",
+      "nome": "Juliana Ominelli",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_juliana-souza-lima",
+      "nome": "Juliana Souza Lima",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_karine-trindade",
+      "nome": "Karine Trindade",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_keith-c-ferdinand-md-facc-faha",
+      "nome": "Keith C. Ferdinand",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_kleisson-antonio-pontes-maia",
+      "nome": "Kleisson Antônio Pontes Maia",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_larissa-muller",
+      "nome": "Larissa Muller",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_laura-parolin",
+      "nome": "Laura Parolin",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_leandro-goncalves-oliveira",
+      "nome": "Leandro Gonçalves Oliveira",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_leandro-jonata-oliveira",
+      "nome": "Leandro Jonata Oliveira",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_lenisa-raboni",
+      "nome": "Lenisa Raboni",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_leonardo-carvalho",
+      "nome": "Leonardo Carvalho",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_leonardo-da-fonseca",
+      "nome": "Leonardo da Fonseca",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_leopoldo-piegas",
+      "nome": "Leopoldo Piegas",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_licio-augusto",
+      "nome": "Licio Augusto",
+      "crm": "CRM-SP: 58088",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_ligia-nasi-laranjeira",
+      "nome": "Ligia Nasi Laranjeira",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_lilian-mazza",
+      "nome": "Lilian Mazza",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_livia-melro",
+      "nome": "Livia Melro",
+      "crm": "",
+      "arquivo": "livia-melro.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_lorena-lobo-de-figueiredo-pont",
+      "nome": "Lorena Lobo de Figueiredo Pontes",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_lucas-freire-castelo",
+      "nome": "Lucas Freire Castelo",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_lucas-uratani",
+      "nome": "Lucas Uratani",
+      "crm": "",
+      "arquivo": "lucas-uratani.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_luciana-amaganijan",
+      "nome": "Luciana Amaganijan",
+      "crm": "CRM-SP: 104559",
+      "arquivo": "luciana-amaganijan.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_luciano-costa",
+      "nome": "Luciano Costa",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_luciano-drager",
+      "nome": "Luciano Drager",
+      "crm": "CRM-SP: 95187",
+      "arquivo": "luciano-drager.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_luis-fernando-correia",
+      "nome": "Luis Fernando Correia",
+      "crm": "",
+      "arquivo": "luis-fernando-correia.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_luiz-bortolotto",
+      "nome": "Luiz Bortolotto",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_luiz-dieckmann",
+      "nome": "Luiz Dieckmann",
+      "crm": "CRM: 133853 - RQE 38659",
+      "arquivo": "luiz-dieckmann.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_luiz-gaiotto",
+      "nome": "Luiz Gaiotto",
+      "crm": "CRM: 202563 - RQE 99540",
+      "arquivo": "luiz-gaiotto.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_luiza-dib-batista-bugiato-fari",
+      "nome": "Luiza Dib Batista Bugiato Faria",
+      "crm": "",
+      "arquivo": "luiza-dib-batista-bugiato-faria.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_luke-laffin",
+      "nome": "Luke Laffin",
+      "crm": "",
+      "arquivo": "luke-laffin.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_ligia-lins",
+      "nome": "Lígia Lins",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_manesh-patel",
+      "nome": "Manesh Patel",
+      "crm": "",
+      "arquivo": "manesh-patel.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_manuel-maia",
+      "nome": "Manuel Maia",
+      "crm": "",
+      "arquivo": "manuel-maia.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_marcello-magri",
+      "nome": "Marcello Magri",
+      "crm": "",
+      "arquivo": "marcello-magri.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_marcelo-bellesso",
+      "nome": "Marcelo Bellesso",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_marcelo-corassa",
+      "nome": "Marcelo Corassa",
+      "crm": "CRM-SP: 153.651",
+      "arquivo": "marcelo-corassa.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_marcelo-montera",
+      "nome": "Marcelo Montera",
+      "crm": "CRM-RJ: 44758-7",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_marcelo-steiner",
+      "nome": "Marcelo Steiner",
+      "crm": "CRM: 109535 - RQE 34447",
+      "arquivo": "marcelo-steiner.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_marcos-camandaroba",
+      "nome": "Marcos Camandaroba",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_marcos-magalhaes",
+      "nome": "Marcos Magalhães",
+      "crm": "",
+      "arquivo": "marcos-magalhaes.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_marcos-roberto-loreto",
+      "nome": "Marcos Roberto Loreto",
+      "crm": "",
+      "arquivo": "marcos-roberto-loreto.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_marcus-kodama",
+      "nome": "Marcus Kodama",
+      "crm": "",
+      "arquivo": "marcus-kodama.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_marcus-vinicius-simoes",
+      "nome": "Marcus Vinicius Simões",
+      "crm": "",
+      "arquivo": "marcus-vinicius-simoes.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_maria-alzira-almeida-rocha",
+      "nome": "Maria Alzira Almeida Rocha",
+      "crm": "",
+      "arquivo": "maria-alzira-almeida-rocha.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_maria-bencivenga",
+      "nome": "Maria Bencivenga",
+      "crm": "",
+      "arquivo": "maria-bencivenga.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_maria-celeste",
+      "nome": "Maria Celeste",
+      "crm": "CRM-RS: 14578 - RQE 6449",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_maria-ignez-braghiroli",
+      "nome": "Maria Ignez Braghiroli",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_maria-ignez-freitas-melro-brag",
+      "nome": "Maria Ignez Freitas Melro Braghiroli",
+      "crm": "CRM-DF: 20756",
+      "arquivo": "maria-ignez-freitas-melro-braghiroli.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_maria-luiza-bazzo",
+      "nome": "Maria Luiza Bazzo",
+      "crm": "CRM: 1483",
+      "arquivo": "maria-luiza-bazzo.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_maria-reig",
+      "nome": "Maria Reig",
+      "crm": "",
+      "arquivo": "maria-reig.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_maria-de-santis",
+      "nome": "Maria de Santis",
+      "crm": "",
+      "arquivo": "maria-de-santis.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_mariana-bohns-michalowski",
+      "nome": "Mariana Bohns Michalowski",
+      "crm": "CRM-RS: 24518",
+      "arquivo": "mariana-bohns-michalowski.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_mariana-scaranti",
+      "nome": "Mariana Scaranti",
+      "crm": "",
+      "arquivo": "mariana-scaranti.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_mariana-wanderley-de-araujo",
+      "nome": "Mariana Wanderley de Araujo",
+      "crm": "",
+      "arquivo": "mariana-wanderley-de-araujo.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_marina-aguiar",
+      "nome": "Marina Aguiar",
+      "crm": "",
+      "arquivo": "marina-aguiar.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_marina-teixeira",
+      "nome": "Marina Teixeira",
+      "crm": "",
+      "arquivo": "marina-teixeira.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_martin-angel",
+      "nome": "Martin Angel",
+      "crm": "",
+      "arquivo": "martin-angel.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_martin-reck",
+      "nome": "Martin Reck",
+      "crm": "",
+      "arquivo": "martin-reck.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_mary-ellen-taplin",
+      "nome": "Mary-Ellen Taplin",
+      "crm": "",
+      "arquivo": "mary-ellen-taplin.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_maria-victoria-mateos-md-phd",
+      "nome": "María Victoria Mateos",
+      "crm": "",
+      "arquivo": "maria-victoria-mateos.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_mauricio-baptista-pereira",
+      "nome": "Mauricio Baptista Pereira",
+      "crm": "",
+      "arquivo": "mauricio-baptista-pereira.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_mauricio-barreto",
+      "nome": "Maurício Barreto",
+      "crm": "",
+      "arquivo": "mauricio-barreto.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_mauricio-littieri",
+      "nome": "Maurício Littieri",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_michael-gibson",
+      "nome": "Michael Gibson",
+      "crm": "",
+      "arquivo": "michael-gibson.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_michael-kleiner-shochat",
+      "nome": "Michael Kleiner Shochat",
+      "crm": "",
+      "arquivo": "michael-kleiner-shochat.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_michel-haddad",
+      "nome": "Michel Haddad",
+      "crm": "CRM: 145096 - RQE 51131",
+      "arquivo": "michel-haddad.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_miguel-angel-perales",
+      "nome": "Miguel-Angel Perales",
+      "crm": "",
+      "arquivo": "miguel-angel-perales.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_milena-mak",
+      "nome": "Milena Mak",
+      "crm": "",
+      "arquivo": "milena-mak.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_milena-tariki",
+      "nome": "Milena Tariki",
+      "crm": "",
+      "arquivo": "milena-tariki.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_mothaffar-rimawi",
+      "nome": "Mothaffar Rimawi",
+      "crm": "",
+      "arquivo": "mothaffar-rimawi.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_mouaz-al-mallah",
+      "nome": "Mouaz Al-Mallah",
+      "crm": "",
+      "arquivo": "mouaz-al-mallah.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_mucio-tavares",
+      "nome": "Mucio Tavares",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_murilo-luz",
+      "nome": "Murilo Luz",
+      "crm": "",
+      "arquivo": "murilo-luz.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_marcia-costa",
+      "nome": "Márcia Costa",
+      "crm": "CRM-SP: 128231 - RQE 66744",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_marcia-garnica",
+      "nome": "Márcia Garnica",
+      "crm": "",
+      "arquivo": "marcia-garnica.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:40:21"
+    },
+    {
+      "id": "d_marcio-zanini",
+      "nome": "Márcio Zanini",
+      "crm": "CRM-SP: 144013",
+      "arquivo": "marcio-zanini.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:35:08"
+    },
+    {
+      "id": "d_mario-issa",
+      "nome": "Mário Issa",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_natalia-nunes",
+      "nome": "Natalia Nunes",
+      "crm": "",
+      "arquivo": "natalia-nunes.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_nathalia-gimenes",
+      "nome": "Nathalia Gimenes",
+      "crm": "",
+      "arquivo": "nathalia-gimenes.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_natalia-zing",
+      "nome": "Natália Zing",
+      "crm": "",
+      "arquivo": "natalia-zing.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_navin-kapur",
+      "nome": "Navin Kapur",
+      "crm": "",
+      "arquivo": "navin-kapur.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_nilson-poppi",
+      "nome": "Nilson Poppi",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_norma-arteiro",
+      "nome": "Norma Arteiro",
+      "crm": "",
+      "arquivo": "norma-arteiro.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_oscar-guerra",
+      "nome": "Oscar Guerra",
+      "crm": "",
+      "arquivo": "oscar-guerra.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_osvaldo-castro",
+      "nome": "Osvaldo Castro",
+      "crm": "",
+      "arquivo": "osvaldo-castro.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:29:48"
+    },
+    {
+      "id": "d_paula-gusson",
+      "nome": "Paula Gusson",
+      "crm": "",
+      "arquivo": "paula-gusson.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_paula-otero",
+      "nome": "Paula Otero",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_paulo-henrique-alves-soares",
+      "nome": "Paulo Henrique Alves Soares",
+      "crm": "",
+      "arquivo": "paulo-henrique-alves-soares.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_paulo-henrique-mariano-de-alen",
+      "nome": "Paulo Henrique Mariano de Alencar",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_paulo-kassab",
+      "nome": "Paulo Kassab",
+      "crm": "",
+      "arquivo": "paulo-kassab.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_paulo-lages",
+      "nome": "Paulo Lages",
+      "crm": "",
+      "arquivo": "paulo-lages.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_paulo-otero",
+      "nome": "Paulo Otero",
+      "crm": "",
+      "arquivo": "paulo-otero.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_payal-kohli-md",
+      "nome": "Payal Kohli",
+      "crm": "",
+      "arquivo": "payal-kohli.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_pedro-barros",
+      "nome": "Pedro Barros",
+      "crm": "CRM-SP: 117754 - RQE 49806",
+      "arquivo": "pedro-barros.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_pedro-exman",
+      "nome": "Pedro Exman",
+      "crm": "",
+      "arquivo": "pedro-exman.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_pedro-freire",
+      "nome": "Pedro Freire",
+      "crm": "",
+      "arquivo": "pedro-freire.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_pedro-lemos-md-phd",
+      "nome": "Pedro Lemos",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_pedro-manoel-marques-garibaldi",
+      "nome": "Pedro Manoel Marques Garibaldi",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_pedro-moraes",
+      "nome": "Pedro Moraes",
+      "crm": "",
+      "arquivo": "pedro-moraes.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_pedro-uson",
+      "nome": "Pedro Uson",
+      "crm": "CRM-SP: 148243",
+      "arquivo": "pedro-uson.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_rachel-riechelmann",
+      "nome": "Rachel Riechelmann",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_rafael-schmerling",
+      "nome": "Rafael Schmerling",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_rafael-shemerling",
+      "nome": "Rafael Shemerling",
+      "crm": "",
+      "arquivo": "rafael-shemerling.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_rafaela-penalva",
+      "nome": "Rafaela Penalva",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_rafaela-veloso",
+      "nome": "Rafaela Veloso",
+      "crm": "",
+      "arquivo": "rafaela-veloso.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_rafel-dezen-gaiolla",
+      "nome": "Rafel Dezen Gaiolla",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_raissa-pierri-carvalho",
+      "nome": "Raissa Pierri Carvalho",
+      "crm": "",
+      "arquivo": "raissa-pierri-carvalho.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_raja-atreya",
+      "nome": "Raja Atreya",
+      "crm": "",
+      "arquivo": "raja-atreya.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_ramez-eskander",
+      "nome": "Ramez Eskander",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_raphael-boesche",
+      "nome": "Raphael Boesche",
+      "crm": "",
+      "arquivo": "raphael-boesche.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_remo-furtado",
+      "nome": "Remo Furtado",
+      "crm": "CRM-SP: 116719",
+      "arquivo": "remo-furtado.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_renata-bonadio",
+      "nome": "Renata Bonadio",
+      "crm": "CRM-SP: 156354 - RQE 91755",
+      "arquivo": "renata-bonadio.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_renata-d-alpino-peixoto",
+      "nome": "Renata D'Alpino Peixoto",
+      "crm": "",
+      "arquivo": "renata-d-alpino-peixoto.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:26:42"
+    },
+    {
+      "id": "d_renato-lopes",
+      "nome": "Renato Lopes",
+      "crm": "",
+      "arquivo": "renato-lopes.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_ricardo-holthausen",
+      "nome": "Ricardo Holthausen",
+      "crm": "CRM-RS: 23239 - RQE 17603",
+      "arquivo": "ricardo-holthausen.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_ricardo-pavanello",
+      "nome": "Ricardo Pavanello",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_roberta-saretta",
+      "nome": "Roberta Saretta",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_roberto-diletti",
+      "nome": "Roberto Diletti",
+      "crm": "",
+      "arquivo": "roberto-diletti.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_roberto-pestana",
+      "nome": "Roberto Pestana",
+      "crm": "",
+      "arquivo": "roberto-pestana.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_rodrigo-munhoz",
+      "nome": "Rodrigo Munhoz",
+      "crm": "",
+      "arquivo": "rodrigo-munhoz.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_romualdo-barroso",
+      "nome": "Romualdo Barroso",
+      "crm": "",
+      "arquivo": "romualdo-barroso.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_ronak-delewi",
+      "nome": "Ronak Delewi",
+      "crm": "",
+      "arquivo": "ronak-delewi.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_ronald-flumignan",
+      "nome": "Ronald Flumignan",
+      "crm": "CRM-SP: 124783 - RQE 33941",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_ronaldo-pineda",
+      "nome": "Ronaldo Pineda",
+      "crm": "CRM-SP: 192429 - RQE 127917",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_rubem-moreira",
+      "nome": "Rubem Moreira",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_ruffo-freitas",
+      "nome": "Ruffo Freitas",
+      "crm": "",
+      "arquivo": "ruffo-freitas.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_rui-weschenfelder",
+      "nome": "Rui Weschenfelder",
+      "crm": "",
+      "arquivo": "rui-weschenfelder.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_saibal-kar",
+      "nome": "Saibal Kar",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_samantha-cabral",
+      "nome": "Samantha Cabral",
+      "crm": "",
+      "arquivo": "samantha-cabral.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_samira-mascarenhas",
+      "nome": "Samira Mascarenhas",
+      "crm": "",
+      "arquivo": "samira-mascarenhas.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_sebastian-mondaca",
+      "nome": "Sebastián Mondaca",
+      "crm": "",
+      "arquivo": "sebastian-mondaca.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_shao-liang-chen",
+      "nome": "Shao-Liang Chen",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_sheila-martins",
+      "nome": "Sheila Martins",
+      "crm": "CRM-RS: 20989 - RQE 12198",
+      "arquivo": "sheila-martins.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_silvia-ayub",
+      "nome": "Silvia Ayub",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_stefano-perlini",
+      "nome": "Stefano Perlini",
+      "crm": "",
+      "arquivo": "stefano-perlini.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_suelen-martins",
+      "nome": "Suelen Martins",
+      "crm": "CRM-SP: 124393",
+      "arquivo": "suelen-martins.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_suelen-rodrigues-stallbaum",
+      "nome": "Suelen Rodrigues Stallbaum",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_sergio-luiz-arruda-parente-fil",
+      "nome": "Sérgio Luiz Arruda Parente Filho",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_talita-maira-bueno-da-silveira",
+      "nome": "Talita Maira Bueno da Silveira",
+      "crm": "",
+      "arquivo": "talita-maira-bueno-da-silveira.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_thais-fischer",
+      "nome": "Thais Fischer",
+      "crm": "",
+      "arquivo": "thais-fischer.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:24:15"
+    },
+    {
+      "id": "d_thamires-oliveira",
+      "nome": "Thamires Oliveira",
+      "crm": "",
+      "arquivo": "thamires-oliveira.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_thiago-nascimento",
+      "nome": "Thiago Nascimento",
+      "crm": "",
+      "arquivo": "thiago-nascimento.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_thomas-de-souza-patto-marconde",
+      "nome": "Thomás de Souza Patto Marcondes",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_tiago-cordeiro-felismino",
+      "nome": "Tiago Cordeiro Felismino",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_tiago-thalles-de-freitas",
+      "nome": "Tiago Thalles de Freitas",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_tomas-reinert",
+      "nome": "Tomas Reinert",
+      "crm": "",
+      "arquivo": "tomas-reinert.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_tony-mok",
+      "nome": "Tony Mok",
+      "crm": "",
+      "arquivo": "tony-mok.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_valeria-caceres",
+      "nome": "Valeria Cáceres",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_valquiria-maria-arruda-bandeir",
+      "nome": "Valquíria Maria Arruda Bandeira",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_veridiana-camargo",
+      "nome": "Veridiana Camargo",
+      "crm": "CRM-SP: 113.175",
+      "arquivo": "veridiana-camargo.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_vinicius-nunes",
+      "nome": "Vinicius Nunes",
+      "crm": "",
+      "arquivo": "vinicius-nunes.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_vinicius-campos-de-molla",
+      "nome": "Vinícius Campos de Molla",
+      "crm": "CRM-SP: 158287",
+      "arquivo": "vinicius-campos-de-molla.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_virgilio-souza",
+      "nome": "Virgilio Souza",
+      "crm": "",
+      "arquivo": "virgilio-souza.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_virginia-altoe-sessa",
+      "nome": "Virgínia Altoé Sessa",
+      "crm": "",
+      "arquivo": "virginia-altoe-sessa.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_vivian-antunes",
+      "nome": "Vivian Antunes",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_viviany-viana",
+      "nome": "Viviany Viana",
+      "crm": "",
+      "arquivo": "viviany-viana.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_vladmir-lima",
+      "nome": "Vladmir Lima",
+      "crm": "",
+      "arquivo": "vladmir-lima.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_wellington-fernandes-da-silva-",
+      "nome": "Wellington Fernandes da Silva Junior",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_william-fearon",
+      "nome": "William Fearon",
+      "crm": "",
+      "arquivo": "william-fearon.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_william-william",
+      "nome": "William William",
+      "crm": "CRM-SP: 104421 - RQE 123465",
+      "arquivo": "william-william.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_yelena-y-janjigian",
+      "nome": "Yelena Y. Janjigian",
+      "crm": "",
+      "arquivo": "yelena-y-janjigian.jpg",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    },
+    {
+      "id": "d_alvaro-lopes",
+      "nome": "Álvaro Lopes",
+      "crm": "",
+      "arquivo": "",
+      "enquadramento": {
+        "x": 0.5,
+        "y": 0.42,
+        "zoom": 1
+      },
+      "atualizado": "2026-11-24T15:18:54"
+    }
+  ],
+  "rodapes": [
+    {
+      "id": "r_oncologia-brasil-abbott",
+      "nome": "Oncologia Brasil – Abbott",
+      "imagem": "oncologia-brasil-abbott.png",
+      "largura": 943,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_oncologiabrasil",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_abbott",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:17"
+    },
+    {
+      "id": "r_oncologia-brasil-adium",
+      "nome": "Oncologia Brasil – Adium",
+      "imagem": "oncologia-brasil-adium.png",
+      "largura": 943,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_oncologiabrasil",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_adium",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:17"
+    },
+    {
+      "id": "r_oncologia-brasil-astrazeneca",
+      "nome": "Oncologia Brasil – AstraZeneca",
+      "imagem": "oncologia-brasil-astrazeneca.png",
+      "largura": 943,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_oncologiabrasil",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_astrazeneca",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:17"
+    },
+    {
+      "id": "r_oncologia-brasil-bayer",
+      "nome": "Oncologia Brasil – Bayer",
+      "imagem": "oncologia-brasil-bayer.png",
+      "largura": 943,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_oncologiabrasil",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_bayer",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:18"
+    },
+    {
+      "id": "r_oncologia-brasil-bristol-myers-squibb",
+      "nome": "Oncologia Brasil – Bristol Myers Squibb",
+      "imagem": "oncologia-brasil-bristol-myers-squibb.png",
+      "largura": 943,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_oncologiabrasil",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_bristol-myers-squibb",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:18"
+    },
+    {
+      "id": "r_oncologia-brasil-daiichi-sankyo",
+      "nome": "Oncologia Brasil – Daiichi Sankyo",
+      "imagem": "oncologia-brasil-daiichi-sankyo.png",
+      "largura": 943,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_oncologiabrasil",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_daiichi-sankyo",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:18"
+    },
+    {
+      "id": "r_oncologia-brasil-eurofarma",
+      "nome": "Oncologia Brasil – Eurofarma",
+      "imagem": "oncologia-brasil-eurofarma.png",
+      "largura": 943,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_oncologiabrasil",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_eurofarma",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:18"
+    },
+    {
+      "id": "r_oncologia-brasil-gilead",
+      "nome": "Oncologia Brasil – Gilead",
+      "imagem": "oncologia-brasil-gilead.png",
+      "largura": 943,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_oncologiabrasil",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_gilead",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:18"
+    },
+    {
+      "id": "r_hemomeeting-sanofi",
+      "nome": "Hemomeeting – Sanofi",
+      "imagem": "hemomeeting-sanofi.png",
+      "largura": 943,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_hemomeeting",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_sanofi",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:18"
+    },
+    {
+      "id": "r_hemomeeting-amgen",
+      "nome": "Hemomeeting – Amgen",
+      "imagem": "hemomeeting-amgen.png",
+      "largura": 943,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_hemomeeting",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_amgen",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:18"
+    },
+    {
+      "id": "r_oncologia-brasil-johnson-johnson",
+      "nome": "Oncologia Brasil – Johnson & Johnson",
+      "imagem": "oncologia-brasil-johnson-johnson.png",
+      "largura": 943,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_oncologiabrasil",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_johnson-johnson",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:18"
+    },
+    {
+      "id": "r_tribemd-merck",
+      "nome": "TribeMD – Merck",
+      "imagem": "tribemd-merck.png",
+      "largura": 725,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_merck",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:19"
+    },
+    {
+      "id": "r_oncologia-brasil-novartis",
+      "nome": "Oncologia Brasil – Novartis",
+      "imagem": "oncologia-brasil-novartis.png",
+      "largura": 943,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_oncologiabrasil",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_novartis",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:19"
+    },
+    {
+      "id": "r_oncologia-brasil-pfizer",
+      "nome": "Oncologia Brasil – Pfizer",
+      "imagem": "oncologia-brasil-pfizer.png",
+      "largura": 890,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_oncologiabrasil",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_pfizer",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:19"
+    },
+    {
+      "id": "r_oncologia-brasil-roche",
+      "nome": "Oncologia Brasil – Roche",
+      "imagem": "oncologia-brasil-roche.png",
+      "largura": 860,
+      "altura": 89,
+      "secoes": [
+        {
+          "titulo": "Realização",
+          "logos": [
+            {
+              "logo": "g_oncologiabrasil",
+              "escala": 1
+            },
+            {
+              "logo": "g_tribemd",
+              "escala": 1
+            }
+          ]
+        },
+        {
+          "titulo": "Apoio Educacional",
+          "logos": [
+            {
+              "logo": "f_roche",
+              "escala": 1
+            }
+          ]
+        }
+      ],
+      "ajustes": {
+        "layout": "inline",
+        "fill": false,
+        "logoH": 56,
+        "maxW": 190,
+        "gap": 28,
+        "secGap": 28,
+        "pad": 30,
+        "radius": 24,
+        "titleSize": 14,
+        "titleWeight": "600",
+        "align": "center",
+        "upper": false,
+        "titleColor": "#2a2a2a",
+        "lineColor": "#d9d6e0",
+        "lineW": 0,
+        "bg": "#ffffff",
+        "vMargin": 60
+      },
+      "atualizado": "2026-11-24T09:32:19"
+    }
+  ]
+}

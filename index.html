@@ -1,12 +1,13 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <!--
 =====================================================================
   GERADOR DE ARTES — TribeMD · Oncologia Brasil · Hemomeeting
-  (versão GitHub Pages: substitui o Gerador de rodapé)
+  (artefato do Claude: substitui o Gerador de rodapé)
 =====================================================================
-  ARQUIVOS DO SITE (todos na raiz do repositório)
+  ARQUIVOS DO ARTEFATO
     index.html ............... estrutura da página (este arquivo)
     style.css ................ todo o visual
     script.js ................ todo o comportamento
@@ -18,21 +19,20 @@
     dados/medicos/ ........... fotos dos doutores (JPG 800 × 800)
     dados/rodapes/ ........... PNG de cada rodapé salvo
 
-  BANCO DE DADOS = O REPOSITÓRIO
-  Todos leem os arquivos acima. Quem conecta a chave do GitHub
-  (botão “Conectar GitHub”) grava: cada alteração vira um commit, e o
-  GitHub Pages republica o site em 1–2 minutos. A chave fica salva só
-  no navegador de quem conectou.
+  BANCO DE DADOS
+  Os arquivos acima são a base. O que alguém com permissão de edição
+  inclui, edita ou exclui fica salvo no banco do próprio artefato (e as
+  imagens novas no armazenamento dele) e aparece na hora para todos.
 
   ESTRUTURA DA PÁGINA
-  1. Topo ...................... título, três abas e status do GitHub.
+  1. Topo ...................... título, abas e status do banco.
   2. Aba “Rodapé” .............. o Gerador de rodapé completo. O rodapé
                                  montado aqui é o mesmo usado nas artes.
   0. Aba “Conteúdo” ........... textos, fundo, identidade, médicos,
                                  rodapé e disclaimer (primeira aba).
   3. Aba “Gerar notícia” ....... monta todas as artes ao mesmo tempo.
   4. Aba “Banco de dados” ...... cores, sombra, doutores, logos e
-                                 rodapés salvos (lidos do repositório).
+                                 rodapés salvos.
   5. Diálogos .................. envio de logo, cadastro de doutor,
                                  puxar do banco, formato personalizado,
                                  Área do administrador e confirmação.
@@ -52,10 +52,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23563f99'/%3E%3Crect x='6' y='19' width='20' height='7' rx='2' fill='%23f3f3f3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=202611241536">
+<link rel="stylesheet" href="style.css?v=202611301720">
 </head>
 <body>
-<!-- ============ TOPO: título, abas e status da conexão com o GitHub ============ -->
+<!-- ============ TOPO: título, abas e status do banco ============ -->
 <header class="top">
   <h1><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></svg>Gerador de artes</h1>
   <nav class="maintabs" role="tablist" aria-label="Seções">
@@ -67,7 +67,7 @@
   <!-- Status do banco: “Somente leitura” ou a conta/repositório conectados -->
   <div class="adminchip" id="adminChip">
     <span class="dot"></span><span id="adminWho">Somente leitura</span>
-    <button class="btn small" id="adminBtn" type="button">Conectar GitHub</button>
+    
   </div>
 </header>
 
@@ -87,7 +87,6 @@
     <div class="f-lib" id="ftLib"></div>
     <p class="status" id="ftStatus">Carregando logos…</p>
     <!-- Atalho para a Área do administrador (mesmo botão do topo) -->
-    <button class="linkbtn" id="ftAdminLink" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Área do administrador</button>
   </aside>
   <aside id="paneSet" aria-label="Ajustes do rodapé" hidden>
     <div class="ptabs" role="tablist"><button role="tab" data-pane="lib" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12"/><circle cx="12" cy="8" r="1.5"/><path d="m21 13-3-3-6 6"/></svg>Biblioteca</button><button role="tab" data-pane="set" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ajustes</button></div>
@@ -128,6 +127,7 @@
         <p class="note" style="margin-top:4px">PNG com fundo transparente · <span class="dims" id="ftDims">—</span> <span id="ftFit"></span> · usado em todas as artes da aba Gerar notícia</p>
       </div>
       <div class="actions">
+        <button class="btn" id="ftImportBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>Importar rodapé</button>
         <button class="btn" id="ftSaveDb"><svg class="i" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg>Salvar no banco</button>
         <button class="btn" id="ftPsdBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Baixar PSD</button>
         <button class="btn primary" id="ftPngBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Baixar PNG</button>
@@ -172,6 +172,17 @@
 <section class="tabpanel" id="tab-content" role="tabpanel" aria-labelledby="t-content" hidden>
   <div class="cgrid">
     <div class="cform">
+
+      <!-- Importar notícia de um .docx: preenche tag, texto, imagem e doutores -->
+      <section class="cstep docimp" id="docImp">
+        <div class="docimp-row">
+          <button class="btn primary" id="docImpBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3 3 3-3"/></svg>Importar notícia (.docx)</button>
+          <label class="docimp-lang">Idioma <select id="docImpLang"><option value="0">Português</option><option value="1">Inglês</option><option value="2">Espanhol</option></select></label>
+          <label class="check"><input type="checkbox" id="docImpSub"> Incluir subtítulo</label>
+        </div>
+        <p class="note" id="docImpNote">Escolha ou solte aqui o documento da notícia. Tag do evento, texto, imagem de fundo e doutores do banco citados no texto são preenchidos sozinhos.</p>
+        <input type="file" id="docImpFile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+      </section>
 
       <!-- 1. Identidade visual: só os botões das marcas -->
       <section class="cstep">
@@ -326,7 +337,7 @@
   <div class="dbbanner" id="dbBanner">
     <svg class="i" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
     <span id="dbBannerTxt"></span>
-    <button class="btn small" id="dbBannerBtn" type="button">Conectar GitHub</button>
+    
   </div>
   <div class="dbgrid">
     <div class="card" id="cardColors">
@@ -458,25 +469,34 @@
     <div class="dlg-actions"><button class="btn" id="cropCancel" type="button">Cancelar</button><button class="btn primary" id="cropApply" type="button">Aplicar recorte</button></div>
   </div>
 </dialog>
-<!-- ============ ÁREA DO ADMINISTRADOR ============
-     Conecta o site ao repositório com uma chave do GitHub (fine-grained
-     token, “Contents: Read and write” só neste repositório). A chave
-     fica guardada só neste navegador. -->
-<dialog id="admDlg">
-  <form method="dialog" class="dlg" onsubmit="return false">
-    <div class="dlg-head"><h2>Área do administrador</h2><button class="ico del" id="admX" type="button" aria-label="Fechar">×</button></div>
-    <p class="note">Conecte com a sua chave do GitHub. Com ela, o que você publicar, trocar ou remover (logos, doutores, cores, sombra e rodapés salvos) vale para todos que usam o gerador.</p>
-    <div class="field"><label for="admRepo">Repositório</label><input class="txt" id="admRepo" placeholder="usuario/gerador-rodape" autocomplete="off" spellcheck="false"></div>
-    <div class="field"><label for="admBranch">Branch</label><input class="txt" id="admBranch" placeholder="main" autocomplete="off" spellcheck="false"></div>
-    <div class="field"><label for="admToken">Chave do GitHub (token)</label><input class="txt" id="admToken" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"></div>
-    <label class="check"><input type="checkbox" id="admRemember" checked> Lembrar neste navegador</label>
-    <p class="note" id="admNote" role="alert"></p>
-    <div class="dlg-actions"><button class="btn" id="admCancel" type="button">Cancelar</button><button class="btn primary" id="admConnect" type="button">Conectar</button></div>
-  </form>
+<!-- ============ IMPORTAR RODAPÉ (importar-rodape.js) ============
+     Recria o rodapé a partir de uma imagem: acha a caixa, os títulos e
+     os logos; os que não estão na biblioteca podem ser importados agora
+     ou depois (ficam como recorte provisório, marcados “Pendente”). -->
+<dialog id="irDlg" class="xwide">
+  <div class="dlg">
+    <div class="dlg-head"><h2>Importar rodapé</h2><button class="ico del" id="irX" type="button" aria-label="Fechar">×</button></div>
+    <div class="dropz" id="irDrop" tabindex="0" role="button"><b>Solte aqui a imagem do rodapé</b>ou clique para escolher · PNG, JPG ou WEBP · pode ser só o rodapé ou a arte inteira</div>
+    <input type="file" id="irFile" accept="image/png,image/jpeg,image/webp" hidden>
+    <div id="irWork" hidden>
+      <div class="ir-stage checker"><canvas id="irCv" aria-label="Imagem importada. Arraste para marcar a área do rodapé."></canvas></div>
+      <div class="ir-bar">
+        <span class="note">Verde: logo reconhecido · laranja: não encontrado · cinza: título. Se a área errar, arraste sobre a imagem para marcar só o rodapé.</span>
+        <button class="btn small" id="irFull" type="button">Ver imagem inteira</button>
+        <button class="btn small" id="irSwap" type="button">Trocar imagem</button>
+      </div>
+      <p class="note ir-status" id="irStatus" role="status"></p>
+      <div class="ir-secs" id="irSecs"></div>
+    </div>
+    <div class="dlg-actions"><button class="btn" id="irCancel" type="button">Cancelar</button><button class="btn primary" id="irApply" type="button" disabled>Recriar rodapé</button></div>
+  </div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <!-- Todo o comportamento da página está em script.js -->
-<script src="script.js?v=202611241536"></script>
+<script src="script.js?v=202611301720"></script>
+<script src="importar-rodape.js?v=202611301720"></script>
 <script>document.querySelectorAll(".acc > summary button").forEach(b=>b.addEventListener("click",e=>e.preventDefault()));</script>
 </body>
 </html>
+
+</body></html>
