@@ -816,16 +816,29 @@ function splitLong(t,maxW,measure){
   if(cur)out.push(cur);return out;
 }
 let wrapSplit=false;   /* avisa headMetrics que alguma palavra precisou ser cortada */
+/* Texto da notícia: “®” e “™” menores e elevados, como nas tags.
+   SUP_K = tamanho do símbolo; SUP_UP = quanto sobe a linha de base. */
+const SUP_K=.55,SUP_UP=.3,SUP_GAP=.03;
+function richTokW(ctx,t,b,fs){
+  if(!MARK_RE.test(t)){ctx.font=`${b?700:400} ${fs}px ${FONT}`;return ctx.measureText(t).width;}
+  return markParts(t).reduce((a,p)=>{ctx.font=`${b?700:400} ${p.m?fs*SUP_K:fs}px ${FONT}`;return a+ctx.measureText(p.t).width+(p.m?fs*SUP_GAP:0);},0);
+}
+function richTokDraw(ctx,t,b,fs,x,by){
+  if(!MARK_RE.test(t)){ctx.font=`${b?700:400} ${fs}px ${FONT}`;ctx.fillText(t,x,by);return;}
+  markParts(t).forEach(p=>{const sz=p.m?fs*SUP_K:fs;ctx.font=`${b?700:400} ${sz}px ${FONT}`;
+    if(p.m){x+=fs*SUP_GAP;ctx.fillText(p.t,x,by-fs*SUP_UP);}else ctx.fillText(p.t,x,by);
+    x+=ctx.measureText(p.t).width;});
+}
 function wrapRich(ctx,lines,fs,maxW){
   const out=[];const font=b=>`${b?700:400} ${fs}px ${FONT}`;
   for(const runs of lines){
     const toks=[];runs.forEach(r=>r.t.split(/(\s+)/).forEach(t=>{if(t)toks.push({t:/^\s+$/.test(t)?" ":t,b:r.b});}));
     let cur=[],cw=0;const trim=()=>{while(cur.length&&cur[cur.length-1].t===" "){cw-=cur.pop().w;}};
     for(const tk0 of toks){
-      ctx.font=font(tk0.b);
-      const parts=tk0.t===" "?[" "]:splitLong(tk0.t,maxW,x=>ctx.measureText(x).width);
+      const mw=x=>richTokW(ctx,x,tk0.b,fs);
+      const parts=tk0.t===" "?[" "]:splitLong(tk0.t,maxW,mw);
       if(parts.length>1)wrapSplit=true;
-      for(const pt of parts){const tk={...tk0,t:pt};const w=ctx.measureText(pt).width;
+      for(const pt of parts){const tk={...tk0,t:pt};const w=mw(pt);
         if(tk.t===" "){if(!cur.length)continue;cur.push({...tk,w});cw+=w;continue;}
         if(cw+w>maxW&&cur.length){trim();out.push({items:cur,w:cw,last:false});cur=[];cw=0;}
         cur.push({...tk,w});cw+=w;}
@@ -841,7 +854,7 @@ function drawRich(ctx,lines,x,y,fs,lh,maxW,al,col){
     let cx=x,extra=0;
     if(al==="center")cx=x+(maxW-L.w)/2;
     else if(al==="justify"&&!L.last&&spaces)extra=(maxW-L.w)/spaces;
-    L.items.forEach(it=>{if(it.t===" "){cx+=it.w+extra;return;}ctx.font=`${it.b?700:400} ${fs}px ${FONT}`;ctx.fillText(it.t,cx,by);cx+=it.w;});
+    L.items.forEach(it=>{if(it.t===" "){cx+=it.w+extra;return;}richTokDraw(ctx,it.t,it.b,fs,cx,by);cx+=it.w;});
   });
 }
 
@@ -1040,7 +1053,7 @@ function richRuns(paras,fs,color){
     while(rs.length&&!rs[0].t.trim()){rs.shift();}if(rs.length)rs[0].t=rs[0].t.replace(/^ +/,"");
     while(rs.length&&!rs[rs.length-1].t.trim()){rs.pop();}if(rs.length)rs[rs.length-1].t=rs[rs.length-1].t.replace(/ +$/,"");
     if(pi>0)out.push({t:"\n",w:400,fs,color});
-    rs.forEach(r=>out.push({t:r.t,w:r.b?700:400,fs,color}));
+    rs.forEach(r=>markParts(r.t).forEach(p=>out.push(p.m?{t:p.t,w:r.b?700:400,fs:fs*SUP_K,shift:fs*SUP_UP,color}:{t:p.t,w:r.b?700:400,fs,color})));
   });
   return out;
 }
