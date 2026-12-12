@@ -458,3 +458,13 @@ dialog.xwide{width:min(980px,96vw)}
 .admhelp summary{cursor:pointer;font-weight:600;color:var(--ink)}
 .admhelp ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 .admhelp code{font-size:12px}
+
+/* ---------- Banco de dados: listas com rolagem ----------
+   Doutores, logos e rodapés salvos ficam numa caixa de altura fixa com
+   barra de rolagem sempre visível (no Mac a barra padrão some). */
+.dbdocs,.dblogos,.dbfoots{max-height:min(560px,62vh);overflow-y:auto;overscroll-behavior:contain;padding:2px 8px 2px 2px;
+  scrollbar-width:thin;scrollbar-color:var(--brand) var(--surface-2);scrollbar-gutter:stable}
+.dbdocs::-webkit-scrollbar,.dblogos::-webkit-scrollbar,.dbfoots::-webkit-scrollbar{width:10px}
+.dbdocs::-webkit-scrollbar-track,.dblogos::-webkit-scrollbar-track,.dbfoots::-webkit-scrollbar-track{background:var(--surface-2);border-radius:999px}
+.dbdocs::-webkit-scrollbar-thumb,.dblogos::-webkit-scrollbar-thumb,.dbfoots::-webkit-scrollbar-thumb{background:var(--brand);border-radius:999px;border:2px solid var(--surface-2)}
+.dbdocs::-webkit-scrollbar-thumb:hover,.dblogos::-webkit-scrollbar-thumb:hover,.dbfoots::-webkit-scrollbar-thumb:hover{background:var(--brand-2)}
