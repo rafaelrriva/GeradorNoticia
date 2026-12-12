@@ -1285,8 +1285,9 @@ function docDisplay(d){const n=fmtName(d&&d.name);if(!n)return"";const t=normTra
    box.set(title,pos) marca a opção atual. */
 function makeTposSeg(box,onPick){
   const g=box||document.createElement("div");g.className="tposseg";g.setAttribute("role","group");g.setAttribute("aria-label","Posição do tratamento");g.textContent="";
-  [["antes","Na frente","Tratamento antes do nome (ex.: Dra. Ana Souza)"],["depois","Atrás","Tratamento depois do nome (ex.: Ana Souza, MD)"],["nenhum","Nenhum","Não mostrar o tratamento na arte (o texto continua no campo)"]].forEach(([v,l,t])=>{
-    const b=document.createElement("button");b.type="button";b.dataset.v=v;b.textContent=l;b.title=t;b.setAttribute("aria-pressed","false");
+  /* Ícones para economizar espaço: ← na frente, → atrás, × nenhum (o nome vai no title/aria-label) */
+  [["antes","←","Na frente","Tratamento na frente do nome (ex.: Dra. Ana Souza)"],["depois","→","Atrás","Tratamento atrás do nome (ex.: Ana Souza, MD)"],["nenhum","×","Nenhum","Não mostrar o tratamento na arte (o texto continua no campo)"]].forEach(([v,ic,l,t])=>{
+    const b=document.createElement("button");b.type="button";b.dataset.v=v;b.textContent=ic;b.title=l+": "+t;b.setAttribute("aria-label",l);b.setAttribute("aria-pressed","false");
     b.addEventListener("click",()=>onPick(v));g.append(b);});
   g.set=(title,pos)=>{const cur=pos==="nenhum"||!normTrat(title)?"nenhum":pos==="depois"?"depois":"antes";
     g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===cur?"true":"false"));};

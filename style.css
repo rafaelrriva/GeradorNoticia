@@ -473,7 +473,7 @@ dialog.xwide{width:min(980px,96vw)}
 .docttl{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
 .docttl .trat{flex:0 0 76px;width:76px;text-align:center}
 .tposseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);flex:none}
-.tposseg button{font:inherit;font-size:12px;font-weight:600;padding:6px 9px;border:0;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tposseg button{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1;font-weight:700;min-width:32px;padding:6px 8px;border:0;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tposseg button+button{border-left:1px solid var(--line)}
 .tposseg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
 .tposseg button:focus-visible{outline:2px solid var(--brand-2);outline-offset:-2px}
