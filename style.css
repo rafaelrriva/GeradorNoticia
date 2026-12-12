@@ -469,8 +469,9 @@ dialog.xwide{width:min(980px,96vw)}
 .dbdocs::-webkit-scrollbar-thumb,.dblogos::-webkit-scrollbar-thumb,.dbfoots::-webkit-scrollbar-thumb{background:var(--brand);border-radius:999px;border:2px solid var(--surface-2)}
 .dbdocs::-webkit-scrollbar-thumb:hover,.dblogos::-webkit-scrollbar-thumb:hover,.dbfoots::-webkit-scrollbar-thumb:hover{background:var(--brand-2)}
 
-/* ---------- Doutor: tratamento (Dr./Dra.) e “, MD” ---------- */
-.docttl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.docttl select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
-.docttl .check{font-size:13px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+/* ---------- Doutor: tratamento (texto) + na frente/atrás + nome, numa linha ---------- */
+.docttl{display:flex;align-items:center;gap:6px;min-width:0}
+.docttl .trat{flex:0 0 72px;width:72px;text-align:center}
+.docttl .txt:not(.trat){flex:1 1 auto;min-width:0}
+.docttl .tpos{flex:none;white-space:nowrap;font-size:12px;padding:6px 8px}
 .docshow{margin:0;font-weight:700;font-size:14px;color:var(--brand)}
