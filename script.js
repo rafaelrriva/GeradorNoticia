@@ -2152,7 +2152,7 @@ function addDbDocToNews(d){
   if(state.docs.length>=MAXDOCS){toast("A arte já tem "+MAXDOCS+" doutores. Remova um para adicionar outro.");return false;}
   if(state.docs.some(x=>x.dbId===d.id)){toast((d.name||"Doutor")+" já está na arte.");return false;}
   state.docs.push({id:uid(),dbId:d.id,syncedAt:d.updatedAt,name:d.name,title:d.title,md:d.md,crm:d.crm,src:d.src,cx:d.cx,cy:d.cy,z:d.z});
-  renderDocs();scheduleAll();save();toast((d.name||"Doutor")+" adicionado à arte.",1800);return true;
+  renderDocs();scheduleAll();save();toast((docDisplay(d)||"Doutor")+" adicionado à arte.",1800);return true;
 }
 /* Doutores da arte que vieram do banco ficam iguais ao cadastro */
 function syncNewsDocsFromDb(){
