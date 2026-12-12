@@ -1269,6 +1269,8 @@ function normTrat(t){
 }
 /* Posição padrão ao digitar: “MD”, “PhD”… atrás; o resto na frente */
 const guessTpos=t=>TPOS_AFTER.test(String(t||"").trim())?"depois":"antes";
+/* Padrão: “Dr.” já escrito, mas com × (não sai na arte até escolher ← ou →) */
+const DEF_TITLE="Dr.",DEF_TPOS="nenhum";
 /* Nome digitado com “Dra. …” ou “…, MD” → separa nos campos */
 function splitDocName(raw){
   let n=String(raw||"").trim(),title="",tpos="";
@@ -1657,7 +1659,7 @@ function renderDocs(){
   [...state.docs].reverse().forEach((doc,vi)=>{
     const i=state.docs.indexOf(doc);
     /* Doutores antigos com “Dr.”/“, MD” dentro do nome: separa no campo de tratamento */
-    if(!doc.title){const sp=splitDocName(doc.name);if(sp.title){doc.name=sp.name;doc.title=sp.title;doc.tpos=sp.tpos;save();}}
+    if(!doc.title){const sp=splitDocName(doc.name);if(sp.title){doc.name=sp.name;doc.title=sp.title;doc.tpos=sp.tpos;}else{doc.title=DEF_TITLE;doc.tpos=DEF_TPOS;}save();}
     const card=document.createElement("div");card.className="doc";
     const ph=document.createElement("canvas");ph.className="ph";ph.width=152;ph.height=152;ph.title="Arraste para enquadrar · clique para trocar a foto · solte uma foto aqui";
     ph.tabIndex=0;ph.setAttribute("role","button");ph.setAttribute("aria-label","Foto de "+(doc.name||"doutor"));
@@ -1793,6 +1795,7 @@ function bankFromJson(j){
       const has=d.tratamento!=null&&String(d.tratamento).trim()!=="";const sp=has?{name:d.nome||"",title:"",tpos:""}:splitDocName(d.nome);
       let title=has?normTrat(d.tratamento):sp.title,tpos=["antes","depois","nenhum"].includes(d.posicao_tratamento)?d.posicao_tratamento:(sp.tpos||guessTpos(title));
       if(!title&&d.md===true){title="MD";tpos="depois";}   /* formato anterior ("md": true) */
+      if(!title){title=DEF_TITLE;tpos=DEF_TPOS;}
       return{id:d.id,name:sp.name,title,tpos,crm:d.crm||"",arquivo:d.arquivo||"",
       src:d.arquivo?fileSrc(FOTOS_DIR+d.arquivo):null,cx:+e.x||.5,cy:e.y!=null?+e.y:.42,z:+e.zoom||1,updatedAt:d.atualizado||""};}),
     footers:(j.rodapes||[]).filter(r=>r&&r.id).map(r=>({id:r.id,name:r.nome||"Rodapé",updatedAt:r.atualizado||"",settings:{...FDEF,...(r.ajustes||{})},
@@ -2233,7 +2236,7 @@ async function deleteDoctor(d){
 }
 let docDlgRec=null;
 function openDocDlg(d){
-  docDlgRec=d?{id:d.id,name:d.name,title:d.title||"",tpos:d.tpos||"antes",crm:d.crm,src:d.src,cx:d.cx,cy:d.cy,z:d.z}:{id:null,name:"",title:"",tpos:"antes",crm:"",src:null,cx:.5,cy:.42,z:1};
+  docDlgRec=d?{id:d.id,name:d.name,title:d.title||"",tpos:d.tpos||"antes",crm:d.crm,src:d.src,cx:d.cx,cy:d.cy,z:d.z}:{id:null,name:"",title:DEF_TITLE,tpos:DEF_TPOS,crm:"",src:null,cx:.5,cy:.42,z:1};
   $("docDlgTitle").textContent=d?"Editar doutor":"Novo doutor";$("docDlgName").value=docDlgRec.name;
   $("docDlgTrat").value=docDlgRec.title;$("docDlgPos").set(docDlgRec.title,docDlgRec.tpos);docDlgRec.tposSet=false;docDlgPreview();$("docDlgCrm").value=docDlgRec.crm;$("docDlgZ").value=Math.round(docDlgRec.z*100);$("docDlgNote").textContent="";
   drawThumb($("docDlgPh"),docDlgRec);openDlg($("docDlg"));
@@ -2550,7 +2553,7 @@ function wireStatic(){
   $("bgRemove").addEventListener("click",()=>{state.bg.src=null;state.bg.per={};syncSideBg();scheduleAll();save();});
   $("dotsK").addEventListener("input",e=>{state.dotsK=e.target.value/100;$("dotsKO").textContent=e.target.value+"%";scheduleAll();save();});
   $("docGap").addEventListener("input",e=>{state.docGap=e.target.value/100;$("docGapO").textContent=e.target.value+"%";scheduleAll();save();});
-  $("addDoc").addEventListener("click",()=>{if(state.docs.length>=MAXDOCS)return;state.docs.push({id:uid(),name:"Dr. Nome Sobrenome",crm:"CRM: 000000",src:null,cx:.5,cy:.42,z:1});renderDocs();scheduleAll();save();});
+  $("addDoc").addEventListener("click",()=>{if(state.docs.length>=MAXDOCS)return;state.docs.push({id:uid(),name:"Nome Sobrenome",title:DEF_TITLE,tpos:DEF_TPOS,crm:"CRM: 000000",src:null,cx:.5,cy:.42,z:1});renderDocs();scheduleAll();save();});
   $("pullDoc").addEventListener("click",pickDoctor);
   wireRte($("rte"),"headline");wireRte($("rteSub"),"subtitle");
   document.querySelectorAll(".boldBtn").forEach(b=>{b.addEventListener("mousedown",e=>e.preventDefault());
