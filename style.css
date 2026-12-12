@@ -469,9 +469,12 @@ dialog.xwide{width:min(980px,96vw)}
 .dbdocs::-webkit-scrollbar-thumb,.dblogos::-webkit-scrollbar-thumb,.dbfoots::-webkit-scrollbar-thumb{background:var(--brand);border-radius:999px;border:2px solid var(--surface-2)}
 .dbdocs::-webkit-scrollbar-thumb:hover,.dblogos::-webkit-scrollbar-thumb:hover,.dbfoots::-webkit-scrollbar-thumb:hover{background:var(--brand-2)}
 
-/* ---------- Doutor: tratamento (texto) + na frente/atrás + nome, numa linha ---------- */
-.docttl{display:flex;align-items:center;gap:6px;min-width:0}
-.docttl .trat{flex:0 0 72px;width:72px;text-align:center}
-.docttl .txt:not(.trat){flex:1 1 auto;min-width:0}
-.docttl .tpos{flex:none;white-space:nowrap;font-size:12px;padding:6px 8px}
+/* ---------- Doutor: tratamento (texto) + Na frente/Atrás/Nenhum, acima do nome ---------- */
+.docttl{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.docttl .trat{flex:0 0 76px;width:76px;text-align:center}
+.tposseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);flex:none}
+.tposseg button{font:inherit;font-size:12px;font-weight:600;padding:6px 9px;border:0;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tposseg button+button{border-left:1px solid var(--line)}
+.tposseg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.tposseg button:focus-visible{outline:2px solid var(--brand-2);outline-offset:-2px}
 .docshow{margin:0;font-weight:700;font-size:14px;color:var(--brand)}

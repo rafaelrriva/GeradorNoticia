@@ -52,7 +52,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23563f99'/%3E%3Crect x='6' y='19' width='20' height='7' rx='2' fill='%23f3f3f3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=202612121500">
+<link rel="stylesheet" href="style.css?v=202612121510">
 </head>
 <body>
 <!-- ============ TOPO: título, abas e status do banco ============ -->
@@ -424,10 +424,10 @@
     <div style="display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center">
       <canvas class="ph" id="docDlgPh" width="240" height="240" style="width:120px;height:120px" tabindex="0" role="button" aria-label="Foto do doutor"></canvas>
       <div class="dlg" style="gap:8px">
-        <!-- Tratamento (texto livre: Dr., Dra., MD…) + posição + nome -->
+        <!-- Tratamento (texto livre: Dr., Dra., MD…) + Na frente/Atrás/Nenhum; nome embaixo -->
         <div class="docttl"><input class="txt trat" id="docDlgTrat" placeholder="Dr./Dra." autocomplete="off" aria-label="Tratamento (Dr., Dra., MD…)">
-          <button class="btn small tpos" id="docDlgPos" type="button">Na frente</button>
-          <input class="txt" id="docDlgName" placeholder="Nome (ex.: Luiza Dib)" autocomplete="off" aria-label="Nome"></div>
+          <div id="docDlgPos"></div></div>
+        <input class="txt" id="docDlgName" placeholder="Nome (ex.: Luiza Dib)" autocomplete="off" aria-label="Nome">
         <input class="txt" id="docDlgCrm" placeholder="CRM (cole em qualquer formato)" autocomplete="off" aria-label="CRM">
         <div class="field"><label for="docDlgZ">Zoom da foto</label><input type="range" id="docDlgZ" min="100" max="300"></div>
       </div>
@@ -542,7 +542,7 @@
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <!-- Todo o comportamento da página está em script.js -->
-<script src="script.js?v=202612121500"></script>
+<script src="script.js?v=202612121510"></script>
 <script src="importar-rodape.js?v=202611301720"></script>
 <script>document.querySelectorAll(".acc > summary button").forEach(b=>b.addEventListener("click",e=>e.preventDefault()));</script>
 </body>
