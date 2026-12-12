@@ -468,3 +468,9 @@ dialog.xwide{width:min(980px,96vw)}
 .dbdocs::-webkit-scrollbar-track,.dblogos::-webkit-scrollbar-track,.dbfoots::-webkit-scrollbar-track{background:var(--surface-2);border-radius:999px}
 .dbdocs::-webkit-scrollbar-thumb,.dblogos::-webkit-scrollbar-thumb,.dbfoots::-webkit-scrollbar-thumb{background:var(--brand);border-radius:999px;border:2px solid var(--surface-2)}
 .dbdocs::-webkit-scrollbar-thumb:hover,.dblogos::-webkit-scrollbar-thumb:hover,.dbfoots::-webkit-scrollbar-thumb:hover{background:var(--brand-2)}
+
+/* ---------- Doutor: tratamento (Dr./Dra.) e “, MD” ---------- */
+.docttl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.docttl select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.docttl .check{font-size:13px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.docshow{margin:0;font-weight:700;font-size:14px;color:var(--brand)}

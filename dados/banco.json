@@ -22,6 +22,8 @@
     {
       "id": "d_acy-telles-de-souza-quixada",
       "nome": "Acy Telles de Souza Quixada",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -34,6 +36,8 @@
     {
       "id": "d_adriana-scheliga",
       "nome": "Adriana Scheliga",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "adriana-scheliga.jpg",
       "enquadramento": {
@@ -46,6 +50,8 @@
     {
       "id": "d_ajay-kirtane",
       "nome": "Ajay Kirtane",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -58,6 +64,8 @@
     {
       "id": "d_aknar-calabrich",
       "nome": "Aknar Calabrich",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -70,6 +78,8 @@
     {
       "id": "d_alberto-colella-cervone",
       "nome": "Alberto Colella Cervone",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 169442",
       "arquivo": "",
       "enquadramento": {
@@ -82,6 +92,8 @@
     {
       "id": "d_alessandra-akemi-kawassaki-joh",
       "nome": "Alessandra Akemi Kawassaki Johann",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -94,6 +106,8 @@
     {
       "id": "d_alessandro-pasqualotto",
       "nome": "Alessandro Pasqualotto",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -106,6 +120,8 @@
     {
       "id": "d_alexander-benchimol",
       "nome": "Alexander Benchimol",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-RJ: 66031-0",
       "arquivo": "",
       "enquadramento": {
@@ -118,6 +134,8 @@
     {
       "id": "d_alexandre-azevedo",
       "nome": "Alexandre Azevedo",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 101604 - RQE 42484",
       "arquivo": "",
       "enquadramento": {
@@ -130,6 +148,8 @@
     {
       "id": "d_alexandre-jacome",
       "nome": "Alexandre Jacome",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -142,6 +162,8 @@
     {
       "id": "d_alexandre-kajita",
       "nome": "Alexandre Kajita",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 138387 - RQE 97234",
       "arquivo": "",
       "enquadramento": {
@@ -154,6 +176,8 @@
     {
       "id": "d_ana-carolina-gandia-bonini",
       "nome": "Ana Carolina Gandia Bonini",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "ana-carolina-gandia-bonini.jpg",
       "enquadramento": {
@@ -166,6 +190,8 @@
     {
       "id": "d_ana-carolina-salles",
       "nome": "Ana Carolina Salles",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "ana-carolina-salles.jpg",
       "enquadramento": {
@@ -178,6 +204,8 @@
     {
       "id": "d_ana-garrido",
       "nome": "Ana Garrido",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -190,6 +218,8 @@
     {
       "id": "d_ana-gelatti",
       "nome": "Ana Gelatti",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "ana-gelatti.jpg",
       "enquadramento": {
@@ -202,6 +232,8 @@
     {
       "id": "d_ana-izabela-kazzi",
       "nome": "Ana Izabela Kazzi",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-MG: 52563",
       "arquivo": "",
       "enquadramento": {
@@ -214,6 +246,8 @@
     {
       "id": "d_ana-luzia-schriefer",
       "nome": "Ana Lúzia Schriefer",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -226,6 +260,8 @@
     {
       "id": "d_andrea-bauer",
       "nome": "Andrea Bauer",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "andrea-bauer.jpg",
       "enquadramento": {
@@ -238,6 +274,8 @@
     {
       "id": "d_andrea-shimada",
       "nome": "Andrea Shimada",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -250,6 +288,8 @@
     {
       "id": "d_andrei-sposito",
       "nome": "Andrei Sposito",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "andrei-sposito.jpg",
       "enquadramento": {
@@ -262,6 +302,8 @@
     {
       "id": "d_andressa-azeredo",
       "nome": "Andressa Azeredo",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -274,6 +316,8 @@
     {
       "id": "d_andressa-heimbecher",
       "nome": "Andressa Heimbecher",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -286,6 +330,8 @@
     {
       "id": "d_andrezza-bertolaci-medina",
       "nome": "Andrezza Bertolaci Medina",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -298,6 +344,8 @@
     {
       "id": "d_andre-dias-americo",
       "nome": "André Dias Américo",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -310,6 +358,8 @@
     {
       "id": "d_andre-zimerman",
       "nome": "André Zimerman",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "andre-zimerman.jpg",
       "enquadramento": {
@@ -322,6 +372,8 @@
     {
       "id": "d_anelisa-coutinho",
       "nome": "Anelisa Coutinho",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -334,6 +386,8 @@
     {
       "id": "d_angelo-brito",
       "nome": "Angelo Brito",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -346,6 +400,8 @@
     {
       "id": "d_antonio-aurelio",
       "nome": "Antonio Aurelio",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -358,6 +414,8 @@
     {
       "id": "d_antonio-c-p-chagas",
       "nome": "Antonio C. P. Chagas",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 30143",
       "arquivo": "",
       "enquadramento": {
@@ -370,6 +428,8 @@
     {
       "id": "d_antonio-carlos-buzaid",
       "nome": "Antonio Carlos Buzaid",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "antonio-carlos-buzaid.jpg",
       "enquadramento": {
@@ -382,6 +442,8 @@
     {
       "id": "d_antonio-cury",
       "nome": "Antonio Cury",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -394,6 +456,8 @@
     {
       "id": "d_antonio-dal-pizzol",
       "nome": "Antonio Dal Pizzol",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -406,6 +470,8 @@
     {
       "id": "d_apoena-alves-lobato",
       "nome": "Apoena Alves Lobato",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -418,6 +484,8 @@
     {
       "id": "d_arnaldo-colombo",
       "nome": "Arnaldo Colombo",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -430,6 +498,8 @@
     {
       "id": "d_aumilto-silva",
       "nome": "Aumilto Silva",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "aumilto-silva.jpg",
       "enquadramento": {
@@ -441,7 +511,9 @@
     },
     {
       "id": "d_breno-gusmao",
-      "nome": "Dr. Breno Gusmão",
+      "nome": "Breno Gusmão",
+      "tratamento": "Dr.",
+      "md": false,
       "crm": "CRM-SP: 166471",
       "arquivo": "breno-gusmao.jpg",
       "enquadramento": {
@@ -454,6 +526,8 @@
     {
       "id": "d_brian-slomovitz",
       "nome": "Brian Slomovitz",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -466,6 +540,8 @@
     {
       "id": "d_bruno-halpern",
       "nome": "Bruno Halpern",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 124905 - RQE 55372",
       "arquivo": "",
       "enquadramento": {
@@ -478,6 +554,8 @@
     {
       "id": "d_bruno-kosa-lino-duarte",
       "nome": "Bruno Kosa Lino Duarte",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 134782",
       "arquivo": "",
       "enquadramento": {
@@ -490,6 +568,8 @@
     {
       "id": "d_bruno-mahler-mioto",
       "nome": "Bruno Mahler Mioto",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 112007 - RQE 89316",
       "arquivo": "",
       "enquadramento": {
@@ -502,6 +582,8 @@
     {
       "id": "d_bruno-nazar",
       "nome": "Bruno Nazar",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-RJ: 765767 - RQE 27193",
       "arquivo": "",
       "enquadramento": {
@@ -514,6 +596,8 @@
     {
       "id": "d_byeong-keuk-kim",
       "nome": "Byeong-Keuk Kim",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -526,6 +610,8 @@
     {
       "id": "d_caio-disserol",
       "nome": "Caio Disserol",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -538,6 +624,8 @@
     {
       "id": "d_camila-yamada",
       "nome": "Camila Yamada",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 118900",
       "arquivo": "camila-yamada.jpg",
       "enquadramento": {
@@ -550,6 +638,8 @@
     {
       "id": "d_carlos-barrios",
       "nome": "Carlos Barrios",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "carlos-barrios.jpg",
       "enquadramento": {
@@ -562,6 +652,8 @@
     {
       "id": "d_carlos-eduardo-montenegro",
       "nome": "Carlos Eduardo Montenegro",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -574,6 +666,8 @@
     {
       "id": "d_carlos-dos-anjos",
       "nome": "Carlos dos Anjos",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "carlos-dos-anjos.jpg",
       "enquadramento": {
@@ -586,6 +680,8 @@
     {
       "id": "d_carmita-abdo",
       "nome": "Carmita Abdo",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM: 22932 - RQE 6285",
       "arquivo": "carmita-abdo.jpg",
       "enquadramento": {
@@ -598,6 +694,8 @@
     {
       "id": "d_caroline-secatto",
       "nome": "Caroline Secatto",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "caroline-secatto.jpg",
       "enquadramento": {
@@ -610,6 +708,8 @@
     {
       "id": "d_catarina-de-moraes-braga",
       "nome": "Catarina de Moraes Braga",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM: 24552 - RQE 10008",
       "arquivo": "catarina-de-moraes-braga.jpg",
       "enquadramento": {
@@ -622,6 +722,8 @@
     {
       "id": "d_celso-arrais",
       "nome": "Celso Arrais",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -634,6 +736,8 @@
     {
       "id": "d_christine-parseghian",
       "nome": "Christine Parseghian",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "christine-parseghian.jpg",
       "enquadramento": {
@@ -646,6 +750,8 @@
     {
       "id": "d_cintia-cercato",
       "nome": "Cintia Cercato",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -658,6 +764,8 @@
     {
       "id": "d_cladia-ottaiano",
       "nome": "Cladia Ottaiano",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -670,6 +778,8 @@
     {
       "id": "d_clara-lapa",
       "nome": "Clara Lapa",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 38520 - RQE 32024",
       "arquivo": "",
       "enquadramento": {
@@ -682,6 +792,8 @@
     {
       "id": "d_clarissa-baldotto",
       "nome": "Clarissa Baldotto",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-RJ: 5270531-4",
       "arquivo": "",
       "enquadramento": {
@@ -694,6 +806,8 @@
     {
       "id": "d_claudia-maccali",
       "nome": "Claudia Maccali",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -706,6 +820,8 @@
     {
       "id": "d_claudio-rocha",
       "nome": "Claudio Rocha",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -718,6 +834,8 @@
     {
       "id": "d_claudia-souza",
       "nome": "Cláudia Souza",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-MG: 32525 - RQE 13768",
       "arquivo": "",
       "enquadramento": {
@@ -730,6 +848,8 @@
     {
       "id": "d_cristina-saura",
       "nome": "Cristina Saura",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -742,6 +862,8 @@
     {
       "id": "d_cesar-fernandes",
       "nome": "César Fernandes",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM: 25734 - RQE 8368",
       "arquivo": "cesar-fernandes.jpg",
       "enquadramento": {
@@ -754,6 +876,8 @@
     {
       "id": "d_cicero-martins",
       "nome": "Cícero Martins",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-CE: 20537",
       "arquivo": "",
       "enquadramento": {
@@ -766,6 +890,8 @@
     {
       "id": "d_dalva-poyares",
       "nome": "Dalva Poyares",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 52457",
       "arquivo": "",
       "enquadramento": {
@@ -778,6 +904,8 @@
     {
       "id": "d_dana-chase",
       "nome": "Dana Chase",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -790,6 +918,8 @@
     {
       "id": "d_daniel-coutinho",
       "nome": "Daniel Coutinho",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-MT: 6083",
       "arquivo": "",
       "enquadramento": {
@@ -802,6 +932,8 @@
     {
       "id": "d_daniel-girardi",
       "nome": "Daniel Girardi",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-DF: 23440",
       "arquivo": "",
       "enquadramento": {
@@ -814,6 +946,8 @@
     {
       "id": "d_daniel-martinez",
       "nome": "Daniel Martinez",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -826,6 +960,8 @@
     {
       "id": "d_daniel-preto",
       "nome": "Daniel Preto",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -838,6 +974,8 @@
     {
       "id": "d_daniel-vargas",
       "nome": "Daniel Vargas",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "daniel-vargas.jpg",
       "enquadramento": {
@@ -850,6 +988,8 @@
     {
       "id": "d_daniel-wagner",
       "nome": "Daniel Wagner",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -862,6 +1002,8 @@
     {
       "id": "d_daniela-dornelles-rosa",
       "nome": "Daniela Dornelles Rosa",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -874,6 +1016,8 @@
     {
       "id": "d_daniela-pezzutti",
       "nome": "Daniela Pezzutti",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -886,6 +1030,8 @@
     {
       "id": "d_danilo-tavares",
       "nome": "Danilo Tavares",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -898,6 +1044,8 @@
     {
       "id": "d_deepak-bhatt-md-mph-mba-facc-f",
       "nome": "Deepak Bhatt",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -910,6 +1058,8 @@
     {
       "id": "d_denis-jardim",
       "nome": "Denis Jardim",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 124598 - RQE 79798",
       "arquivo": "",
       "enquadramento": {
@@ -922,6 +1072,8 @@
     {
       "id": "d_denise-franco",
       "nome": "Denise Franco",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 54481 - RQE 18096",
       "arquivo": "",
       "enquadramento": {
@@ -934,6 +1086,8 @@
     {
       "id": "d_diego-falci",
       "nome": "Diego Falci",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -946,6 +1100,8 @@
     {
       "id": "d_diego-villa-cle",
       "nome": "Diego Villa Clé",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -958,6 +1114,8 @@
     {
       "id": "d_dimytri-siqueira",
       "nome": "Dimytri Siqueira",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 114851 - RQE 75231",
       "arquivo": "",
       "enquadramento": {
@@ -970,6 +1128,8 @@
     {
       "id": "d_diogo-bugano",
       "nome": "Diogo Bugano",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -982,6 +1142,8 @@
     {
       "id": "d_divaka-perera",
       "nome": "Divaka Perera",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -994,6 +1156,8 @@
     {
       "id": "d_duilio-rocha-filho",
       "nome": "Duílio Rocha Filho",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-CE: 8309 - RQE 3545",
       "arquivo": "",
       "enquadramento": {
@@ -1006,6 +1170,8 @@
     {
       "id": "d_debora-gagliato",
       "nome": "Débora Gagliato",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "debora-gagliato.jpg",
       "enquadramento": {
@@ -1018,6 +1184,8 @@
     {
       "id": "d_edileide-de-barros-correia",
       "nome": "Edileide de Barros Correia",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1030,6 +1198,8 @@
     {
       "id": "d_eduardo-cordioli",
       "nome": "Eduardo Cordioli",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM: 90587 - RQE 58058",
       "arquivo": "",
       "enquadramento": {
@@ -1042,6 +1212,8 @@
     {
       "id": "d_eduardo-doria-filho",
       "nome": "Eduardo Doria Filho",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-RJ: 1321285 - RQE 53956",
       "arquivo": "",
       "enquadramento": {
@@ -1054,6 +1226,8 @@
     {
       "id": "d_elenaide-coutinho-nunes",
       "nome": "Elenaide Coutinho Nunes",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1066,6 +1240,8 @@
     {
       "id": "d_erica-lammerhirt-ottoni",
       "nome": "Erica Lammerhirt Ottoni",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-RS: 31154",
       "arquivo": "",
       "enquadramento": {
@@ -1078,6 +1254,8 @@
     {
       "id": "d_erica-silva",
       "nome": "Erica Silva",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-MG: 57377",
       "arquivo": "",
       "enquadramento": {
@@ -1090,6 +1268,8 @@
     {
       "id": "d_erika-paniago",
       "nome": "Erika Paniago",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-RJ: 690422 - RQE 23.560-23.561",
       "arquivo": "",
       "enquadramento": {
@@ -1102,6 +1282,8 @@
     {
       "id": "d_erika-ruiz-garcia",
       "nome": "Erika Ruiz García",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1114,6 +1296,8 @@
     {
       "id": "d_fabiana-rached",
       "nome": "Fabiana Rached",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 112035 - RQE 110404",
       "arquivo": "",
       "enquadramento": {
@@ -1126,6 +1310,8 @@
     {
       "id": "d_fabianne-carlesse",
       "nome": "Fabianne Carlesse",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1138,6 +1324,8 @@
     {
       "id": "d_fabio-fernandes",
       "nome": "Fabio Fernandes",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 75597",
       "arquivo": "",
       "enquadramento": {
@@ -1150,6 +1338,8 @@
     {
       "id": "d_fabio-kater",
       "nome": "Fabio Kater",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1162,6 +1352,8 @@
     {
       "id": "d_fabio-schutz",
       "nome": "Fabio Schutz",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1174,6 +1366,8 @@
     {
       "id": "d_fabio-sandoli-brito",
       "nome": "Fabio Sândoli Brito",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1186,6 +1380,8 @@
     {
       "id": "d_federico-losco",
       "nome": "Federico Losco",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1198,6 +1394,8 @@
     {
       "id": "d_felipe-malafaia",
       "nome": "Felipe Malafaia",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1210,6 +1408,8 @@
     {
       "id": "d_felipe-moraes",
       "nome": "Felipe Moraes",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1222,6 +1422,8 @@
     {
       "id": "d_felippe-previdi",
       "nome": "Felippe Previdi",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1234,6 +1436,8 @@
     {
       "id": "d_felix-ramires",
       "nome": "Felix Ramires",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1246,6 +1450,8 @@
     {
       "id": "d_fernanda-antonacio",
       "nome": "Fernanda Antonacio",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1258,6 +1464,8 @@
     {
       "id": "d_fernanda-casarotto",
       "nome": "Fernanda Casarotto",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1270,6 +1478,8 @@
     {
       "id": "d_fernanda-colombo",
       "nome": "Fernanda Colombo",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1282,6 +1492,8 @@
     {
       "id": "d_fernando-barroso-duarte",
       "nome": "Fernando Barroso Duarte",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1294,6 +1506,8 @@
     {
       "id": "d_fernando-herz-wolff",
       "nome": "Fernando Herz Wolff",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1306,6 +1520,8 @@
     {
       "id": "d_fernando-maluf",
       "nome": "Fernando Maluf",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1318,6 +1534,8 @@
     {
       "id": "d_fernando-pericole",
       "nome": "Fernando Pericole",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1330,6 +1548,8 @@
     {
       "id": "d_fernando-vidigal",
       "nome": "Fernando Vidigal",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1342,6 +1562,8 @@
     {
       "id": "d_filipe-f-justus",
       "nome": "Filipe F. Justus",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-PR: 36632",
       "arquivo": "",
       "enquadramento": {
@@ -1354,6 +1576,8 @@
     {
       "id": "d_flavio-tarasoutchi",
       "nome": "Flavio Tarasoutchi",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1366,6 +1590,8 @@
     {
       "id": "d_flavio-telles",
       "nome": "Flavio Telles",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1378,6 +1604,8 @@
     {
       "id": "d_flavia-bittar",
       "nome": "Flávia Bittar",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1390,6 +1618,8 @@
     {
       "id": "d_francelise-cavassin",
       "nome": "Francelise Cavassin",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1402,6 +1632,8 @@
     {
       "id": "d_francois-clement-bidard",
       "nome": "François-Clément Bidard",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1414,6 +1646,8 @@
     {
       "id": "d_frederico-dall-orto",
       "nome": "Frederico Dall Orto",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-MG: 40743",
       "arquivo": "",
       "enquadramento": {
@@ -1425,7 +1659,9 @@
     },
     {
       "id": "d_fabio-pires",
-      "nome": "Dr. Fábio Pires",
+      "nome": "Fábio Pires",
+      "tratamento": "Dr.",
+      "md": false,
       "crm": "",
       "arquivo": "dr-fabio-pires-20261212-141406.jpg",
       "enquadramento": {
@@ -1438,6 +1674,8 @@
     {
       "id": "d_gabriel-scarpioni-barbosa",
       "nome": "Gabriel Scarpioni Barbosa",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1450,6 +1688,8 @@
     {
       "id": "d_gerald-prager",
       "nome": "Gerald Prager",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1462,6 +1702,8 @@
     {
       "id": "d_ghassan-k-abou-alfa",
       "nome": "Ghassan K. Abou-Alfa",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1474,6 +1716,8 @@
     {
       "id": "d_gilson-gabriel-viana-veloso",
       "nome": "Gilson Gabriel Viana Veloso",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1486,6 +1730,8 @@
     {
       "id": "d_gilson-viana-veloso",
       "nome": "Gilson Viana Veloso",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1498,6 +1744,8 @@
     {
       "id": "d_giovanni-luidi",
       "nome": "Giovanni Luidi",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1510,6 +1758,8 @@
     {
       "id": "d_giovanni-de-manzoni",
       "nome": "Giovanni de Manzoni",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "giovanni-de-manzoni.jpg",
       "enquadramento": {
@@ -1522,6 +1772,8 @@
     {
       "id": "d_gisah-guilgen",
       "nome": "Gisah Guilgen",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1534,6 +1786,8 @@
     {
       "id": "d_glaucia-carneiro",
       "nome": "Glaucia Carneiro",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM: 100551 - RQE 27619",
       "arquivo": "",
       "enquadramento": {
@@ -1546,6 +1800,8 @@
     {
       "id": "d_graziela-dal-mollin",
       "nome": "Graziela Dal Mollin",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1558,6 +1814,8 @@
     {
       "id": "d_guilherme-harada",
       "nome": "Guilherme Harada",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "guilherme-harada-20261207-140347.jpg",
       "enquadramento": {
@@ -1570,6 +1828,8 @@
     {
       "id": "d_guilherme-perini",
       "nome": "Guilherme Perini",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 114634",
       "arquivo": "",
       "enquadramento": {
@@ -1582,6 +1842,8 @@
     {
       "id": "d_gustavo-bretas",
       "nome": "Gustavo Bretas",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1594,6 +1856,8 @@
     {
       "id": "d_gustavo-fernandes",
       "nome": "Gustavo Fernandes",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM: 16558",
       "arquivo": "",
       "enquadramento": {
@@ -1606,6 +1870,8 @@
     {
       "id": "d_gustavo-schvartsman",
       "nome": "Gustavo Schvartsman",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 156477 - RQE 87552",
       "arquivo": "",
       "enquadramento": {
@@ -1618,6 +1884,8 @@
     {
       "id": "d_hamilton-cirne",
       "nome": "Hamilton Cirne",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1630,6 +1898,8 @@
     {
       "id": "d_helano-carioca-freitas",
       "nome": "Helano Carioca Freitas",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1642,6 +1912,8 @@
     {
       "id": "d_henrique-ribeiro",
       "nome": "Henrique Ribeiro",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1654,6 +1926,8 @@
     {
       "id": "d_ibraim-masciarelli",
       "nome": "Ibraim Masciarelli",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1666,6 +1940,8 @@
     {
       "id": "d_iuri-neville",
       "nome": "Iuri Neville",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM: 142464",
       "arquivo": "",
       "enquadramento": {
@@ -1678,6 +1954,8 @@
     {
       "id": "d_ivna-girard-cunha-vieira-lima",
       "nome": "Ivna Girard Cunha Vieira Lima",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1690,6 +1968,8 @@
     {
       "id": "d_jacob-sands",
       "nome": "Jacob Sands",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1702,6 +1982,8 @@
     {
       "id": "d_james-farley-rafael-maciel",
       "nome": "James Farley Rafael Maciel",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1714,6 +1996,8 @@
     {
       "id": "d_jayr-schmidt-filho",
       "nome": "Jayr Schmidt Filho",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1726,6 +2010,8 @@
     {
       "id": "d_jerusa-karina-miqueloto",
       "nome": "Jerusa Karina Miqueloto",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1738,6 +2024,8 @@
     {
       "id": "d_jessica-natuline-ianof",
       "nome": "Jessica Natuline Ianof",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1750,6 +2038,8 @@
     {
       "id": "d_joost-daemen",
       "nome": "Joost Daemen",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1762,6 +2052,8 @@
     {
       "id": "d_jordi-rimola",
       "nome": "Jordi Rimola",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1774,6 +2066,8 @@
     {
       "id": "d_jose-carlos-nicolau",
       "nome": "José Carlos Nicolau",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1786,6 +2080,8 @@
     {
       "id": "d_jose-rocha-faria-neto",
       "nome": "José Rocha Faria Neto",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1798,6 +2094,8 @@
     {
       "id": "d_joyce-maria-annichino-bizzacch",
       "nome": "Joyce Maria Annichino Bizzacchi",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1810,6 +2108,8 @@
     {
       "id": "d_joao-paulo-ayub",
       "nome": "João Paulo Ayub",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1822,6 +2122,8 @@
     {
       "id": "d_joao-paulo-de-vasconcelos-leit",
       "nome": "João Paulo de Vasconcelos Leitão",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1834,6 +2136,8 @@
     {
       "id": "d_joao-pedro-dutra",
       "nome": "João Pedro Dutra",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SC: 26943",
       "arquivo": "",
       "enquadramento": {
@@ -1846,6 +2150,8 @@
     {
       "id": "d_joao-ricardo-fernandes",
       "nome": "João Ricardo Fernandes",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 116051",
       "arquivo": "",
       "enquadramento": {
@@ -1858,6 +2164,8 @@
     {
       "id": "d_joao-salles",
       "nome": "João Salles",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 83123 - RQE 43764",
       "arquivo": "",
       "enquadramento": {
@@ -1870,6 +2178,8 @@
     {
       "id": "d_juliana-matos-pessoa",
       "nome": "Juliana Matos Pessoa",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1882,6 +2192,8 @@
     {
       "id": "d_juliana-ominelli",
       "nome": "Juliana Ominelli",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1894,6 +2206,8 @@
     {
       "id": "d_juliana-souza-lima",
       "nome": "Juliana Souza Lima",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1906,6 +2220,8 @@
     {
       "id": "d_karine-trindade",
       "nome": "Karine Trindade",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1918,6 +2234,8 @@
     {
       "id": "d_keith-c-ferdinand-md-facc-faha",
       "nome": "Keith C. Ferdinand",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1930,6 +2248,8 @@
     {
       "id": "d_kleisson-antonio-pontes-maia",
       "nome": "Kleisson Antônio Pontes Maia",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1942,6 +2262,8 @@
     {
       "id": "d_larissa-muller",
       "nome": "Larissa Muller",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1954,6 +2276,8 @@
     {
       "id": "d_laura-parolin",
       "nome": "Laura Parolin",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1966,6 +2290,8 @@
     {
       "id": "d_leandro-goncalves-oliveira",
       "nome": "Leandro Gonçalves Oliveira",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1978,6 +2304,8 @@
     {
       "id": "d_leandro-jonata-oliveira",
       "nome": "Leandro Jonata Oliveira",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -1990,6 +2318,8 @@
     {
       "id": "d_lenisa-raboni",
       "nome": "Lenisa Raboni",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2002,6 +2332,8 @@
     {
       "id": "d_leonardo-carvalho",
       "nome": "Leonardo Carvalho",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2014,6 +2346,8 @@
     {
       "id": "d_leonardo-da-fonseca",
       "nome": "Leonardo da Fonseca",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2026,6 +2360,8 @@
     {
       "id": "d_leopoldo-piegas",
       "nome": "Leopoldo Piegas",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2038,6 +2374,8 @@
     {
       "id": "d_licio-augusto",
       "nome": "Licio Augusto",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 58088",
       "arquivo": "",
       "enquadramento": {
@@ -2050,6 +2388,8 @@
     {
       "id": "d_ligia-nasi-laranjeira",
       "nome": "Ligia Nasi Laranjeira",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2062,6 +2402,8 @@
     {
       "id": "d_lilian-mazza",
       "nome": "Lilian Mazza",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2074,6 +2416,8 @@
     {
       "id": "d_livia-melro",
       "nome": "Livia Melro",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "livia-melro.jpg",
       "enquadramento": {
@@ -2086,6 +2430,8 @@
     {
       "id": "d_lorena-lobo-de-figueiredo-pont",
       "nome": "Lorena Lobo de Figueiredo Pontes",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2098,6 +2444,8 @@
     {
       "id": "d_lucas-freire-castelo",
       "nome": "Lucas Freire Castelo",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2110,6 +2458,8 @@
     {
       "id": "d_lucas-uratani",
       "nome": "Lucas Uratani",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "lucas-uratani.jpg",
       "enquadramento": {
@@ -2122,6 +2472,8 @@
     {
       "id": "d_luciana-amaganijan",
       "nome": "Luciana Amaganijan",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 104559",
       "arquivo": "luciana-amaganijan.jpg",
       "enquadramento": {
@@ -2134,6 +2486,8 @@
     {
       "id": "d_luciano-costa",
       "nome": "Luciano Costa",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2146,6 +2500,8 @@
     {
       "id": "d_luciano-drager",
       "nome": "Luciano Drager",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 95187",
       "arquivo": "luciano-drager.jpg",
       "enquadramento": {
@@ -2158,6 +2514,8 @@
     {
       "id": "d_luis-fernando-correia",
       "nome": "Luis Fernando Correia",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "luis-fernando-correia.jpg",
       "enquadramento": {
@@ -2170,6 +2528,8 @@
     {
       "id": "d_luiz-bortolotto",
       "nome": "Luiz Bortolotto",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2182,6 +2542,8 @@
     {
       "id": "d_luiz-dieckmann",
       "nome": "Luiz Dieckmann",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM: 133853 - RQE 38659",
       "arquivo": "luiz-dieckmann.jpg",
       "enquadramento": {
@@ -2194,6 +2556,8 @@
     {
       "id": "d_luiz-gaiotto",
       "nome": "Luiz Gaiotto",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM: 202563 - RQE 99540",
       "arquivo": "luiz-gaiotto.jpg",
       "enquadramento": {
@@ -2206,6 +2570,8 @@
     {
       "id": "d_luiza-dib-batista-bugiato-fari",
       "nome": "Luiza Dib Batista Bugiato Faria",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "luiza-dib-batista-bugiato-faria.jpg",
       "enquadramento": {
@@ -2218,6 +2584,8 @@
     {
       "id": "d_luke-laffin",
       "nome": "Luke Laffin",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "luke-laffin.jpg",
       "enquadramento": {
@@ -2230,6 +2598,8 @@
     {
       "id": "d_ligia-lins",
       "nome": "Lígia Lins",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2242,6 +2612,8 @@
     {
       "id": "d_manesh-patel",
       "nome": "Manesh Patel",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "manesh-patel.jpg",
       "enquadramento": {
@@ -2254,6 +2626,8 @@
     {
       "id": "d_manuel-maia",
       "nome": "Manuel Maia",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "manuel-maia.jpg",
       "enquadramento": {
@@ -2266,6 +2640,8 @@
     {
       "id": "d_marcello-magri",
       "nome": "Marcello Magri",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "marcello-magri.jpg",
       "enquadramento": {
@@ -2278,6 +2654,8 @@
     {
       "id": "d_marcelo-bellesso",
       "nome": "Marcelo Bellesso",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2290,6 +2668,8 @@
     {
       "id": "d_marcelo-corassa",
       "nome": "Marcelo Corassa",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 153.651",
       "arquivo": "marcelo-corassa.jpg",
       "enquadramento": {
@@ -2302,6 +2682,8 @@
     {
       "id": "d_marcelo-montera",
       "nome": "Marcelo Montera",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-RJ: 44758-7",
       "arquivo": "",
       "enquadramento": {
@@ -2314,6 +2696,8 @@
     {
       "id": "d_marcelo-steiner",
       "nome": "Marcelo Steiner",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM: 109535 - RQE 34447",
       "arquivo": "marcelo-steiner.jpg",
       "enquadramento": {
@@ -2326,6 +2710,8 @@
     {
       "id": "d_marcos-camandaroba",
       "nome": "Marcos Camandaroba",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2338,6 +2724,8 @@
     {
       "id": "d_marcos-magalhaes",
       "nome": "Marcos Magalhães",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "marcos-magalhaes.jpg",
       "enquadramento": {
@@ -2350,6 +2738,8 @@
     {
       "id": "d_marcos-roberto-loreto",
       "nome": "Marcos Roberto Loreto",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "marcos-roberto-loreto.jpg",
       "enquadramento": {
@@ -2362,6 +2752,8 @@
     {
       "id": "d_marcus-kodama",
       "nome": "Marcus Kodama",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "marcus-kodama.jpg",
       "enquadramento": {
@@ -2374,6 +2766,8 @@
     {
       "id": "d_marcus-vinicius-simoes",
       "nome": "Marcus Vinicius Simões",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "marcus-vinicius-simoes.jpg",
       "enquadramento": {
@@ -2386,6 +2780,8 @@
     {
       "id": "d_maria-alzira-almeida-rocha",
       "nome": "Maria Alzira Almeida Rocha",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "maria-alzira-almeida-rocha.jpg",
       "enquadramento": {
@@ -2398,6 +2794,8 @@
     {
       "id": "d_maria-bencivenga",
       "nome": "Maria Bencivenga",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "maria-bencivenga.jpg",
       "enquadramento": {
@@ -2410,6 +2808,8 @@
     {
       "id": "d_maria-celeste",
       "nome": "Maria Celeste",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-RS: 14578 - RQE 6449",
       "arquivo": "",
       "enquadramento": {
@@ -2422,6 +2822,8 @@
     {
       "id": "d_maria-ignez-braghiroli",
       "nome": "Maria Ignez Braghiroli",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2434,6 +2836,8 @@
     {
       "id": "d_maria-ignez-freitas-melro-brag",
       "nome": "Maria Ignez Freitas Melro Braghiroli",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-DF: 20756",
       "arquivo": "maria-ignez-freitas-melro-braghiroli.jpg",
       "enquadramento": {
@@ -2446,6 +2850,8 @@
     {
       "id": "d_maria-luiza-bazzo",
       "nome": "Maria Luiza Bazzo",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM: 1483",
       "arquivo": "maria-luiza-bazzo.jpg",
       "enquadramento": {
@@ -2458,6 +2864,8 @@
     {
       "id": "d_maria-reig",
       "nome": "Maria Reig",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "maria-reig.jpg",
       "enquadramento": {
@@ -2470,6 +2878,8 @@
     {
       "id": "d_maria-de-santis",
       "nome": "Maria de Santis",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "maria-de-santis.jpg",
       "enquadramento": {
@@ -2482,6 +2892,8 @@
     {
       "id": "d_mariana-bohns-michalowski",
       "nome": "Mariana Bohns Michalowski",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-RS: 24518",
       "arquivo": "mariana-bohns-michalowski.jpg",
       "enquadramento": {
@@ -2494,6 +2906,8 @@
     {
       "id": "d_mariana-scaranti",
       "nome": "Mariana Scaranti",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "mariana-scaranti.jpg",
       "enquadramento": {
@@ -2506,6 +2920,8 @@
     {
       "id": "d_mariana-wanderley-de-araujo",
       "nome": "Mariana Wanderley de Araujo",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "mariana-wanderley-de-araujo.jpg",
       "enquadramento": {
@@ -2518,6 +2934,8 @@
     {
       "id": "d_marina-aguiar",
       "nome": "Marina Aguiar",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "marina-aguiar.jpg",
       "enquadramento": {
@@ -2530,6 +2948,8 @@
     {
       "id": "d_marina-teixeira",
       "nome": "Marina Teixeira",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "marina-teixeira.jpg",
       "enquadramento": {
@@ -2542,6 +2962,8 @@
     {
       "id": "d_martin-angel",
       "nome": "Martin Angel",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "martin-angel.jpg",
       "enquadramento": {
@@ -2554,6 +2976,8 @@
     {
       "id": "d_martin-reck",
       "nome": "Martin Reck",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "martin-reck.jpg",
       "enquadramento": {
@@ -2566,6 +2990,8 @@
     {
       "id": "d_mary-ellen-taplin",
       "nome": "Mary-Ellen Taplin",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "mary-ellen-taplin.jpg",
       "enquadramento": {
@@ -2578,6 +3004,8 @@
     {
       "id": "d_maria-victoria-mateos-md-phd",
       "nome": "María Victoria Mateos",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "maria-victoria-mateos.jpg",
       "enquadramento": {
@@ -2590,6 +3018,8 @@
     {
       "id": "d_mauricio-baptista-pereira",
       "nome": "Mauricio Baptista Pereira",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "mauricio-baptista-pereira.jpg",
       "enquadramento": {
@@ -2602,6 +3032,8 @@
     {
       "id": "d_mauricio-barreto",
       "nome": "Maurício Barreto",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "mauricio-barreto.jpg",
       "enquadramento": {
@@ -2614,6 +3046,8 @@
     {
       "id": "d_mauricio-littieri",
       "nome": "Maurício Littieri",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2626,6 +3060,8 @@
     {
       "id": "d_michael-gibson",
       "nome": "Michael Gibson",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "michael-gibson.jpg",
       "enquadramento": {
@@ -2638,6 +3074,8 @@
     {
       "id": "d_michael-kleiner-shochat",
       "nome": "Michael Kleiner Shochat",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "michael-kleiner-shochat.jpg",
       "enquadramento": {
@@ -2650,6 +3088,8 @@
     {
       "id": "d_michel-haddad",
       "nome": "Michel Haddad",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM: 145096 - RQE 51131",
       "arquivo": "michel-haddad.jpg",
       "enquadramento": {
@@ -2662,6 +3102,8 @@
     {
       "id": "d_miguel-angel-perales",
       "nome": "Miguel-Angel Perales",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "miguel-angel-perales.jpg",
       "enquadramento": {
@@ -2674,6 +3116,8 @@
     {
       "id": "d_milena-mak",
       "nome": "Milena Mak",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "milena-mak.jpg",
       "enquadramento": {
@@ -2686,6 +3130,8 @@
     {
       "id": "d_milena-tariki",
       "nome": "Milena Tariki",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "milena-tariki.jpg",
       "enquadramento": {
@@ -2698,6 +3144,8 @@
     {
       "id": "d_mothaffar-rimawi",
       "nome": "Mothaffar Rimawi",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "mothaffar-rimawi.jpg",
       "enquadramento": {
@@ -2710,6 +3158,8 @@
     {
       "id": "d_mouaz-al-mallah",
       "nome": "Mouaz Al-Mallah",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "mouaz-al-mallah.jpg",
       "enquadramento": {
@@ -2722,6 +3172,8 @@
     {
       "id": "d_mucio-tavares",
       "nome": "Mucio Tavares",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2734,6 +3186,8 @@
     {
       "id": "d_murilo-luz",
       "nome": "Murilo Luz",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "murilo-luz.jpg",
       "enquadramento": {
@@ -2746,6 +3200,8 @@
     {
       "id": "d_marcia-costa",
       "nome": "Márcia Costa",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 128231 - RQE 66744",
       "arquivo": "",
       "enquadramento": {
@@ -2758,6 +3214,8 @@
     {
       "id": "d_marcia-garnica",
       "nome": "Márcia Garnica",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "marcia-garnica.jpg",
       "enquadramento": {
@@ -2770,6 +3228,8 @@
     {
       "id": "d_marcio-zanini",
       "nome": "Márcio Zanini",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 144013",
       "arquivo": "marcio-zanini.jpg",
       "enquadramento": {
@@ -2782,6 +3242,8 @@
     {
       "id": "d_mario-issa",
       "nome": "Mário Issa",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2794,6 +3256,8 @@
     {
       "id": "d_natalia-nunes",
       "nome": "Natalia Nunes",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "natalia-nunes.jpg",
       "enquadramento": {
@@ -2806,6 +3270,8 @@
     {
       "id": "d_nathalia-gimenes",
       "nome": "Nathalia Gimenes",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "nathalia-gimenes.jpg",
       "enquadramento": {
@@ -2818,6 +3284,8 @@
     {
       "id": "d_natalia-zing",
       "nome": "Natália Zing",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "natalia-zing.jpg",
       "enquadramento": {
@@ -2830,6 +3298,8 @@
     {
       "id": "d_navin-kapur",
       "nome": "Navin Kapur",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "navin-kapur.jpg",
       "enquadramento": {
@@ -2842,6 +3312,8 @@
     {
       "id": "d_nilson-poppi",
       "nome": "Nilson Poppi",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2854,6 +3326,8 @@
     {
       "id": "d_norma-arteiro",
       "nome": "Norma Arteiro",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "norma-arteiro.jpg",
       "enquadramento": {
@@ -2866,6 +3340,8 @@
     {
       "id": "d_oscar-guerra",
       "nome": "Oscar Guerra",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "oscar-guerra.jpg",
       "enquadramento": {
@@ -2878,6 +3354,8 @@
     {
       "id": "d_osvaldo-castro",
       "nome": "Osvaldo Castro",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "osvaldo-castro.jpg",
       "enquadramento": {
@@ -2890,6 +3368,8 @@
     {
       "id": "d_paula-gusson",
       "nome": "Paula Gusson",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "paula-gusson.jpg",
       "enquadramento": {
@@ -2902,6 +3382,8 @@
     {
       "id": "d_paula-otero",
       "nome": "Paula Otero",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2914,6 +3396,8 @@
     {
       "id": "d_paulo-henrique-alves-soares",
       "nome": "Paulo Henrique Alves Soares",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "paulo-henrique-alves-soares.jpg",
       "enquadramento": {
@@ -2926,6 +3410,8 @@
     {
       "id": "d_paulo-henrique-mariano-de-alen",
       "nome": "Paulo Henrique Mariano de Alencar",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -2938,6 +3424,8 @@
     {
       "id": "d_paulo-kassab",
       "nome": "Paulo Kassab",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "paulo-kassab.jpg",
       "enquadramento": {
@@ -2950,6 +3438,8 @@
     {
       "id": "d_paulo-lages",
       "nome": "Paulo Lages",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "paulo-lages.jpg",
       "enquadramento": {
@@ -2962,6 +3452,8 @@
     {
       "id": "d_paulo-otero",
       "nome": "Paulo Otero",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "paulo-otero.jpg",
       "enquadramento": {
@@ -2974,6 +3466,8 @@
     {
       "id": "d_payal-kohli-md",
       "nome": "Payal Kohli",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "payal-kohli.jpg",
       "enquadramento": {
@@ -2986,6 +3480,8 @@
     {
       "id": "d_pedro-barros",
       "nome": "Pedro Barros",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 117754 - RQE 49806",
       "arquivo": "pedro-barros.jpg",
       "enquadramento": {
@@ -2998,6 +3494,8 @@
     {
       "id": "d_pedro-exman",
       "nome": "Pedro Exman",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "pedro-exman.jpg",
       "enquadramento": {
@@ -3010,6 +3508,8 @@
     {
       "id": "d_pedro-freire",
       "nome": "Pedro Freire",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "pedro-freire.jpg",
       "enquadramento": {
@@ -3022,6 +3522,8 @@
     {
       "id": "d_pedro-lemos-md-phd",
       "nome": "Pedro Lemos",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3034,6 +3536,8 @@
     {
       "id": "d_pedro-manoel-marques-garibaldi",
       "nome": "Pedro Manoel Marques Garibaldi",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3046,6 +3550,8 @@
     {
       "id": "d_pedro-moraes",
       "nome": "Pedro Moraes",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "pedro-moraes.jpg",
       "enquadramento": {
@@ -3058,6 +3564,8 @@
     {
       "id": "d_pedro-uson",
       "nome": "Pedro Uson",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 148243",
       "arquivo": "pedro-uson.jpg",
       "enquadramento": {
@@ -3070,6 +3578,8 @@
     {
       "id": "d_rachel-riechelmann",
       "nome": "Rachel Riechelmann",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3082,6 +3592,8 @@
     {
       "id": "d_rafael-schmerling",
       "nome": "Rafael Schmerling",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3094,6 +3606,8 @@
     {
       "id": "d_rafael-shemerling",
       "nome": "Rafael Shemerling",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "rafael-shemerling.jpg",
       "enquadramento": {
@@ -3106,6 +3620,8 @@
     {
       "id": "d_rafaela-penalva",
       "nome": "Rafaela Penalva",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3118,6 +3634,8 @@
     {
       "id": "d_rafaela-veloso",
       "nome": "Rafaela Veloso",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "rafaela-veloso.jpg",
       "enquadramento": {
@@ -3130,6 +3648,8 @@
     {
       "id": "d_rafel-dezen-gaiolla",
       "nome": "Rafel Dezen Gaiolla",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3142,6 +3662,8 @@
     {
       "id": "d_raissa-pierri-carvalho",
       "nome": "Raissa Pierri Carvalho",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "raissa-pierri-carvalho.jpg",
       "enquadramento": {
@@ -3154,6 +3676,8 @@
     {
       "id": "d_raja-atreya",
       "nome": "Raja Atreya",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "raja-atreya.jpg",
       "enquadramento": {
@@ -3166,6 +3690,8 @@
     {
       "id": "d_ramez-eskander",
       "nome": "Ramez Eskander",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3178,6 +3704,8 @@
     {
       "id": "d_raphael-boesche",
       "nome": "Raphael Boesche",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "raphael-boesche.jpg",
       "enquadramento": {
@@ -3190,6 +3718,8 @@
     {
       "id": "d_remo-furtado",
       "nome": "Remo Furtado",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 116719",
       "arquivo": "remo-furtado.jpg",
       "enquadramento": {
@@ -3202,6 +3732,8 @@
     {
       "id": "d_renata-bonadio",
       "nome": "Renata Bonadio",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 156354 - RQE 91755",
       "arquivo": "renata-bonadio.jpg",
       "enquadramento": {
@@ -3214,6 +3746,8 @@
     {
       "id": "d_renata-d-alpino-peixoto",
       "nome": "Renata D'Alpino Peixoto",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "renata-d-alpino-peixoto.jpg",
       "enquadramento": {
@@ -3226,6 +3760,8 @@
     {
       "id": "d_renato-lopes",
       "nome": "Renato Lopes",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "renato-lopes.jpg",
       "enquadramento": {
@@ -3238,6 +3774,8 @@
     {
       "id": "d_ricardo-holthausen",
       "nome": "Ricardo Holthausen",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-RS: 23239 - RQE 17603",
       "arquivo": "ricardo-holthausen.jpg",
       "enquadramento": {
@@ -3250,6 +3788,8 @@
     {
       "id": "d_ricardo-pavanello",
       "nome": "Ricardo Pavanello",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3262,6 +3802,8 @@
     {
       "id": "d_roberta-saretta",
       "nome": "Roberta Saretta",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3274,6 +3816,8 @@
     {
       "id": "d_roberto-diletti",
       "nome": "Roberto Diletti",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "roberto-diletti.jpg",
       "enquadramento": {
@@ -3286,6 +3830,8 @@
     {
       "id": "d_roberto-pestana",
       "nome": "Roberto Pestana",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "roberto-pestana.jpg",
       "enquadramento": {
@@ -3298,6 +3844,8 @@
     {
       "id": "d_rodrigo-munhoz",
       "nome": "Rodrigo Munhoz",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "rodrigo-munhoz.jpg",
       "enquadramento": {
@@ -3310,6 +3858,8 @@
     {
       "id": "d_romualdo-barroso",
       "nome": "Romualdo Barroso",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "romualdo-barroso.jpg",
       "enquadramento": {
@@ -3322,6 +3872,8 @@
     {
       "id": "d_ronak-delewi",
       "nome": "Ronak Delewi",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "ronak-delewi.jpg",
       "enquadramento": {
@@ -3334,6 +3886,8 @@
     {
       "id": "d_ronald-flumignan",
       "nome": "Ronald Flumignan",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 124783 - RQE 33941",
       "arquivo": "",
       "enquadramento": {
@@ -3346,6 +3900,8 @@
     {
       "id": "d_ronaldo-pineda",
       "nome": "Ronaldo Pineda",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 192429 - RQE 127917",
       "arquivo": "",
       "enquadramento": {
@@ -3358,6 +3914,8 @@
     {
       "id": "d_rubem-moreira",
       "nome": "Rubem Moreira",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3370,6 +3928,8 @@
     {
       "id": "d_ruffo-freitas",
       "nome": "Ruffo Freitas",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "ruffo-freitas.jpg",
       "enquadramento": {
@@ -3382,6 +3942,8 @@
     {
       "id": "d_rui-weschenfelder",
       "nome": "Rui Weschenfelder",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "rui-weschenfelder.jpg",
       "enquadramento": {
@@ -3394,6 +3956,8 @@
     {
       "id": "d_saibal-kar",
       "nome": "Saibal Kar",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3406,6 +3970,8 @@
     {
       "id": "d_samantha-cabral",
       "nome": "Samantha Cabral",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "samantha-cabral.jpg",
       "enquadramento": {
@@ -3418,6 +3984,8 @@
     {
       "id": "d_samira-mascarenhas",
       "nome": "Samira Mascarenhas",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "samira-mascarenhas.jpg",
       "enquadramento": {
@@ -3430,6 +3998,8 @@
     {
       "id": "d_sebastian-mondaca",
       "nome": "Sebastián Mondaca",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "sebastian-mondaca.jpg",
       "enquadramento": {
@@ -3442,6 +4012,8 @@
     {
       "id": "d_shao-liang-chen",
       "nome": "Shao-Liang Chen",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3454,6 +4026,8 @@
     {
       "id": "d_sheila-martins",
       "nome": "Sheila Martins",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-RS: 20989 - RQE 12198",
       "arquivo": "sheila-martins.jpg",
       "enquadramento": {
@@ -3466,6 +4040,8 @@
     {
       "id": "d_silvia-ayub",
       "nome": "Silvia Ayub",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3478,6 +4054,8 @@
     {
       "id": "d_stefano-perlini",
       "nome": "Stefano Perlini",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "stefano-perlini.jpg",
       "enquadramento": {
@@ -3490,6 +4068,8 @@
     {
       "id": "d_suelen-martins",
       "nome": "Suelen Martins",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 124393",
       "arquivo": "suelen-martins.jpg",
       "enquadramento": {
@@ -3502,6 +4082,8 @@
     {
       "id": "d_suelen-rodrigues-stallbaum",
       "nome": "Suelen Rodrigues Stallbaum",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3514,6 +4096,8 @@
     {
       "id": "d_sergio-luiz-arruda-parente-fil",
       "nome": "Sérgio Luiz Arruda Parente Filho",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3526,6 +4110,8 @@
     {
       "id": "d_talita-maira-bueno-da-silveira",
       "nome": "Talita Bueno",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "talita-maira-bueno-da-silveira.jpg",
       "enquadramento": {
@@ -3538,6 +4124,8 @@
     {
       "id": "d_thais-fischer",
       "nome": "Thais Fischer",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "thais-fischer.jpg",
       "enquadramento": {
@@ -3550,6 +4138,8 @@
     {
       "id": "d_thamires-oliveira",
       "nome": "Thamires Oliveira",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "thamires-oliveira.jpg",
       "enquadramento": {
@@ -3562,6 +4152,8 @@
     {
       "id": "d_thiago-nascimento",
       "nome": "Thiago Nascimento",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "thiago-nascimento.jpg",
       "enquadramento": {
@@ -3574,6 +4166,8 @@
     {
       "id": "d_thomas-de-souza-patto-marconde",
       "nome": "Thomás de Souza Patto Marcondes",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3586,6 +4180,8 @@
     {
       "id": "d_tiago-cordeiro-felismino",
       "nome": "Tiago Cordeiro Felismino",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3598,6 +4194,8 @@
     {
       "id": "d_tiago-thalles-de-freitas",
       "nome": "Tiago Thalles de Freitas",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3610,6 +4208,8 @@
     {
       "id": "d_tomas-reinert",
       "nome": "Tomas Reinert",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "tomas-reinert.jpg",
       "enquadramento": {
@@ -3622,6 +4222,8 @@
     {
       "id": "d_tony-mok",
       "nome": "Tony Mok",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "tony-mok.jpg",
       "enquadramento": {
@@ -3634,6 +4236,8 @@
     {
       "id": "d_valeria-caceres",
       "nome": "Valeria Cáceres",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3646,6 +4250,8 @@
     {
       "id": "d_valquiria-maria-arruda-bandeir",
       "nome": "Valquíria Maria Arruda Bandeira",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3658,6 +4264,8 @@
     {
       "id": "d_veridiana-camargo",
       "nome": "Veridiana Camargo",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 113.175",
       "arquivo": "veridiana-camargo.jpg",
       "enquadramento": {
@@ -3670,6 +4278,8 @@
     {
       "id": "d_vinicius-nunes",
       "nome": "Vinicius Nunes",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "vinicius-nunes.jpg",
       "enquadramento": {
@@ -3682,6 +4292,8 @@
     {
       "id": "d_vinicius-campos-de-molla",
       "nome": "Vinícius Campos de Molla",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 158287",
       "arquivo": "vinicius-campos-de-molla.jpg",
       "enquadramento": {
@@ -3694,6 +4306,8 @@
     {
       "id": "d_virgilio-souza",
       "nome": "Virgilio Souza",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "virgilio-souza.jpg",
       "enquadramento": {
@@ -3706,6 +4320,8 @@
     {
       "id": "d_virginia-altoe-sessa",
       "nome": "Virgínia Altoé Sessa",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "virginia-altoe-sessa.jpg",
       "enquadramento": {
@@ -3718,6 +4334,8 @@
     {
       "id": "d_vivian-antunes",
       "nome": "Vivian Antunes",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3730,6 +4348,8 @@
     {
       "id": "d_viviany-viana",
       "nome": "Viviany Viana",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "viviany-viana.jpg",
       "enquadramento": {
@@ -3742,6 +4362,8 @@
     {
       "id": "d_vladmir-lima",
       "nome": "Vladmir Lima",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "vladmir-lima.jpg",
       "enquadramento": {
@@ -3754,6 +4376,8 @@
     {
       "id": "d_wellington-fernandes-da-silva-",
       "nome": "Wellington Fernandes da Silva Junior",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3766,6 +4390,8 @@
     {
       "id": "d_william-fearon",
       "nome": "William Fearon",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "william-fearon.jpg",
       "enquadramento": {
@@ -3778,6 +4404,8 @@
     {
       "id": "d_william-william",
       "nome": "William William",
+      "tratamento": "",
+      "md": false,
       "crm": "CRM-SP: 104421 - RQE 123465",
       "arquivo": "william-william.jpg",
       "enquadramento": {
@@ -3790,6 +4418,8 @@
     {
       "id": "d_yelena-y-janjigian",
       "nome": "Yelena Y. Janjigian",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "yelena-y-janjigian.jpg",
       "enquadramento": {
@@ -3802,6 +4432,8 @@
     {
       "id": "d_alvaro-lopes",
       "nome": "Álvaro Lopes",
+      "tratamento": "",
+      "md": false,
       "crm": "",
       "arquivo": "",
       "enquadramento": {
@@ -3814,7 +4446,9 @@
     {
       "id": "d_dr-jorge-vaz-99ln69v",
       "arquivo": "dr-jorge-vaz-20261212-141453.jpg",
-      "nome": "Dr. Jorge Vaz",
+      "nome": "Jorge Vaz",
+      "tratamento": "Dr.",
+      "md": false,
       "crm": "",
       "enquadramento": {
         "x": 0.5,
