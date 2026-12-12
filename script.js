@@ -1258,8 +1258,9 @@ function formatCRM(raw){
 const fmtName=n=>titleCase(n||"");
 /* Tratamento do doutor: texto livre (“Dr.”, “Dra.”, “MD”, “PhD”…) em
    campo próprio, com posição: na frente (“Dra. Ana Souza”) ou atrás
-   (“Ana Souza, MD”). banco.json: "tratamento" e "posicao_tratamento"
-   ("antes" | "depois"); o nome fica sem o tratamento. */
+   (“Ana Souza, MD”), ou escondido (“nenhum”: o texto fica guardado, mas
+   não sai na arte). banco.json: "tratamento" e "posicao_tratamento"
+   ("antes" | "depois" | "nenhum"); o nome fica sem o tratamento. */
 const TPOS_AFTER=/^(m\.?\s?d|ph\.?\s?d|msc|mba|rn|pharmd|do)\.?$/i;
 function normTrat(t){
   t=String(t||"").replace(/^[\s,]+|[\s,]+$/g,"");const k=t.toLowerCase().replace(/\.$/,"");
@@ -1275,18 +1276,19 @@ function splitDocName(raw){
   const a=n.match(/(?:,\s*|\s+)(M\.?\s?D\.?|Ph\.?\s?D\.?)$/);if(a&&!title){title=normTrat(a[1]);tpos="depois";n=n.slice(0,a.index);}
   return{name:n.trim(),title,tpos};
 }
-function docDisplay(d){const n=fmtName(d&&d.name);if(!n)return"";const t=normTrat(d.title);if(!t)return n;
+function docDisplay(d){const n=fmtName(d&&d.name);if(!n)return"";const t=normTrat(d.title);if(!t||d.tpos==="nenhum")return n;
   return d.tpos==="depois"?n+", "+t:t+" "+n;}
 /* Campo do tratamento + botão “na frente / atrás” (cartão da notícia e edição no banco) */
-/* Seletor de 3 opções: Na frente · Atrás · Nenhum (Nenhum apaga o tratamento).
+/* Seletor de 3 opções: Na frente · Atrás · Nenhum (Nenhum só esconde o
+   tratamento na arte; o texto continua no campo).
    box: elemento onde montar (ou um novo); onPick(v) com v = "antes" | "depois" | "nenhum".
    box.set(title,pos) marca a opção atual. */
 function makeTposSeg(box,onPick){
   const g=box||document.createElement("div");g.className="tposseg";g.setAttribute("role","group");g.setAttribute("aria-label","Posição do tratamento");g.textContent="";
-  [["antes","Na frente","Tratamento antes do nome (ex.: Dra. Ana Souza)"],["depois","Atrás","Tratamento depois do nome (ex.: Ana Souza, MD)"],["nenhum","Nenhum","Sem tratamento (apaga o campo)"]].forEach(([v,l,t])=>{
+  [["antes","Na frente","Tratamento antes do nome (ex.: Dra. Ana Souza)"],["depois","Atrás","Tratamento depois do nome (ex.: Ana Souza, MD)"],["nenhum","Nenhum","Não mostrar o tratamento na arte (o texto continua no campo)"]].forEach(([v,l,t])=>{
     const b=document.createElement("button");b.type="button";b.dataset.v=v;b.textContent=l;b.title=t;b.setAttribute("aria-pressed","false");
     b.addEventListener("click",()=>onPick(v));g.append(b);});
-  g.set=(title,pos)=>{const cur=!normTrat(title)?"nenhum":pos==="depois"?"depois":"antes";
+  g.set=(title,pos)=>{const cur=pos==="nenhum"||!normTrat(title)?"nenhum":pos==="depois"?"depois":"antes";
     g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===cur?"true":"false"));};
   return g;
 }
@@ -1675,12 +1677,11 @@ function renderDocs(){
     const trow=document.createElement("div");trow.className="docttl";
     const tr=document.createElement("input");tr.className="txt trat";tr.value=doc.title||"";tr.placeholder="Dr./Dra.";tr.setAttribute("aria-label","Tratamento (Dr., Dra., MD…)");
     const seg=makeTposSeg(null,v=>{
-      if(v==="nenhum"){doc.title="";tr.value="";}
-      else{doc.tpos=v;doc.tposSet=true;if(!normTrat(doc.title)){tr.focus();}}
+      doc.tpos=v;doc.tposSet=true;if(v!=="nenhum"&&!normTrat(doc.title))tr.focus();
       seg.set(doc.title,doc.tpos);scheduleAll();save();});
     seg.set(doc.title,doc.tpos);
     tr.addEventListener("input",()=>{doc.title=tr.value;seg.set(doc.title,doc.tpos);scheduleAll();save();});
-    tr.addEventListener("change",()=>{const t=normTrat(tr.value);if(t&&!doc.tposSet&&t!==doc.title)doc.tpos=guessTpos(t);doc.title=t;tr.value=t;seg.set(doc.title,doc.tpos);scheduleAll();save();});
+    tr.addEventListener("change",()=>{const t=normTrat(tr.value);if(t&&!doc.tposSet&&doc.tpos!=="nenhum"&&t!==doc.title)doc.tpos=guessTpos(t);doc.title=t;tr.value=t;seg.set(doc.title,doc.tpos);scheduleAll();save();});
     nm.addEventListener("change",()=>{const sp=splitDocName(nm.value);doc.name=fmtName(sp.name);nm.value=doc.name;
       if(sp.title){doc.title=sp.title;doc.tpos=sp.tpos;tr.value=sp.title;seg.set(doc.title,doc.tpos);}scheduleAll();save();});
     trow.append(tr,seg);
@@ -1789,7 +1790,7 @@ function bankFromJson(j){
     doctors:(j.medicos||[]).filter(d=>d&&d.id).map(d=>{const e=d.enquadramento||{};
       /* Cadastros antigos com “Dr.” no nome: o tratamento vem do nome */
       const has=d.tratamento!=null&&String(d.tratamento).trim()!=="";const sp=has?{name:d.nome||"",title:"",tpos:""}:splitDocName(d.nome);
-      let title=has?normTrat(d.tratamento):sp.title,tpos=d.posicao_tratamento==="depois"||d.posicao_tratamento==="antes"?d.posicao_tratamento:(sp.tpos||guessTpos(title));
+      let title=has?normTrat(d.tratamento):sp.title,tpos=["antes","depois","nenhum"].includes(d.posicao_tratamento)?d.posicao_tratamento:(sp.tpos||guessTpos(title));
       if(!title&&d.md===true){title="MD";tpos="depois";}   /* formato anterior ("md": true) */
       return{id:d.id,name:sp.name,title,tpos,crm:d.crm||"",arquivo:d.arquivo||"",
       src:d.arquivo?fileSrc(FOTOS_DIR+d.arquivo):null,cx:+e.x||.5,cy:e.y!=null?+e.y:.42,z:+e.zoom||1,updatedAt:d.atualizado||""};}),
@@ -2207,7 +2208,7 @@ async function writeDoctor(id,rec,message){
     if(newFile){if(e.arquivo)files.push({path:FOTOS_DIR+e.arquivo,delete:true});files.push({path:FOTOS_DIR+newFile,base64:b64});e.arquivo=newFile;}
     else if(!rec.src&&e.arquivo){files.push({path:FOTOS_DIR+e.arquivo,delete:true});e.arquivo="";}
     delete e.md;
-    Object.assign(e,{nome:rec.name||"",tratamento:normTrat(rec.title),posicao_tratamento:rec.tpos==="depois"?"depois":"antes",crm:rec.crm||"",arquivo:e.arquivo||"",enquadramento:{x:Math.round(rec.cx*1000)/1000,y:Math.round(rec.cy*1000)/1000,zoom:Math.round(rec.z*100)/100},atualizado:at});
+    Object.assign(e,{nome:rec.name||"",tratamento:normTrat(rec.title),posicao_tratamento:rec.tpos==="depois"||rec.tpos==="nenhum"?rec.tpos:"antes",crm:rec.crm||"",arquivo:e.arquivo||"",enquadramento:{x:Math.round(rec.cx*1000)/1000,y:Math.round(rec.cy*1000)/1000,zoom:Math.round(rec.z*100)/100},atualizado:at});
     return{files};
   });
   return{at,src:newFile?fileSrc(FOTOS_DIR+newFile):rec.src};
@@ -2243,11 +2244,10 @@ function wireDocDlg(){
   const ph=$("docDlgPh");
   ["docDlgName","docDlgTrat"].forEach(id=>$(id).addEventListener("input",docDlgPreview));
   const dseg=makeTposSeg($("docDlgPos"),v=>{
-    if(v==="nenhum")$("docDlgTrat").value="";
-    else{docDlgRec.tpos=v;docDlgRec.tposSet=true;if(!normTrat($("docDlgTrat").value))$("docDlgTrat").focus();}
+    docDlgRec.tpos=v;docDlgRec.tposSet=true;if(v!=="nenhum"&&!normTrat($("docDlgTrat").value))$("docDlgTrat").focus();
     dseg.set($("docDlgTrat").value,docDlgRec.tpos);docDlgPreview();});
   $("docDlgTrat").addEventListener("input",()=>dseg.set($("docDlgTrat").value,docDlgRec.tpos));
-  $("docDlgTrat").addEventListener("change",()=>{const t=normTrat($("docDlgTrat").value);if(t&&!docDlgRec.tposSet)docDlgRec.tpos=guessTpos(t);$("docDlgTrat").value=t;dseg.set(t,docDlgRec.tpos);docDlgPreview();});
+  $("docDlgTrat").addEventListener("change",()=>{const t=normTrat($("docDlgTrat").value);if(t&&!docDlgRec.tposSet&&docDlgRec.tpos!=="nenhum")docDlgRec.tpos=guessTpos(t);$("docDlgTrat").value=t;dseg.set(t,docDlgRec.tpos);docDlgPreview();});
   /* Digitou “Dra. …” ou “…, MD” no nome: vai para os campos certos */
   $("docDlgName").addEventListener("change",()=>{const sp=splitDocName($("docDlgName").value);$("docDlgName").value=sp.name;
     if(sp.title){$("docDlgTrat").value=sp.title;docDlgRec.tpos=sp.tpos;$("docDlgPos").set(sp.title,docDlgRec.tpos);}docDlgPreview();});
