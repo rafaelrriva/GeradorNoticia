@@ -289,7 +289,7 @@
       "id": "d_andrei-sposito",
       "nome": "Andrei Sposito",
       "tratamento": "Dr.",
-      "posicao_tratamento": "nenhum",
+      "posicao_tratamento": "antes",
       "crm": "",
       "arquivo": "andrei-sposito.jpg",
       "enquadramento": {
@@ -297,7 +297,7 @@
         "y": 0.42,
         "zoom": 1
       },
-      "atualizado": "2026-11-24T15:42:55"
+      "atualizado": "2026-12-13T13:34:10.150Z"
     },
     {
       "id": "d_andressa-azeredo",
