@@ -429,15 +429,15 @@
       "id": "d_antonio-carlos-buzaid",
       "nome": "Antonio Carlos Buzaid",
       "tratamento": "Dr.",
-      "posicao_tratamento": "nenhum",
+      "posicao_tratamento": "antes",
       "crm": "",
       "arquivo": "antonio-carlos-buzaid.jpg",
       "enquadramento": {
-        "x": 0.5,
-        "y": 0.42,
-        "zoom": 1
+        "x": 0.529,
+        "y": 0.351,
+        "zoom": 1.63
       },
-      "atualizado": "2026-11-24T15:42:55"
+      "atualizado": "2026-12-13T13:34:38.164Z"
     },
     {
       "id": "d_antonio-cury",
