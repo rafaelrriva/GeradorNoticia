@@ -680,8 +680,8 @@
     {
       "id": "d_carmita-abdo",
       "nome": "Carmita Abdo",
-      "tratamento": "Dr.",
-      "posicao_tratamento": "nenhum",
+      "tratamento": "Dra.",
+      "posicao_tratamento": "antes",
       "crm": "CRM: 22932 - RQE 6285",
       "arquivo": "carmita-abdo.jpg",
       "enquadramento": {
@@ -689,7 +689,7 @@
         "y": 0.42,
         "zoom": 1
       },
-      "atualizado": "2026-11-24T15:42:55"
+      "atualizado": "2026-12-13T13:36:41.181Z"
     },
     {
       "id": "d_caroline-secatto",
