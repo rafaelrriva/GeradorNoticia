@@ -176,8 +176,8 @@
     {
       "id": "d_ana-carolina-gandia-bonini",
       "nome": "Ana Carolina Gandia Bonini",
-      "tratamento": "Dr.",
-      "posicao_tratamento": "nenhum",
+      "tratamento": "Dra.",
+      "posicao_tratamento": "antes",
       "crm": "",
       "arquivo": "ana-carolina-gandia-bonini.jpg",
       "enquadramento": {
@@ -185,7 +185,7 @@
         "y": 0.42,
         "zoom": 1
       },
-      "atualizado": "2026-11-24T15:42:55"
+      "atualizado": "2026-12-13T13:16:57.408Z"
     },
     {
       "id": "d_ana-carolina-salles",
