@@ -36,8 +36,8 @@
     {
       "id": "d_adriana-scheliga",
       "nome": "Adriana Scheliga",
-      "tratamento": "Dr.",
-      "posicao_tratamento": "nenhum",
+      "tratamento": "Dra.",
+      "posicao_tratamento": "antes",
       "crm": "",
       "arquivo": "adriana-scheliga.jpg",
       "enquadramento": {
@@ -45,7 +45,7 @@
         "y": 0.42,
         "zoom": 1
       },
-      "atualizado": "2026-11-24T15:42:55"
+      "atualizado": "2026-12-13T13:16:29.814Z"
     },
     {
       "id": "d_ajay-kirtane",
