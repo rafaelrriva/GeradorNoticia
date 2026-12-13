@@ -928,7 +928,9 @@ function docMetrics(f){
   const D=f.docs,o=O(f.id,"docs");const two=n>=3&&!!D.rows2;
   const fac=(two?D.rows2.d/D.d:(n<=2?1:n===3?.84:.72))*o.s;const d=D.d*fac,gap=D.gap*fac*state.docGap,r=d/2;
   const nfs=D.nameFs*Math.max(.82,fac),cfs=D.crmFs*Math.max(.82,fac);
-  return{n,D,o,two,fac,d,gap,r,nfs,cfs,h:d+d*.055+nfs*1.18+cfs*1.3};
+  /* RQE: linha menor abaixo do CRM (só ocupa espaço se algum doutor tiver) */
+  const rfs=cfs*.82,rh=state.docs.some(docRQE)?rfs*1.25:0;
+  return{n,D,o,two,fac,d,gap,r,nfs,cfs,rfs,rh,h:d+d*.055+nfs*1.18+cfs*1.3+rh};
 }
 function headMetrics(f,limit){
   if(!f.head||isHidden(f,"head"))return null;
@@ -971,7 +973,7 @@ function computeFlow(f,dm,fm){
   const u=f.w/1080*(f.h>f.w?1:.75);
   let top;
   if(FL.after==="docs"){
-    if(dm)top=dm.D.cy+dm.o.y+dm.r+dm.d*.055+dm.nfs*1.18+dm.cfs*1.3;
+    if(dm)top=dm.D.cy+dm.o.y+dm.r+dm.d*.055+dm.nfs*1.18+dm.cfs*1.3+dm.rh;
     else top=f.panel?(f.panel.type==="arc"?f.panel.y0:f.panel.y+(f.panel.sh||0))+30*u:FL.bottom*.6;
   }else top=FL.top;
   const region=FL.bottom-top;
@@ -1119,7 +1121,7 @@ function buildLayers(f,preview){
     /* Doutores: o 1º fica à direita, os seguintes entram à esquerda */
     if(dm){
       /* Com 3 ou 4 doutores, formatos com “rows2” (Banner principal) usam 2 em cima e 2 embaixo */
-      const {n,D,o,two,d,gap,r,nfs,cfs}=dm;
+      const {n,D,o,two,d,gap,r,nfs,cfs,rfs}=dm;
       const nameC=light?CC.black:CC.white,crmC=light?mix(CC.black,CC.white,.3):mix(CC.white,CC.black,.08);
       state.docs.forEach((doc,i)=>{
         const col=two?i%2:i,row=two?Math.floor(i/2):0;const inRow=two?Math.min(2,n-row*2):n;
@@ -1132,14 +1134,15 @@ function buildLayers(f,preview){
           drawDocPhoto(ctx,doc,cx,cy,r);
         },{i,cx,cy,r});
         const maxw=Math.max(d+gap-8,d*1.2);const ty=cy+r+d*.055;
-        const nm=docDisplay(doc),cr=formatCRM(doc.crm);
-        const s1=fitFont(mctx,nm,700,nfs,maxw,.6),s2=fitFont(mctx,cr,500,cfs,maxw,.6);
+        const nm=docDisplay(doc),cr=formatCRM(doc.crm),rq=showRQE(docRQE(doc));
+        const s1=fitFont(mctx,nm,700,nfs,maxw,.6),s2=fitFont(mctx,cr,500,cfs,maxw,.6),s3=fitFont(mctx,rq,500,rfs,maxw,.6);
         const who=doc.name||"Doutor "+(i+1);
         const line=(name,t,w,fs,top,color)=>({name,kind:"point",x:cx,y:baselineFrom(`${w} ${fs}px ${FONT}`,fs,top,"top"),align:"center",
           runs:[{t,w,fs,color}],box:{x:cx-maxw/2-4,y:top-2,w:maxw+8,h:fs*1.3+4},
           draw:ctx=>{ctx.textAlign="center";ctx.textBaseline="top";ctx.font=`${w} ${fs}px ${FONT}`;ctx.fillStyle=color;ctx.fillText(t,cx,top);}});
         const texts=[];if(nm)texts.push(line("Nome – "+who,nm,700,s1,ty,nameC));if(cr)texts.push(line("CRM – "+who,cr,500,s2,ty+s1*1.18,crmC));
-        if(texts.length)add("Nome – "+who,"docs",{x:cx-maxw/2-4,y:ty-2,w:maxw+8,h:nfs*1.25+cfs*1.25+8},ctx=>{
+        if(rq)texts.push(line("RQE – "+who,rq,500,s3,ty+s1*1.18+(cr?s2*1.22:0),crmC));
+        if(texts.length)add("Nome – "+who,"docs",{x:cx-maxw/2-4,y:ty-2,w:maxw+8,h:nfs*1.25+cfs*1.25+(rq?rfs*1.25:0)+8},ctx=>{
           if(!PSD_SPLIT)texts.forEach(t=>{ctx.save();t.draw(ctx);ctx.restore();});
         },undefined,{texts,textOnly:true});
       });
@@ -1246,15 +1249,24 @@ function parseCRM(raw){
   const num=(rest.match(/\d[\d.\-\/]*\d|\d/g)||[]).sort((x,y)=>y.length-x.length)[0]||"";
   return{uf,num:num.replace(/\/[A-Z]*$/,"")};
 }
-function formatCRM(raw){
-  const t=String(raw||"").trim();if(!t)return"";
-  const m=t.match(/^(.*?)[\s\-–—·|,;]*\bRQE\b[\s:.-]*(.*)$/i);
-  const crmPart=m?m[1]:t,rqe=m?(m[2].match(/[\d.\-\/]+/)||[""])[0]:"";
+/* CRM e RQE ficam em campos separados. Texto colado com os dois juntos
+   (“CRM-SP 123 RQE 456”) é separado: crmParts → {crm:"CRM-SP: 123", rqe:"456"}.
+   O RQE é guardado só com os números (“456” ou “456 / 789”); na arte sai
+   “RQE 456”, numa linha menor abaixo do CRM. */
+function crmParts(raw){
+  const t=String(raw||"").trim();if(!t)return{crm:"",rqe:""};
+  const m=t.match(/^(.*?)[\s\-–—·|,;\/]*\bRQE\b(.*)$/i);
+  const crmPart=m?m[1]:t,rqe=m?normRQE(m[2]):"";
   const r=parseCRM(crmPart);
-  let out=r.num?(r.uf?`CRM-${r.uf}: ${r.num}`:`CRM: ${r.num}`):"";
-  if(rqe)out+=(out?" - ":"")+"RQE "+rqe;
-  return out||t;
+  return{crm:r.num?(r.uf?`CRM-${r.uf}: ${r.num}`:`CRM: ${r.num}`):crmPart.trim(),rqe};
 }
+const formatCRM=raw=>crmParts(raw).crm;
+/* RQE do doutor: o campo próprio ou, em cadastros antigos, o que veio dentro do CRM */
+const docRQE=d=>d?(normRQE(d.rqe)||crmParts(d.crm).rqe):"";
+/* RQE: só os números (vários separados por “ / ”); sem número, o texto como veio */
+function normRQE(raw){const t=String(raw||"").replace(/\bRQE\b/ig,"").replace(/^[\s:.\-–—]+/,"").trim();if(!t)return"";
+  const n=t.match(/\d[\d.\-]*/g);return n?n.join(" / "):t;}
+const showRQE=v=>{const n=normRQE(v);return n?"RQE "+n:"";};
 const fmtName=n=>titleCase(n||"");
 /* Tratamento do doutor: texto livre (“Dr.”, “Dra.”, “MD”, “PhD”…) em
    campo próprio, com posição: na frente (“Dra. Ana Souza”) ou atrás
@@ -1691,9 +1703,15 @@ function renderDocs(){
     const crm=document.createElement("input");crm.className="txt";crm.value=doc.crm;crm.placeholder="CRM (cole em qualquer formato)";crm.setAttribute("aria-label","CRM");
     crm.addEventListener("input",()=>{doc.crm=crm.value;scheduleAll();save();});
     /* Colar ou sair do campo: o CRM já fica no formato “CRM-UF: NÚMERO” */
-    crm.addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData).getData("text");if(!t)return;e.preventDefault();doc.crm=formatCRM(t);crm.value=doc.crm;scheduleAll();save();});
-    crm.addEventListener("change",()=>{doc.crm=formatCRM(crm.value);crm.value=doc.crm;scheduleAll();save();});
-    meta.append(pos,trow,nm,crm);
+    /* RQE opcional, abaixo do CRM (na arte sai numa linha menor) */
+    const rqe=document.createElement("input");rqe.className="txt rqe";rqe.placeholder="RQE (opcional)";rqe.setAttribute("aria-label","RQE (opcional)");
+    {const cp=crmParts(doc.crm);if(cp.rqe&&!doc.rqe){doc.rqe=cp.rqe;doc.crm=cp.crm;crm.value=doc.crm;}}rqe.value=showRQE(doc.rqe);
+    const crmFix=t=>{const cp=crmParts(t);doc.crm=cp.crm;crm.value=doc.crm;if(cp.rqe){doc.rqe=cp.rqe;rqe.value=showRQE(cp.rqe);}scheduleAll();save();};
+    crm.addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData).getData("text");if(!t)return;e.preventDefault();crmFix(t);});
+    crm.addEventListener("change",()=>crmFix(crm.value));
+    rqe.addEventListener("input",()=>{doc.rqe=rqe.value;scheduleAll();save();});
+    rqe.addEventListener("change",()=>{doc.rqe=normRQE(rqe.value);rqe.value=showRQE(doc.rqe);scheduleAll();save();});
+    meta.append(pos,trow,nm,crm,rqe);
     const tools=document.createElement("div");tools.className="tools";
     const z=document.createElement("input");z.type="range";z.min=100;z.max=300;z.value=Math.round(doc.z*100);z.setAttribute("aria-label","Zoom da foto");z.title="Zoom da foto";
     z.addEventListener("input",()=>{doc.z=z.value/100;const im=img(doc.src);if(im)clampFrame(doc,{x:0,y:0,w:76,h:76},im);drawThumb(ph,doc);scheduleAll();save();});
@@ -1796,7 +1814,8 @@ function bankFromJson(j){
       let title=has?normTrat(d.tratamento):sp.title,tpos=["antes","depois","nenhum"].includes(d.posicao_tratamento)?d.posicao_tratamento:(sp.tpos||guessTpos(title));
       if(!title&&d.md===true){title="MD";tpos="depois";}   /* formato anterior ("md": true) */
       if(!title){title=DEF_TITLE;tpos=DEF_TPOS;}
-      return{id:d.id,name:sp.name,title,tpos,crm:d.crm||"",arquivo:d.arquivo||"",
+      const cp=crmParts(d.crm);
+      return{id:d.id,name:sp.name,title,tpos,crm:cp.crm,rqe:normRQE(d.rqe)||cp.rqe,arquivo:d.arquivo||"",
       src:d.arquivo?fileSrc(FOTOS_DIR+d.arquivo):null,cx:+e.x||.5,cy:e.y!=null?+e.y:.42,z:+e.zoom||1,updatedAt:d.atualizado||""};}),
     footers:(j.rodapes||[]).filter(r=>r&&r.id).map(r=>({id:r.id,name:r.nome||"Rodapé",updatedAt:r.atualizado||"",settings:{...FDEF,...(r.ajustes||{})},
       img:r.imagem?fileSrc("dados/rodapes/"+r.imagem):null,imagem:r.imagem||"",
@@ -2168,13 +2187,13 @@ async function publishLook(){
 function renderDbDocs(){
   const box=$("dbDocs");if(!box)return;box.textContent="";
   $("dbAddDoc").disabled=!gh.on;
-  const q=slug($("dbDocQ").value);const list=bank.doctors.filter(d=>!q||slug(docDisplay(d)+" "+d.crm).includes(q)).sort((a,b)=>(a.name||"").localeCompare(b.name||"","pt-BR"));
+  const q=slug($("dbDocQ").value);const list=bank.doctors.filter(d=>!q||slug(docDisplay(d)+" "+d.crm+" "+showRQE(d.rqe)).includes(q)).sort((a,b)=>(a.name||"").localeCompare(b.name||"","pt-BR"));
   if(!list.length){const e=document.createElement("div");e.className="empty-box";e.style.gridColumn="1/-1";
     e.textContent=bank.doctors.length?"Nenhum doutor com esse nome.":"Nenhum doutor cadastrado. Use “Novo doutor” ou salve um doutor da aba Gerar notícia (botão ⤒).";box.append(e);return;}
   list.forEach(d=>{
     const c=document.createElement("div");c.className="dbdoc";
     const cv=document.createElement("canvas");cv.width=168;cv.height=168;const x=cv.getContext("2d");x.scale(168/76,168/76);drawDocPhoto(x,d,38,38,38);
-    const b=document.createElement("b");b.textContent=docDisplay(d)||"Sem nome";const s=document.createElement("span");s.textContent=d.crm||"";
+    const b=document.createElement("b");b.textContent=docDisplay(d)||"Sem nome";const s=document.createElement("span");s.textContent=[d.crm,showRQE(d.rqe)].filter(Boolean).join(" · ");
     const row=document.createElement("div");row.className="row";
     const use=document.createElement("button");use.className="btn small";use.textContent="Usar na notícia";use.addEventListener("click",()=>addDbDocToNews(d));
     row.append(use);
@@ -2186,14 +2205,14 @@ function renderDbDocs(){
 function addDbDocToNews(d){
   if(state.docs.length>=MAXDOCS){toast("A arte já tem "+MAXDOCS+" doutores. Remova um para adicionar outro.");return false;}
   if(state.docs.some(x=>x.dbId===d.id)){toast((d.name||"Doutor")+" já está na arte.");return false;}
-  state.docs.push({id:uid(),dbId:d.id,syncedAt:d.updatedAt,name:d.name,title:d.title,tpos:d.tpos,crm:d.crm,src:d.src,cx:d.cx,cy:d.cy,z:d.z});
+  state.docs.push({id:uid(),dbId:d.id,syncedAt:d.updatedAt,name:d.name,title:d.title,tpos:d.tpos,crm:d.crm,rqe:d.rqe,src:d.src,cx:d.cx,cy:d.cy,z:d.z});
   renderDocs();scheduleAll();save();toast((docDisplay(d)||"Doutor")+" adicionado à arte.",1800);return true;
 }
 /* Doutores da arte que vieram do banco ficam iguais ao cadastro */
 function syncNewsDocsFromDb(){
   if(!dataLoaded)return;let ch=false;
   state.docs.forEach(doc=>{if(!doc.dbId)return;const d=bank.doctors.find(x=>x.id===doc.dbId);if(!d){delete doc.dbId;ch=true;return;}
-    if((d.updatedAt||"")!==(doc.syncedAt||"")){Object.assign(doc,{name:d.name,title:d.title,tpos:d.tpos,crm:d.crm,src:d.src,cx:d.cx,cy:d.cy,z:d.z,syncedAt:d.updatedAt});ch=true;}});
+    if((d.updatedAt||"")!==(doc.syncedAt||"")){Object.assign(doc,{name:d.name,title:d.title,tpos:d.tpos,crm:d.crm,rqe:d.rqe,src:d.src,cx:d.cx,cy:d.cy,z:d.z,syncedAt:d.updatedAt});ch=true;}});
   if(ch){renderDocs();scheduleAll();save();}
 }
 /* Foto: se veio do computador (data URL), vira um JPG novo em dados/medicos/ */
@@ -2212,14 +2231,14 @@ async function writeDoctor(id,rec,message){
     if(newFile){if(e.arquivo)files.push({path:FOTOS_DIR+e.arquivo,delete:true});files.push({path:FOTOS_DIR+newFile,base64:b64});e.arquivo=newFile;}
     else if(!rec.src&&e.arquivo){files.push({path:FOTOS_DIR+e.arquivo,delete:true});e.arquivo="";}
     delete e.md;
-    Object.assign(e,{nome:rec.name||"",tratamento:normTrat(rec.title),posicao_tratamento:rec.tpos==="depois"||rec.tpos==="nenhum"?rec.tpos:"antes",crm:rec.crm||"",arquivo:e.arquivo||"",enquadramento:{x:Math.round(rec.cx*1000)/1000,y:Math.round(rec.cy*1000)/1000,zoom:Math.round(rec.z*100)/100},atualizado:at});
+    Object.assign(e,{nome:rec.name||"",tratamento:normTrat(rec.title),posicao_tratamento:rec.tpos==="depois"||rec.tpos==="nenhum"?rec.tpos:"antes",crm:rec.crm||"",rqe:normRQE(rec.rqe),arquivo:e.arquivo||"",enquadramento:{x:Math.round(rec.cx*1000)/1000,y:Math.round(rec.cy*1000)/1000,zoom:Math.round(rec.z*100)/100},atualizado:at});
     return{files};
   });
   return{at,src:newFile?fileSrc(FOTOS_DIR+newFile):rec.src};
 }
 async function saveDocToDb(doc){
   if(!needAdmin())return;
-  const sp=splitDocName(doc.name);doc.name=fmtName(sp.name);if(sp.title){doc.title=sp.title;doc.tpos=sp.tpos;}doc.title=normTrat(doc.title);doc.crm=formatCRM(doc.crm);
+  const sp=splitDocName(doc.name);doc.name=fmtName(sp.name);if(sp.title){doc.title=sp.title;doc.tpos=sp.tpos;}doc.title=normTrat(doc.title);{const cp=crmParts(doc.crm);doc.crm=cp.crm;doc.rqe=normRQE(doc.rqe)||cp.rqe;}
   if(!doc.name.trim()){toast("Informe o nome do doutor antes de salvar.");return;}
   toast("Salvando "+docDisplay(doc)+" no banco…",8000);
   try{const id=doc.dbId||("d_"+slug(doc.name).slice(0,30)+"-"+uid());const r=await writeDoctor(id,doc,(doc.dbId?"Atualização de doutor: ":"Novo doutor: ")+doc.name);
@@ -2236,9 +2255,9 @@ async function deleteDoctor(d){
 }
 let docDlgRec=null;
 function openDocDlg(d){
-  docDlgRec=d?{id:d.id,name:d.name,title:d.title||"",tpos:d.tpos||"antes",crm:d.crm,src:d.src,cx:d.cx,cy:d.cy,z:d.z}:{id:null,name:"",title:DEF_TITLE,tpos:DEF_TPOS,crm:"",src:null,cx:.5,cy:.42,z:1};
+  docDlgRec=d?{id:d.id,name:d.name,title:d.title||"",tpos:d.tpos||"antes",crm:d.crm,rqe:d.rqe||"",src:d.src,cx:d.cx,cy:d.cy,z:d.z}:{id:null,name:"",title:DEF_TITLE,tpos:DEF_TPOS,crm:"",rqe:"",src:null,cx:.5,cy:.42,z:1};
   $("docDlgTitle").textContent=d?"Editar doutor":"Novo doutor";$("docDlgName").value=docDlgRec.name;
-  $("docDlgTrat").value=docDlgRec.title;$("docDlgPos").set(docDlgRec.title,docDlgRec.tpos);docDlgRec.tposSet=false;docDlgPreview();$("docDlgCrm").value=docDlgRec.crm;$("docDlgZ").value=Math.round(docDlgRec.z*100);$("docDlgNote").textContent="";
+  $("docDlgTrat").value=docDlgRec.title;$("docDlgPos").set(docDlgRec.title,docDlgRec.tpos);docDlgRec.tposSet=false;docDlgPreview();$("docDlgCrm").value=docDlgRec.crm;$("docDlgRqe").value=showRQE(docDlgRec.rqe);$("docDlgZ").value=Math.round(docDlgRec.z*100);$("docDlgNote").textContent="";
   drawThumb($("docDlgPh"),docDlgRec);openDlg($("docDlg"));
 }
 /* Como o nome vai sair na arte */
@@ -2246,6 +2265,11 @@ function docDlgPreview(){const sp=splitDocName($("docDlgName").value);const own=
   const t=docDisplay({name:sp.name,title:own||sp.title,tpos:own?docDlgRec.tpos:(sp.tpos||docDlgRec.tpos)});$("docDlgShow").textContent=t?"Na arte: "+t:"";}
 function wireDocDlg(){
   const ph=$("docDlgPh");
+  /* CRM colado com RQE junto: o RQE vai para o campo dele */
+  const crmFix=t=>{const cp=crmParts(t);$("docDlgCrm").value=cp.crm;if(cp.rqe)$("docDlgRqe").value=showRQE(cp.rqe);};
+  $("docDlgCrm").addEventListener("change",()=>crmFix($("docDlgCrm").value));
+  $("docDlgCrm").addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData).getData("text");if(!t)return;e.preventDefault();crmFix(t);});
+  $("docDlgRqe").addEventListener("change",()=>{$("docDlgRqe").value=showRQE($("docDlgRqe").value);});
   ["docDlgName","docDlgTrat"].forEach(id=>$(id).addEventListener("input",docDlgPreview));
   const dseg=makeTposSeg($("docDlgPos"),v=>{
     docDlgRec.tpos=v;docDlgRec.tposSet=true;if(v!=="nenhum"&&!normTrat($("docDlgTrat").value))$("docDlgTrat").focus();
@@ -2265,7 +2289,7 @@ function wireDocDlg(){
   const close=()=>closeDlg($("docDlg"));$("docDlgX").addEventListener("click",close);$("docDlgCancel").addEventListener("click",close);
   $("docDlgSave").addEventListener("click",async()=>{
     const sp=splitDocName($("docDlgName").value);
-    docDlgRec.name=fmtName(sp.name);const own=normTrat($("docDlgTrat").value);docDlgRec.title=own||sp.title;if(!own&&sp.title)docDlgRec.tpos=sp.tpos;docDlgRec.crm=formatCRM($("docDlgCrm").value);
+    docDlgRec.name=fmtName(sp.name);const own=normTrat($("docDlgTrat").value);docDlgRec.title=own||sp.title;if(!own&&sp.title)docDlgRec.tpos=sp.tpos;{const cp=crmParts($("docDlgCrm").value);docDlgRec.crm=cp.crm;docDlgRec.rqe=normRQE($("docDlgRqe").value)||cp.rqe;}
     if(!docDlgRec.name){$("docDlgNote").textContent="Informe o nome do doutor.";$("docDlgName").focus();return;}
     if(!needAdmin())return;const btn=$("docDlgSave");btn.disabled=true;btn.textContent="Publicando…";
     try{const isNew=!docDlgRec.id;await writeDoctor(docDlgRec.id||("d_"+slug(docDlgRec.name).slice(0,30)+"-"+uid()),docDlgRec,(isNew?"Novo doutor: ":"Atualização de doutor: ")+docDisplay(docDlgRec));close();toast("Doutor salvo no banco.");}
@@ -2875,7 +2899,7 @@ async function importDocx(file){
   const plain=t=>" "+slug(t).replace(/-/g," ")+" ";
   const hay=plain(blocks.map(b=>b.body).join(" "));
   const found=bank.doctors.filter(d=>{const n=plain(String(d.name||"").replace(/^(dra?|prof[ae]?)\.?\s+/i,"")).trim();return n.split(" ").length>=2&&hay.includes(" "+n+" ");}).slice(0,MAXDOCS);
-  if(found.length)state.docs=found.map(d=>({id:uid(),dbId:d.id,syncedAt:d.updatedAt,name:d.name,title:d.title,tpos:d.tpos,crm:d.crm,src:d.src,cx:d.cx,cy:d.cy,z:d.z}));
+  if(found.length)state.docs=found.map(d=>({id:uid(),dbId:d.id,syncedAt:d.updatedAt,name:d.name,title:d.title,tpos:d.tpos,crm:d.crm,rqe:d.rqe,src:d.src,cx:d.cx,cy:d.cy,z:d.z}));
 
   /* Textos: um idioma só, ou uma versão por idioma (com os ajustes atuais como ponto de partida) */
   const ptTag=BRAND_META[state.brand].tag,ptCta=state.langs?(state.langs.list[0].v||{}).cta||state.cta:state.cta;
