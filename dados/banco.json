@@ -218,8 +218,8 @@
     {
       "id": "d_ana-gelatti",
       "nome": "Ana Gelatti",
-      "tratamento": "Dr.",
-      "posicao_tratamento": "nenhum",
+      "tratamento": "Dra.",
+      "posicao_tratamento": "antes",
       "crm": "",
       "arquivo": "ana-gelatti.jpg",
       "enquadramento": {
@@ -227,7 +227,7 @@
         "y": 0.42,
         "zoom": 1
       },
-      "atualizado": "2026-11-24T15:42:55"
+      "atualizado": "2026-12-13T13:18:05.093Z"
     },
     {
       "id": "d_ana-izabela-kazzi",
