@@ -229,6 +229,10 @@
     {
       "nome": "Mantecorp Farmasa",
       "arquivo": ""
+    },
+    {
+      "nome": "BeOne",
+      "arquivo": "beone.png"
     }
   ],
   "templates": [
