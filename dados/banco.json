@@ -624,7 +624,7 @@
     {
       "id": "d_camila-yamada",
       "nome": "Camila Yamada",
-      "tratamento": "Dr.",
+      "tratamento": "Dra.",
       "posicao_tratamento": "antes",
       "crm": "CRM-SP: 118900",
       "arquivo": "camila-yamada.jpg",
@@ -633,7 +633,7 @@
         "y": 0.417,
         "zoom": 1.39
       },
-      "atualizado": "2026-12-13T13:35:28.713Z"
+      "atualizado": "2026-12-13T13:35:37.977Z"
     },
     {
       "id": "d_carlos-barrios",
