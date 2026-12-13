@@ -260,8 +260,8 @@
     {
       "id": "d_andrea-bauer",
       "nome": "Andrea Bauer",
-      "tratamento": "Dr.",
-      "posicao_tratamento": "nenhum",
+      "tratamento": "Dra.",
+      "posicao_tratamento": "antes",
       "crm": "",
       "arquivo": "andrea-bauer.jpg",
       "enquadramento": {
@@ -269,7 +269,7 @@
         "y": 0.42,
         "zoom": 1
       },
-      "atualizado": "2026-11-24T15:42:55"
+      "atualizado": "2026-12-13T13:34:01.130Z"
     },
     {
       "id": "d_andrea-shimada",
