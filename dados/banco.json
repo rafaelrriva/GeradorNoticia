@@ -359,7 +359,7 @@
       "id": "d_andre-zimerman",
       "nome": "André Zimerman",
       "tratamento": "Dr.",
-      "posicao_tratamento": "nenhum",
+      "posicao_tratamento": "antes",
       "crm": "",
       "arquivo": "andre-zimerman.jpg",
       "enquadramento": {
@@ -367,7 +367,7 @@
         "y": 0.42,
         "zoom": 1
       },
-      "atualizado": "2026-11-24T15:42:55"
+      "atualizado": "2026-12-13T13:18:14.922Z"
     },
     {
       "id": "d_anelisa-coutinho",
