@@ -639,7 +639,7 @@
       "id": "d_carlos-barrios",
       "nome": "Carlos Barrios",
       "tratamento": "Dr.",
-      "posicao_tratamento": "nenhum",
+      "posicao_tratamento": "antes",
       "crm": "",
       "arquivo": "carlos-barrios.jpg",
       "enquadramento": {
@@ -647,7 +647,7 @@
         "y": 0.42,
         "zoom": 1
       },
-      "atualizado": "2026-11-24T15:42:55"
+      "atualizado": "2026-12-13T13:36:20.729Z"
     },
     {
       "id": "d_carlos-eduardo-montenegro",
