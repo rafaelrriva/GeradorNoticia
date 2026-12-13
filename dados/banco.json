@@ -499,15 +499,15 @@
       "id": "d_aumilto-silva",
       "nome": "Aumilto Silva",
       "tratamento": "Dr.",
-      "posicao_tratamento": "nenhum",
+      "posicao_tratamento": "antes",
       "crm": "",
       "arquivo": "aumilto-silva.jpg",
       "enquadramento": {
-        "x": 0.5,
-        "y": 0.42,
-        "zoom": 1
+        "x": 0.486,
+        "y": 0.347,
+        "zoom": 1.53
       },
-      "atualizado": "2026-11-24T15:42:55"
+      "atualizado": "2026-12-13T13:34:52.363Z"
     },
     {
       "id": "d_breno-gusmao",
