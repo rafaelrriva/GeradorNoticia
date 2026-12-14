@@ -266,8 +266,8 @@ function applyManifest(m){
 }
 function rebuildLib(){
   lib.clear();
-  GROUP_LOGOS.forEach(l=>lib.set(l.id,{...l,group:"grupo",builtin:true}));
-  PHARMA_LOGOS.forEach(l=>lib.set(l.id,{...l,group:"farma",builtin:!!l.src}));
+  GROUP_LOGOS.forEach(l=>lib.set(l.id,{...l,group:"grupo",builtin:true,pedido:isPedidoLogo("grupo",l.name)}));
+  PHARMA_LOGOS.forEach(l=>lib.set(l.id,{...l,group:"farma",builtin:!!l.src,pedido:isPedidoLogo("farma",l.name)}));
   localLogos.forEach(d=>{const prev=lib.get(d.id);lib.set(d.id,{id:d.id,name:d.name||(prev&&prev.name)||"Logo",group:d.group==="grupo"?"grupo":"farma",src:d.dataUrl,local:true,pending:!!d.pending});});
 }
 function loadLocalLogos(){try{localLogos=JSON.parse(localStorage.getItem(LOCAL_KEY)||"[]");}catch(e){localLogos=[];}}
@@ -433,7 +433,8 @@ function logoTile(l,{onPick,draggable}){
   const t=document.createElement("div");t.className="ltile"+(l.src?"":" missing");t.tabIndex=0;t.title=l.name;
   if(l.src){
     const im=document.createElement("img");im.alt=l.name;im.src=l.src;im.loading="lazy";t.append(im);
-    const nm=document.createElement("div");nm.className="nm";nm.textContent=l.name+(l.pending?" · pendente":l.local?" · só neste navegador":"");t.append(nm);
+    const nm=document.createElement("div");nm.className="nm";nm.textContent=l.name+(l.pending?" · pendente":l.pedido?" · no pedido":l.local?" · só neste navegador":"");t.append(nm);
+    if(l.pedido)t.classList.add("pedido");
     /* Logo provisório criado pelo “Importar rodapé”: falta importar o arquivo de verdade */
     if(l.pending){t.classList.add("pending");
       const pb=document.createElement("button");pb.type="button";pb.className="pend";pb.textContent="Pendente · importar";
@@ -448,16 +449,18 @@ function logoTile(l,{onPick,draggable}){
         deleteLocalLogo(l);});
       t.append(x);
     }
-    if(gh.on&&l.builtin){
+    if(l.builtin){
       t.classList.add("has-adm");
       const bar=document.createElement("div");bar.className="adm";
       const tr=document.createElement("button");tr.type="button";tr.textContent="Trocar";
       tr.addEventListener("click",e=>{e.stopPropagation();openUpload({replace:l,name:l.name,group:l.group});});
-      const rm=document.createElement("button");rm.type="button";rm.className="rm";rm.textContent="Remover";
-      rm.addEventListener("click",e=>{e.stopPropagation();
-        if(!rm.classList.contains("confirm")){rm.classList.add("confirm");rm.textContent="Confirmar?";setTimeout(()=>{rm.classList.remove("confirm");rm.textContent="Remover";},2600);return;}
-        adminRemoveLogo(l);});
-      bar.append(tr,rm);t.append(bar);
+      bar.append(tr);
+      if(gh.on){const rm=document.createElement("button");rm.type="button";rm.className="rm";rm.textContent="Remover";
+        rm.addEventListener("click",e=>{e.stopPropagation();
+          if(!rm.classList.contains("confirm")){rm.classList.add("confirm");rm.textContent="Confirmar?";setTimeout(()=>{rm.classList.remove("confirm");rm.textContent="Remover";},2600);return;}
+          adminRemoveLogo(l);});
+        bar.append(rm);}
+      t.append(bar);
     }
   }else{
     const b=document.createElement("b");b.textContent=l.name;const s=document.createElement("span");s.textContent=gh.on?"Publicar logo":"Enviar logo";t.append(b,s);
@@ -674,9 +677,9 @@ function openUpload(opts={}){
   upCtx=opts;upBlob=null;$("upName").value=opts.name||"";$("upGroup").value=opts.group||"farma";
   $("upGroupField").hidden=!!(opts.slot||opts.replace);$("upPrev").hidden=true;$("upSave").disabled=$("upDownload").disabled=true;$("upNote").textContent="";
   $("upTitle").textContent=opts.replace?("Trocar logo – "+opts.replace.name):opts.slot?((gh.on?"Publicar logo – ":"Enviar logo – ")+opts.name):(gh.on?"Publicar logo":"Enviar logo");
-  $("upSave").textContent=gh.on?"Publicar para todos":"Salvar logo";
-  $("upLocalNote").textContent=gh.on?"O logo fica salvo no artefato e aparece na hora para todos."
-    :"O logo fica salvo só neste navegador (você não tem permissão para alterar o banco do artefato).";
+  $("upSave").textContent=gh.on?"Publicar para todos":"Salvar no pedido";
+  $("upLocalNote").textContent=ghk.on?"O logo é publicado no GitHub e aparece para todos em 1 a 2 minutos.":gh.on?"O logo fica salvo no artefato e aparece na hora para todos."
+    :"O logo fica salvo neste navegador e entra no seu pedido para o banco (Banco de dados › Ver e gerar pedido).";
   $("upFile").value="";$("upKey").checked=!opts.presetUrl;openDlg($("upDlg"));
   /* Recorte vindo do “Importar rodapé”: já entra como arquivo escolhido */
   if(opts.presetUrl)fetch(opts.presetUrl).then(r=>r.blob()).then(b=>takeLogoFile(new File([b],(slug(opts.name)||"logo")+".png",{type:"image/png"}))).catch(()=>{});
@@ -731,14 +734,14 @@ function wireUpload(){
     const btn=$("upSave");btn.disabled=true;btn.textContent=gh.on?"Publicando…":"Salvando…";
     try{
       let newId;
-      if(gh.on){await adminPublishLogo(name);toast("“"+name+"” salvo no banco.",4000);
-        const grp=upCtx.replace?upCtx.replace.group:upCtx.slot?"farma":$("upGroup").value;
+      /* Com a chave: publica. Sem a chave: entra no pedido local */
+      await adminPublishLogo(name);toast(gh.on?"“"+name+"” salvo no banco.":"“"+name+"” salvo neste navegador e incluído no pedido.",4000);
+      {const grp=upCtx.replace?upCtx.replace.group:upCtx.slot?"farma":$("upGroup").value;
         newId=upCtx.replace?upCtx.replace.id:upCtx.slot||(grp==="grupo"?"g_"+slug(name).replace(/-/g,""):"f_"+slug(name));}
-      else newId=await saveLocalLogo();
       if(upCtx.onDone)upCtx.onDone(newId);   /* ex.: troca o logo pendente pelo importado */
       closeDlg($("upDlg"));
-    }catch(e){console.error(e);$("upNote").textContent=gh.on?ghError(e):"Não foi possível salvar. Tente de novo.";}
-    finally{btn.disabled=false;btn.textContent=gh.on?"Publicar para todos":"Salvar logo";}
+    }catch(e){console.error(e);$("upNote").textContent=ghError(e);}
+    finally{btn.disabled=false;btn.textContent=gh.on?"Publicar para todos":"Salvar no pedido";}
   });
 }
 function libChanged(){rebuildLib();renderFtLib();renderFtSecs();renderFtTemplates();renderDbLogos();renderNewsFooterUI();footerChanged(false,true);}
@@ -1816,7 +1819,7 @@ function bankFromJson(j){
       if(!title){title=DEF_TITLE;tpos=DEF_TPOS;}
       const cp=crmParts(d.crm);
       return{id:d.id,name:sp.name,title,tpos,crm:cp.crm,rqe:normRQE(d.rqe)||cp.rqe,arquivo:d.arquivo||"",
-      src:d.arquivo?fileSrc(FOTOS_DIR+d.arquivo):null,cx:+e.x||.5,cy:e.y!=null?+e.y:.42,z:+e.zoom||1,updatedAt:d.atualizado||""};}),
+      src:d.arquivo?fileSrc(FOTOS_DIR+d.arquivo):null,cx:+e.x||.5,cy:e.y!=null?+e.y:.42,z:+e.zoom||1,updatedAt:d.atualizado||"",pedido:!!d._pedido};}),
     footers:(j.rodapes||[]).filter(r=>r&&r.id).map(r=>({id:r.id,name:r.nome||"Rodapé",updatedAt:r.atualizado||"",settings:{...FDEF,...(r.ajustes||{})},
       img:r.imagem?fileSrc("dados/rodapes/"+r.imagem):null,imagem:r.imagem||"",
       sections:(r.secoes||[]).map((s,i)=>({id:"s"+(i+1),title:s.titulo||"",logos:(s.logos||[]).map(l=>({ref:l.logo,scale:+l.escala||1}))}))}))};
@@ -1866,6 +1869,7 @@ function effective(){
     return out;};
   banco.medicos=merge(banco.medicos,ov.medicos);
   banco.rodapes=merge(banco.rodapes,ov.rodapes);
+  overlayPedido(logos,banco);
   return{logos,banco};
 }
 let remergeT;function remerge(){clearTimeout(remergeT);remergeT=setTimeout(()=>{const e=effective();applyData(e.logos,e.banco);},80);}
@@ -2019,7 +2023,257 @@ function b64ToBlob(b64,type){const bin=atob(b64);const u=new Uint8Array(bin.leng
    {files}: imagens novas ({path, base64}) ou a apagar ({path, delete}).
    As imagens vão para o armazenamento do artefato e o JSON passa a
    guardar o endereço delas; depois só os itens que mudaram são gravados. */
+/* =========================================================
+   Pedidos para o banco (quem não tem a chave do GitHub)
+   ---------------------------------------------------------
+   Sem a chave, incluir ou alterar doutores e logos funciona igual, mas a
+   mudança fica salva só neste navegador (IndexedDB, chave "pedido-local")
+   e já vale nas artes desta pessoa (marcada “no pedido”).
+   “Gerar pedido” baixa um arquivo .json com as mudanças e as imagens.
+   A pessoa manda o arquivo (WhatsApp, e-mail…) para quem tem a chave,
+   que abre em Banco de dados › “Abrir pedido”, vê o que muda em cada
+   item e aprova os que quiser: os aprovados viram um commit no GitHub.
+   Quando o banco publicado passa a ter a mudança, ela sai do pedido local.
+
+   Formato do arquivo:
+   { formato:"gerador-noticia-pedido", versao:1, autor, criado,
+     itens:[ {tipo:"medico", acao:"novo"|"alteracao", id, dados, antes, apagar, msg, at}
+           | {tipo:"logo",   acao:"novo"|"troca",     cat, dados, antes, apagar, msg, at} ],
+     arquivos:{ "dados/medicos/x.jpg": "data:image/jpeg;base64,…", … } }
+   - dados: o objeto como vai ficar no banco.json / logos.json
+   - antes: o objeto publicado quando o pedido foi feito (null se novo)
+   - apagar: imagens antigas que deixam de ser usadas
+   ========================================================= */
+const PEDIDO_FMT="gerador-noticia-pedido";
+let pedido={autor:"",itens:{},arquivos:{}};
+const pedidoN=()=>Object.keys(pedido.itens).length;
+const pedidoOn=()=>!gh.on;   /* sem permissão de gravar: as mudanças viram pedido */
+async function loadPedido(){
+  try{const p=await IDB.get("pedido-local");if(p&&p.itens)pedido={autor:p.autor||"",itens:p.itens||{},arquivos:p.arquivos||{}};}catch(e){}
+  try{const a=localStorage.getItem("gerador-pedido-autor");if(a&&!pedido.autor)pedido.autor=a;}catch(e){}
+  pedidoSrc();
+}
+function savePedido(){IDB.set("pedido-local",clone(pedido)).catch(()=>{});}
+/* Imagens do pedido aparecem a partir da memória */
+function pedidoSrc(){for(const [p,u] of Object.entries(pedido.arquivos))pendingSrc[p]=u;}
+const itemKey=it=>it.tipo==="medico"?"medico:"+it.id:"logo:"+it.cat+"/"+slug((it.antes||it.dados).nome||"");
+const itemFiles=it=>it.tipo==="medico"?(it.dados.arquivo?[FOTOS_DIR+it.dados.arquivo]:[]):(it.dados.arquivo?["logos/"+it.cat+"/"+it.dados.arquivo]:[]);
+/* Aplica os itens do pedido por cima do banco (para quem fez o pedido ver nas artes) */
+function overlayPedido(logos,banco){
+  if(!pedidoOn()||!pedidoN())return;
+  for(const it of Object.values(pedido.itens)){
+    if(it.tipo==="medico"){banco.medicos=banco.medicos||[];const i=banco.medicos.findIndex(x=>x.id===it.id);const o={...clone(it.dados),_pedido:true};
+      if(i>=0)banco.medicos[i]=o;else banco.medicos.push(o);}
+    else if(it.tipo==="logo"){const L=logos[it.cat]=logos[it.cat]||[];const k=slug((it.antes||it.dados).nome||"");const i=L.findIndex(x=>slug(x.nome||"")===k);
+      if(i>=0)L[i]=clone(it.dados);else L.push(clone(it.dados));}
+  }
+}
+const isPedidoLogo=(group,name)=>pedidoOn()&&Object.values(pedido.itens).some(it=>it.tipo==="logo"&&(it.cat==="grupo")===(group==="grupo")&&slug(it.dados.nome||"")===slug(name||""));
+/* Mesma mudança da gravação normal (build), mas guardada como pedido */
+function localPublish(message,build){
+  const before=effective(),after=clone(before);
+  const plan=build({logos:after.logos,banco:after.banco})||{files:[]};
+  const pubB=base.banco||emptyBancoJson(),pubL=base.logos||{};
+  const NOKEY="Sem a chave do GitHub dá para incluir e alterar doutores e logos. ";
+  for(const k of new Set([...Object.keys(before.banco),...Object.keys(after.banco)])){
+    if(k!=="medicos"&&JSON.stringify(before.banco[k])!==JSON.stringify(after.banco[k]))throw{msg:NOKEY+"Cores, sombra e rodapés salvos só com a chave."};}
+  if(JSON.stringify(before.logos.templates||[])!==JSON.stringify(after.logos.templates||[]))throw{msg:NOKEY+"Renomear logos só com a chave."};
+  const strip=o=>{const c=clone(o);delete c._pedido;return c;};
+  const B=new Map((before.banco.medicos||[]).map(x=>[x.id,x])),A=new Map((after.banco.medicos||[]).map(x=>[x.id,x]));
+  for(const id of B.keys())if(!A.has(id))throw{msg:NOKEY+"Excluir só com a chave."};
+  const up={},del=new Set();
+  (plan.files||[]).forEach(f=>{if(f.base64){const ext=f.path.split(".").pop().toLowerCase();up[f.path]="data:"+(MIME[ext]||"image/png")+";base64,"+f.base64;}else if(f.delete)del.add(f.path);});
+  const at=nowIso();let n=0;
+  for(const [id,x] of A){
+    const b=B.get(id);if(b&&JSON.stringify(strip(b))===JSON.stringify(strip(x)))continue;
+    const orig=(pubB.medicos||[]).find(m=>m.id===id)||null;
+    const it={tipo:"medico",acao:orig?"alteracao":"novo",id,dados:strip(x),antes:orig?clone(orig):null,msg:message,at,
+      apagar:orig&&orig.arquivo&&orig.arquivo!==x.arquivo?[FOTOS_DIR+orig.arquivo]:[]};
+    pedido.itens[itemKey(it)]=it;n++;
+  }
+  for(const cat of["grupo","farmaceuticas"]){
+    const bl=before.logos[cat]||[],al=after.logos[cat]||[];
+    if(al.length<bl.length)throw{msg:NOKEY+"Excluir só com a chave."};
+    al.forEach((x,i)=>{const b=bl[i];if(b&&JSON.stringify(b)===JSON.stringify(x))return;
+      const orig=(pubL[cat]||[]).find(m=>slug(m.nome||"")===slug((b||x).nome||""))||null;
+      const it={tipo:"logo",acao:orig&&orig.arquivo?"troca":"novo",cat,dados:clone(x),antes:orig?clone(orig):null,msg:message,at,
+        apagar:orig&&orig.arquivo&&orig.arquivo!==x.arquivo?["logos/"+cat+"/"+orig.arquivo]:[]};
+      pedido.itens[itemKey(it)]=it;n++;});
+  }
+  if(!n)return;
+  Object.assign(pedido.arquivos,up);
+  /* Só ficam as imagens que algum item usa */
+  const used=new Set(Object.values(pedido.itens).flatMap(itemFiles));
+  Object.keys(pedido.arquivos).forEach(k=>{if(!used.has(k))delete pedido.arquivos[k];});
+  savePedido();pedidoSrc();const e=effective();applyData(e.logos,e.banco);
+}
+/* O banco publicado já tem a mudança (aprovada): sai do pedido local */
+function prunePedido(){
+  if(!pedidoN()||!base.banco&&!base.logos)return 0;
+  const F=["nome","tratamento","posicao_tratamento","crm","rqe","arquivo"];let n=0;
+  for(const [k,it] of Object.entries(pedido.itens)){
+    let done=false;
+    if(it.tipo==="medico"){const m=(base.banco&&base.banco.medicos||[]).find(x=>x.id===it.id);done=!!m&&F.every(f=>String(m[f]??"")===String(it.dados[f]??""));}
+    else{const m=(base.logos&&base.logos[it.cat]||[]).find(x=>slug(x.nome||"")===slug(it.dados.nome||""));done=!!m&&(m.arquivo||"")===(it.dados.arquivo||"");}
+    if(done){delete pedido.itens[k];n++;}
+  }
+  if(n){const used=new Set(Object.values(pedido.itens).flatMap(itemFiles));Object.keys(pedido.arquivos).forEach(k=>{if(!used.has(k))delete pedido.arquivos[k];});savePedido();}
+  return n;
+}
+/* ---------- Arquivo do pedido ---------- */
+function pedidoParaArquivo(p,keys){
+  const itens=keys.map(k=>p.itens[k]),arquivos={};
+  itens.flatMap(itemFiles).forEach(f=>{if(p.arquivos[f])arquivos[f]=p.arquivos[f];});
+  return{formato:PEDIDO_FMT,versao:1,autor:p.autor||"",criado:nowIso(),itens,arquivos};
+}
+function lerPedido(text){
+  let j;try{j=JSON.parse(text);}catch(e){throw{msg:"Esse arquivo não é um pedido do gerador (não é um JSON válido)."};}
+  if(!j||j.formato!==PEDIDO_FMT||!Array.isArray(j.itens))throw{msg:"Esse arquivo não é um pedido do Gerador de notícia."};
+  const itens={};
+  j.itens.forEach(it=>{if(!it||!it.dados)return;if(it.tipo==="medico"&&it.id)itens[itemKey(it)]=it;else if(it.tipo==="logo"&&(it.cat==="grupo"||it.cat==="farmaceuticas")&&it.dados.nome)itens[itemKey(it)]=it;});
+  const arquivos={};Object.entries(j.arquivos||{}).forEach(([k,v])=>{if(/^(dados\/medicos|logos\/(grupo|farmaceuticas))\/[^/]+$/.test(k)&&/^data:image\//.test(String(v)))arquivos[k]=v;});
+  if(!Object.keys(itens).length)throw{msg:"O pedido está vazio."};
+  return{autor:String(j.autor||"").slice(0,80),criado:j.criado||"",itens,arquivos};
+}
+/* ---------- Aprovar (quem tem a chave) ---------- */
+async function aprovarPedido(p,keys){
+  const its=keys.map(k=>p.itens[k]).filter(Boolean);if(!its.length)return;
+  const titulo=its.length===1?itemTitulo(its[0]):its.length+" alterações";
+  await publish("Pedido"+(p.autor?" de "+p.autor:"")+": "+titulo,({logos,banco})=>{
+    const files=[],need=new Set(),at=nowIso();
+    its.forEach(it=>{
+      if(it.tipo==="medico"){banco.medicos=banco.medicos||[];const o={...clone(it.dados),atualizado:at};delete o._pedido;
+        const i=banco.medicos.findIndex(x=>x.id===it.id);if(i>=0)banco.medicos[i]=o;else banco.medicos.push(o);}
+      else{const L=logos[it.cat]=logos[it.cat]||[];const k=slug((it.antes||it.dados).nome||"");const i=L.findIndex(x=>slug(x.nome||"")===k);
+        if(i>=0)L[i]=clone(it.dados);else L.push(clone(it.dados));}
+      itemFiles(it).forEach(f=>need.add(f));
+    });
+    need.forEach(f=>{const u=p.arquivos[f];if(u)files.push({path:f,base64:u.split(",")[1]});});
+    /* Imagens antigas que nenhum cadastro usa mais */
+    const inUse=new Set([...(banco.medicos||[]).map(m=>m.arquivo&&FOTOS_DIR+m.arquivo),...["grupo","farmaceuticas"].flatMap(c=>(logos[c]||[]).map(x=>x.arquivo&&"logos/"+c+"/"+x.arquivo))]);
+    its.flatMap(it=>it.apagar||[]).forEach(f=>{if(!inUse.has(f)&&!need.has(f))files.push({path:f,delete:true});});
+    return{files};
+  });
+}
+function itemTitulo(it){
+  if(it.tipo==="medico"){const n=docDisplay({name:it.dados.nome,title:it.dados.tratamento,tpos:it.dados.posicao_tratamento})||it.dados.nome||"Doutor";
+    return(it.acao==="novo"?"Novo doutor: ":"Alteração de doutor: ")+n;}
+  return(it.acao==="troca"?"Troca de logo: ":"Novo logo: ")+it.dados.nome+(it.cat==="grupo"?" (grupo)":"");
+}
+/* Linhas “campo: antes → depois” (ou só o valor, se for novo) */
+function itemDetalhes(it,atual){
+  const out=[];const ref=atual||it.antes;
+  if(it.tipo==="medico"){
+    const pos={antes:"na frente",depois:"atrás",nenhum:"não aparece"};
+    const F=[["Tratamento",d=>d.tratamento?d.tratamento+" ("+(pos[d.posicao_tratamento]||"na frente")+")":"—"],["Nome",d=>d.nome||"—"],["CRM",d=>d.crm||"—"],["RQE",d=>d.rqe?"RQE "+d.rqe:"—"],
+      ["Foto",d=>d.arquivo?"com foto":"sem foto"]];
+    F.forEach(([l,f])=>{const nv=f(it.dados);if(!ref){if(nv!=="—")out.push([l,null,nv]);return;}const ov=f(ref);
+      if(l==="Foto"){if((ref.arquivo||"")!==(it.dados.arquivo||""))out.push([l,ov,it.dados.arquivo?"foto nova":"sem foto"]);return;}
+      if(ov!==nv)out.push([l,ov,nv]);});
+    if(ref&&JSON.stringify(ref.enquadramento||{})!==JSON.stringify(it.dados.enquadramento||{})&&(ref.arquivo||"")===(it.dados.arquivo||""))out.push(["Enquadramento da foto",null,"ajustado"]);
+  }else{
+    out.push(["Grupo",null,it.cat==="grupo"?"Logos do grupo":"Farmacêuticas"]);
+    if(ref&&ref.nome!==it.dados.nome)out.push(["Nome",ref.nome,it.dados.nome]);
+    if(ref&&(ref.arquivo||"")!==(it.dados.arquivo||""))out.push(["Imagem",ref.arquivo?"atual":"sem imagem","nova"]);
+  }
+  return out;
+}
+/* ---------- Janela do pedido ---------- */
+let pedCtx=null;   /* {modo:"meu"|"recebido", p, sel:Set} */
+function abrirPedidoDlg(modo,p){
+  pedCtx={modo,p,sel:new Set(Object.keys(p.itens))};renderPedidoDlg();openDlg($("pedDlg"));
+}
+function renderPedidoDlg(){
+  const {modo,p,sel}=pedCtx,admin=ghk.on,keys=Object.keys(p.itens);
+  $("pedTitle").textContent=modo==="meu"?"Minhas alterações no banco":"Pedido"+(p.autor?" de "+p.autor:"");
+  $("pedIntro").textContent=modo==="recebido"
+    ?(p.criado?"Enviado em "+new Date(p.criado).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})+". ":"")+"Marque o que aprovar: os itens aprovados viram um commit no GitHub e aparecem para todos em 1 a 2 minutos."
+    :admin?"Alterações que você fez sem a chave conectada. Marque o que publicar no GitHub."
+    :"Estas alterações estão salvas só neste navegador e já valem nas suas artes. Para irem para o banco de todos, baixe o pedido e mande o arquivo para quem tem a chave do GitHub.";
+  const box=$("pedList");box.textContent="";
+  if(!keys.length){const e=document.createElement("p");e.className="note";e.textContent="Nenhuma alteração.";box.append(e);}
+  keys.forEach(k=>{
+    const it=p.itens[k];
+    const atual=modo==="recebido"?(it.tipo==="medico"?(base.banco&&base.banco.medicos||[]).find(x=>x.id===it.id):(base.logos&&base.logos[it.cat]||[]).find(x=>slug(x.nome||"")===slug((it.antes||it.dados).nome||""))):null;
+    const row=document.createElement("div");row.className="ped-item";
+    if(modo==="recebido"||admin){const cb=document.createElement("input");cb.type="checkbox";cb.checked=sel.has(k);cb.setAttribute("aria-label","Aprovar "+itemTitulo(it));
+      cb.addEventListener("change",()=>{cb.checked?sel.add(k):sel.delete(k);syncPedBtns();});row.append(cb);}
+    const th=document.createElement("div");th.className="ped-th"+(it.tipo==="logo"?" logo":"");
+    const f=itemFiles(it)[0];const src=f?(p.arquivos[f]||fileSrc(f)):null;
+    if(src){const im=document.createElement("img");im.alt="";im.src=src;th.append(im);}
+    const info=document.createElement("div");info.className="ped-info";
+    const t=document.createElement("b");t.textContent=itemTitulo(it);info.append(t);
+    const ul=document.createElement("ul");
+    itemDetalhes(it,atual).forEach(([l,o,n])=>{const li=document.createElement("li");const lb=document.createElement("span");lb.textContent=l+": ";li.append(lb);
+      if(o!=null){const s=document.createElement("s");s.textContent=o;li.append(s,document.createTextNode(" → "));}
+      const nb=document.createElement("strong");nb.textContent=n;li.append(nb);ul.append(li);});
+    if(!ul.children.length){const li=document.createElement("li");li.textContent="Sem diferenças em relação ao banco atual.";ul.append(li);}
+    info.append(ul);
+    /* O cadastro mudou no banco depois do pedido */
+    if(atual&&it.antes&&JSON.stringify({...atual,atualizado:0})!==JSON.stringify({...it.antes,atualizado:0})){
+      const w=document.createElement("p");w.className="ped-warn";w.textContent="Este cadastro mudou no banco depois do pedido. Aprovar substitui pela versão do pedido.";info.append(w);}
+    row.append(th,info);
+    if(modo==="meu"){const x=document.createElement("button");x.type="button";x.className="ico del";x.textContent="×";x.title="Desfazer esta alteração";x.setAttribute("aria-label","Desfazer: "+itemTitulo(it));
+      x.addEventListener("click",async()=>{if(!await ask({title:"Desfazer alteração",msg:"Desfazer “"+itemTitulo(it)+"”? Ela sai do pedido e volta a valer o que está no banco.",yes:"Desfazer"}))return;
+        delete p.itens[k];sel.delete(k);const used=new Set(Object.values(p.itens).flatMap(itemFiles));Object.keys(p.arquivos).forEach(a=>{if(!used.has(a))delete p.arquivos[a];});
+        savePedido();const e=effective();applyData(e.logos,e.banco);renderPedidoDlg();});
+      row.append(x);}
+    box.append(row);
+  });
+  $("pedAutorRow").hidden=!(modo==="meu"&&!admin);$("pedAutor").value=pedido.autor||"";
+  $("pedBaixar").hidden=!(modo==="meu"&&!admin);
+  $("pedAprovar").hidden=!(modo==="recebido"||admin);
+  $("pedRecusar").hidden=modo!=="recebido";
+  $("pedDescartar").hidden=modo!=="meu";
+  syncPedBtns();
+}
+function syncPedBtns(){
+  const {p,sel}=pedCtx,n=[...sel].filter(k=>p.itens[k]).length,tot=Object.keys(p.itens).length;
+  $("pedAprovar").textContent=ghk.on?"Aprovar e publicar ("+n+")":"Conecte o GitHub para aprovar";$("pedAprovar").disabled=!ghk.on||!n;
+  $("pedBaixar").disabled=!tot;$("pedDescartar").disabled=!tot;
+}
+/* Faixa na aba Banco de dados */
+function renderPedidoBar(){
+  const bar=$("pedBar");if(!bar)return;const n=pedidoN();
+  $("pedMine").hidden=!n;$("pedMine").textContent=(ghk.on?"Minhas alterações locais (":"Ver e gerar pedido (")+n+")";
+  $("pedOpen").hidden=!ghk.on;
+  $("pedTxt").textContent=ghk.on?(n?"Você tem "+n+" alteração(ões) feitas sem a chave. Revise e publique, ou abra um pedido recebido.":"Recebeu um pedido de alteração? Abra o arquivo .json para revisar e aprovar.")
+    :gh.on?"":n?"Você tem "+n+" alteração(ões) salvas só neste navegador. Gere o pedido e mande para quem tem a chave do GitHub."
+    :"Sem a chave do GitHub, você pode incluir e alterar doutores e logos: ficam salvos neste navegador e viram um pedido para o banco.";
+  bar.hidden=!ghk.on&&gh.on;
+}
+function wirePedido(){
+  $("pedMine").addEventListener("click",()=>abrirPedidoDlg("meu",pedido));
+  $("pedOpen").addEventListener("click",()=>$("pedFile").click());
+  $("pedFile").addEventListener("change",async()=>{const f=$("pedFile").files[0];$("pedFile").value="";if(!f)return;
+    try{abrirPedidoDlg("recebido",lerPedido(await f.text()));}catch(e){toast(e.msg||"Não foi possível ler o pedido.",6000);}});
+  $("pedX").addEventListener("click",()=>closeDlg($("pedDlg")));
+  $("pedRecusar").addEventListener("click",()=>{closeDlg($("pedDlg"));toast("Pedido recusado. Nada foi alterado no banco.",3500);});
+  $("pedAutor").addEventListener("input",()=>{pedido.autor=$("pedAutor").value.trim();try{localStorage.setItem("gerador-pedido-autor",pedido.autor);}catch(e){}savePedido();});
+  $("pedBaixar").addEventListener("click",()=>{
+    if(!pedido.autor){$("pedAutor").focus();toast("Escreva seu nome, para quem aprovar saber de quem é o pedido.");return;}
+    const j=pedidoParaArquivo(pedido,Object.keys(pedido.itens));
+    const d=new Date(),pad=n=>String(n).padStart(2,"0");
+    saveBlob(new Blob([JSON.stringify(j,null,1)],{type:"application/json"}),"pedido-banco-"+(slug(pedido.autor)||"colaborador")+"-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+".json");
+    toast("Pedido baixado. Mande o arquivo para quem tem a chave do GitHub aprovar.",5000);
+  });
+  $("pedDescartar").addEventListener("click",async()=>{
+    if(!await ask({title:"Descartar alterações",msg:"Descartar todas as "+pedidoN()+" alterações locais? Volta a valer só o que está no banco.",yes:"Descartar"}))return;
+    pedido.itens={};pedido.arquivos={};savePedido();closeDlg($("pedDlg"));const e=effective();applyData(e.logos,e.banco);toast("Alterações locais descartadas.");
+  });
+  $("pedAprovar").addEventListener("click",async()=>{
+    const {p,sel,modo}=pedCtx;const keys=[...sel].filter(k=>p.itens[k]);if(!keys.length)return;
+    const btn=$("pedAprovar");btn.disabled=true;btn.textContent="Publicando…";
+    try{await aprovarPedido(p,keys);
+      if(modo==="meu"){keys.forEach(k=>delete pedido.itens[k]);const used=new Set(Object.values(pedido.itens).flatMap(itemFiles));Object.keys(pedido.arquivos).forEach(a=>{if(!used.has(a))delete pedido.arquivos[a];});savePedido();}
+      closeDlg($("pedDlg"));toast(keys.length+" alteração(ões) aprovada(s) e publicada(s) no GitHub.",5000);renderPedidoBar();}
+    catch(e){console.error(e);toast(ghError(e),7000);syncPedBtns();}
+  });
+}
+
 async function publish(message,build){
+  /* Sem permissão de gravar: vira pedido local */
+  if(pedidoOn()){localPublish(message,build);return;}
   if(ghk.on){setBusy(true);try{await publishGitHub(message,build);}finally{setBusy(false);}return;}
   if(!gh.on||!cap.db)throw{msg:cap.db?"Você não tem permissão para alterar o banco deste artefato.":"Abra o gerador pelo artefato no Claude para salvar alterações no banco."};
   setBusy(true);
@@ -2070,6 +2324,8 @@ async function loadData(){
     setStatus(ghk.on?ghError(e):"Não foi possível ler os dados publicados (logos/logos.json ou dados/banco.json).");
     toast("Erro ao carregar o banco de dados.",5000);
   }
+  /* Alterações do pedido que já entraram no banco publicado saem do pedido */
+  {const n=prunePedido();if(n)setTimeout(()=>toast(n+" alteração(ões) do seu pedido já estão no banco.",5000),600);}
   const e=effective();applyData(e.logos,e.banco);
 }
 function applyData(m,b){
@@ -2116,6 +2372,7 @@ async function adminPublishLogo(name){
     return{files};
   });
   if(upCtx.slot){localLogos=localLogos.filter(d=>d.id!==upCtx.slot);saveLocalLogos();rebuildLib();}
+  if(!gh.on)libChanged();
 }
 async function adminRemoveLogo(l){
   const folder=l.group==="grupo"?"grupo":"farmaceuticas";
@@ -2186,7 +2443,7 @@ async function publishLook(){
 /* ---------- Doutores ---------- */
 function renderDbDocs(){
   const box=$("dbDocs");if(!box)return;box.textContent="";
-  $("dbAddDoc").disabled=!gh.on;
+  $("dbAddDoc").disabled=false;   /* sem a chave, vira pedido */
   const q=slug($("dbDocQ").value);const list=bank.doctors.filter(d=>!q||slug(docDisplay(d)+" "+d.crm+" "+showRQE(d.rqe)).includes(q)).sort((a,b)=>(a.name||"").localeCompare(b.name||"","pt-BR"));
   if(!list.length){const e=document.createElement("div");e.className="empty-box";e.style.gridColumn="1/-1";
     e.textContent=bank.doctors.length?"Nenhum doutor com esse nome.":"Nenhum doutor cadastrado. Use “Novo doutor” ou salve um doutor da aba Gerar notícia (botão ⤒).";box.append(e);return;}
@@ -2194,10 +2451,11 @@ function renderDbDocs(){
     const c=document.createElement("div");c.className="dbdoc";
     const cv=document.createElement("canvas");cv.width=168;cv.height=168;const x=cv.getContext("2d");x.scale(168/76,168/76);drawDocPhoto(x,d,38,38,38);
     const b=document.createElement("b");b.textContent=docDisplay(d)||"Sem nome";const s=document.createElement("span");s.textContent=[d.crm,showRQE(d.rqe)].filter(Boolean).join(" · ");
+    if(d.pedido){c.classList.add("pedido");const tg=document.createElement("em");tg.className="ped-tag";tg.textContent="no pedido";c.append(tg);}
     const row=document.createElement("div");row.className="row";
     const use=document.createElement("button");use.className="btn small";use.textContent="Usar na notícia";use.addEventListener("click",()=>addDbDocToNews(d));
     row.append(use);
-    row.append(mkIco("✎","Editar "+(d.name||""),()=>{if(needAdmin())openDocDlg(d);}));
+    row.append(mkIco("✎","Editar "+(d.name||""),()=>openDocDlg(d)));
     if(gh.on)row.append(mkIco("×","Excluir "+(d.name||""),()=>deleteDoctor(d),false,"del"));
     c.append(cv,b,s,row);box.append(c);
   });
@@ -2237,12 +2495,11 @@ async function writeDoctor(id,rec,message){
   return{at,src:newFile?fileSrc(FOTOS_DIR+newFile):rec.src};
 }
 async function saveDocToDb(doc){
-  if(!needAdmin())return;
   const sp=splitDocName(doc.name);doc.name=fmtName(sp.name);if(sp.title){doc.title=sp.title;doc.tpos=sp.tpos;}doc.title=normTrat(doc.title);{const cp=crmParts(doc.crm);doc.crm=cp.crm;doc.rqe=normRQE(doc.rqe)||cp.rqe;}
   if(!doc.name.trim()){toast("Informe o nome do doutor antes de salvar.");return;}
-  toast("Salvando "+docDisplay(doc)+" no banco…",8000);
+  toast(gh.on?"Salvando "+docDisplay(doc)+" no banco…":"Incluindo "+docDisplay(doc)+" no pedido…",8000);
   try{const id=doc.dbId||("d_"+slug(doc.name).slice(0,30)+"-"+uid());const r=await writeDoctor(id,doc,(doc.dbId?"Atualização de doutor: ":"Novo doutor: ")+doc.name);
-    doc.dbId=id;doc.syncedAt=r.at;doc.src=r.src;renderDocs();save();toast(docDisplay(doc)+" salvo no banco.");}
+    doc.dbId=id;doc.syncedAt=r.at;doc.src=r.src;renderDocs();save();toast(docDisplay(doc)+(gh.on?" salvo no banco.":" salvo neste navegador e incluído no pedido."),4000);}
   catch(e){console.error(e);toast(ghError(e),7000);}
 }
 async function deleteDoctor(d){
@@ -2257,7 +2514,7 @@ let docDlgRec=null;
 function openDocDlg(d){
   docDlgRec=d?{id:d.id,name:d.name,title:d.title||"",tpos:d.tpos||"antes",crm:d.crm,rqe:d.rqe||"",src:d.src,cx:d.cx,cy:d.cy,z:d.z}:{id:null,name:"",title:DEF_TITLE,tpos:DEF_TPOS,crm:"",rqe:"",src:null,cx:.5,cy:.42,z:1};
   $("docDlgTitle").textContent=d?"Editar doutor":"Novo doutor";$("docDlgName").value=docDlgRec.name;
-  $("docDlgTrat").value=docDlgRec.title;$("docDlgPos").set(docDlgRec.title,docDlgRec.tpos);docDlgRec.tposSet=false;docDlgPreview();$("docDlgCrm").value=docDlgRec.crm;$("docDlgRqe").value=showRQE(docDlgRec.rqe);$("docDlgZ").value=Math.round(docDlgRec.z*100);$("docDlgNote").textContent="";
+  $("docDlgTrat").value=docDlgRec.title;$("docDlgPos").set(docDlgRec.title,docDlgRec.tpos);docDlgRec.tposSet=false;docDlgPreview();$("docDlgSave").textContent=gh.on?"Publicar no banco":"Salvar no pedido";$("docDlgCrm").value=docDlgRec.crm;$("docDlgRqe").value=showRQE(docDlgRec.rqe);$("docDlgZ").value=Math.round(docDlgRec.z*100);$("docDlgNote").textContent="";
   drawThumb($("docDlgPh"),docDlgRec);openDlg($("docDlg"));
 }
 /* Como o nome vai sair na arte */
@@ -2291,10 +2548,11 @@ function wireDocDlg(){
     const sp=splitDocName($("docDlgName").value);
     docDlgRec.name=fmtName(sp.name);const own=normTrat($("docDlgTrat").value);docDlgRec.title=own||sp.title;if(!own&&sp.title)docDlgRec.tpos=sp.tpos;{const cp=crmParts($("docDlgCrm").value);docDlgRec.crm=cp.crm;docDlgRec.rqe=normRQE($("docDlgRqe").value)||cp.rqe;}
     if(!docDlgRec.name){$("docDlgNote").textContent="Informe o nome do doutor.";$("docDlgName").focus();return;}
-    if(!needAdmin())return;const btn=$("docDlgSave");btn.disabled=true;btn.textContent="Publicando…";
-    try{const isNew=!docDlgRec.id;await writeDoctor(docDlgRec.id||("d_"+slug(docDlgRec.name).slice(0,30)+"-"+uid()),docDlgRec,(isNew?"Novo doutor: ":"Atualização de doutor: ")+docDisplay(docDlgRec));close();toast("Doutor salvo no banco.");}
+    const btn=$("docDlgSave");btn.disabled=true;btn.textContent=gh.on?"Publicando…":"Salvando…";
+    try{const isNew=!docDlgRec.id;await writeDoctor(docDlgRec.id||("d_"+slug(docDlgRec.name).slice(0,30)+"-"+uid()),docDlgRec,(isNew?"Novo doutor: ":"Atualização de doutor: ")+docDisplay(docDlgRec));close();
+      toast(gh.on?"Doutor salvo no banco.":"Doutor salvo neste navegador e incluído no pedido.",4000);}
     catch(e){console.error(e);$("docDlgNote").textContent=ghError(e);}
-    finally{btn.disabled=false;btn.textContent="Publicar no banco";}
+    finally{btn.disabled=false;btn.textContent=gh.on?"Publicar no banco":"Salvar no pedido";}
   });
 }
 
@@ -2430,6 +2688,7 @@ function setStatus(t){$("ftStatus").textContent=t;}
    (dentro do Claude) ou somente leitura. O botão “Conectar GitHub” só
    aparece fora do artefato, onde a API do GitHub funciona. */
 function renderAdminUI(saving){
+  renderPedidoBar();
   const on=gh.on,git=ghk.on,inArt=!!cap.db||!!(window.claude&&typeof claude.use==="function");
   $("adminChip").classList.toggle("on",on);
   $("adminWho").textContent=saving?(git?"Gravando no GitHub…":"Salvando…")
@@ -2440,8 +2699,7 @@ function renderAdminUI(saving){
   $("dbBannerTxt").textContent=git
     ?"Conectado ao GitHub como "+(ghk.login?"@"+ghk.login:"administrador")+" em "+ghk.repo+". Cada alteração vira um commit e aparece para todos em 1 a 2 minutos."
     :on?"Tudo o que você incluir, editar ou excluir aqui fica salvo neste artefato e aparece na hora para todos que o abrem."
-    :inArt?"Somente leitura. Você pode usar o banco nas artes; para incluir, editar ou excluir, peça ao dono do artefato acesso de edição."
-    :"Somente leitura. Todos podem usar o banco nas artes; para incluir, editar ou excluir, conecte a chave do GitHub.";
+    :"Sem a chave do GitHub. Você pode usar o banco nas artes e incluir ou alterar doutores e logos: as mudanças ficam neste navegador e viram um pedido para quem tem a chave aprovar.";
   if(dataLoaded)setStatus(git?"Logos enviados são publicados no GitHub, para todos.":on?"Logos enviados ficam salvos no artefato, para todos.":"Logos enviados por aqui ficam só neste navegador.");
 }
 function openAdminDlg(){
@@ -2677,13 +2935,14 @@ async function restoreState(){
 (async function init(){
   state=freshState();
   loadLocalLogos();rebuildLib();buildFormats();
-  wireStatic();wireFooterTab();wireUpload();wireDocDlg();wireLogoEd();wireExport();wireAdmin();wireDisc();wireCrop();wireFlow();wireDocImport();wireHistory();
+  wireStatic();wireFooterTab();wireUpload();wireDocDlg();wireLogoEd();wireExport();wireAdmin();wireDisc();wireCrop();wireFlow();wireDocImport();wireHistory();wirePedido();
   await restoreState();
   applyStateToUI();renderAdminUI();
   fontsReady().then(()=>footerChanged(false,true));
   /* Chave salva? Confere em silêncio; depois lê o banco (do repositório
      com a chave, ou do site sem ela) */
   /* Chave do GitHub salva? Confere em silêncio antes de ler o banco */
+  await loadPedido();
   loadAdmin();if(ghk.token&&ghk.repo){try{await verifyAdmin();}catch(e){ghk.on=false;gh.on=false;}renderAdminUI();}
   await loadData();connectStore();
   /* Rodapé ainda sem “Realização” preenchida: usa o template da marca */

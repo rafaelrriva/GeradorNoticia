@@ -52,7 +52,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23563f99'/%3E%3Crect x='6' y='19' width='20' height='7' rx='2' fill='%23f3f3f3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=202612121550">
+<link rel="stylesheet" href="style.css?v=202612140900">
 </head>
 <body>
 <!-- ============ TOPO: título, abas e status do banco ============ -->
@@ -349,6 +349,14 @@
     <span id="dbBannerTxt"></span>
     <button class="btn small" id="dbBannerBtn" type="button" hidden>Conectar GitHub</button>
   </div>
+  <!-- Pedidos para o banco: quem não tem a chave gera o pedido; quem tem abre e aprova -->
+  <div class="pedbar" id="pedBar" hidden>
+    <svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+    <span id="pedTxt"></span>
+    <button class="btn small" id="pedMine" type="button" hidden>Ver e gerar pedido</button>
+    <button class="btn small primary" id="pedOpen" type="button" hidden>Abrir pedido (.json)</button>
+    <input type="file" id="pedFile" accept=".json,application/json" hidden>
+  </div>
   <div class="dbgrid">
     <div class="card" id="cardColors">
       <div class="card-head"><h2><svg class="i" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg>Cores</h2><button class="btn small" id="colorsReset">Restaurar padrão</button></div>
@@ -475,6 +483,24 @@
   </form>
 </dialog>
 
+<!-- ============ PEDIDO PARA O BANCO ============
+     Modo “meu”: alterações salvas neste navegador (baixar pedido / desfazer).
+     Modo “recebido”: pedido aberto por quem tem a chave (aprovar item a item). -->
+<dialog id="pedDlg" class="wide">
+  <form method="dialog" class="dlg" onsubmit="return false">
+    <div class="dlg-head"><h2 id="pedTitle">Pedido</h2><button class="ico del" id="pedX" type="button" aria-label="Fechar">×</button></div>
+    <p class="note" id="pedIntro"></p>
+    <div class="ped-list" id="pedList"></div>
+    <div class="field" id="pedAutorRow"><label for="pedAutor">Seu nome (aparece para quem aprova)</label><input class="txt" id="pedAutor" autocomplete="name" placeholder="Ex.: Giovanna"></div>
+    <div class="dlg-actions">
+      <button class="btn" id="pedDescartar" type="button">Descartar tudo</button>
+      <button class="btn" id="pedRecusar" type="button">Recusar</button>
+      <button class="btn primary" id="pedBaixar" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar pedido</button>
+      <button class="btn primary" id="pedAprovar" type="button">Aprovar e publicar</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="askDlg">
   <form method="dialog" class="dlg" onsubmit="return false">
     <div class="dlg-head"><h2 id="askTitle">Confirmar</h2></div>
@@ -543,7 +569,7 @@
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <!-- Todo o comportamento da página está em script.js -->
-<script src="script.js?v=202612131050"></script>
+<script src="script.js?v=202612140900"></script>
 <script src="importar-rodape.js?v=202611301720"></script>
 <script>document.querySelectorAll(".acc > summary button").forEach(b=>b.addEventListener("click",e=>e.preventDefault()));</script>
 </body>

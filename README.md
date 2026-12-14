@@ -30,6 +30,18 @@ Cada alteração vira **um commit** com as imagens e o `dados/banco.json` / `log
 
 Dentro do artefato do Claude o GitHub fica bloqueado; lá as alterações ficam no banco do próprio artefato.
 
+## Pedidos para o banco (quem não tem a chave)
+
+Quem não tem a chave do GitHub também pode **incluir e alterar doutores** e **incluir ou trocar logos**:
+
+1. As mudanças ficam salvas **só no navegador** dessa pessoa (marcadas “no pedido”) e já valem nas artes dela.
+2. Em **Banco de dados › Ver e gerar pedido**, ela confere a lista, escreve o nome e clica em **Baixar pedido** (arquivo `.json` com as mudanças e as imagens).
+3. Manda o arquivo para quem tem a chave (WhatsApp, e-mail…).
+4. Quem tem a chave conecta o GitHub, clica em **Abrir pedido (.json)**, vê o que muda em cada item (antes → depois), marca o que aprovar e clica em **Aprovar e publicar**: os itens aprovados viram **um commit**. O que não for marcado fica de fora.
+5. Quando o site publicado passa a ter a mudança, ela sai sozinha do pedido de quem pediu.
+
+Excluir doutores ou logos, renomear logos, cores, sombra e rodapés salvos continuam só com a chave.
+
 ## Notícias em vários idiomas
 
 Em **Conteúdo › Importar notícia (.docx)**, com o idioma em **Todos (PT, EN, ES)**, cada bloco “Título:/Subtítulo:” do documento vira uma versão da arte (na ordem PT, EN, ES). Os botões **PT / EN / ES** (em Conteúdo e em Gerar notícia) trocam o idioma aberto.
