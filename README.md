@@ -44,7 +44,7 @@ Excluir doutores ou logos, renomear logos, cores, sombra e rodapés salvos conti
 
 ## Notícias em vários idiomas
 
-Em **Conteúdo › Importar notícia (.docx)**, com o idioma em **Todos (PT, EN, ES)**, cada bloco “Título:/Subtítulo:” do documento vira uma versão da arte (na ordem PT, EN, ES). Os botões **PT / EN / ES** (em Conteúdo e em Gerar notícia) trocam o idioma aberto.
+Em **Conteúdo › Importar notícia (.docx)**, com o idioma em **Todos (PT, EN, ES)**, cada bloco “Título:/Subtítulo:” do documento vira uma versão da arte (na ordem PT, EN, ES). Os botões **PT / EN / ES** (em Conteúdo e em Gerar Imagem) trocam o idioma aberto.
 
 - Cada idioma tem os próprios textos (tag, tag do evento, texto, subtítulo, botão, disclaimer) e os próprios ajustes de posição e tamanho.
 - Marca, imagem de fundo, doutores, rodapé e formatos valem para todos.

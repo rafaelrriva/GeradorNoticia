@@ -500,3 +500,12 @@ dialog.xwide{width:min(980px,96vw)}
 .dbdoc{position:relative}
 .dbdoc.pedido{outline:1.5px dashed var(--brand);outline-offset:-1.5px}
 .ltile.pedido{outline:1.5px dashed var(--brand);outline-offset:-1.5px}
+
+/* ---------- Abas numeradas (1 - Conteúdo …): sempre numa linha ----------
+   Em tela estreita as abas rolam para o lado em vez de quebrar o texto. */
+.maintabs button{white-space:nowrap;flex:none}
+@media(max-width:760px){
+  .maintabs{order:3;width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .maintabs::-webkit-scrollbar{display:none}
+  .maintabs button{padding:10px 12px;font-size:13px;gap:6px;margin-bottom:-1px}
+}

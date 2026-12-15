@@ -1541,7 +1541,7 @@ document.addEventListener("keydown",e=>{
 /* =========================================================
    Barra lateral da notícia
    ---------------------------------------------------------
-   Campos da aba Gerar notícia: marca, imagem de fundo, tags (Ctrl + R
+   Campos da aba Gerar Imagem: marca, imagem de fundo, tags (Ctrl + R
    insere ®), doutores (miniatura arrastável para enquadrar o rosto),
    texto e subtítulo, botão e o resumo do rodapé.
    ========================================================= */
@@ -2446,7 +2446,7 @@ function renderDbDocs(){
   $("dbAddDoc").disabled=false;   /* sem a chave, vira pedido */
   const q=slug($("dbDocQ").value);const list=bank.doctors.filter(d=>!q||slug(docDisplay(d)+" "+d.crm+" "+showRQE(d.rqe)).includes(q)).sort((a,b)=>(a.name||"").localeCompare(b.name||"","pt-BR"));
   if(!list.length){const e=document.createElement("div");e.className="empty-box";e.style.gridColumn="1/-1";
-    e.textContent=bank.doctors.length?"Nenhum doutor com esse nome.":"Nenhum doutor cadastrado. Use “Novo doutor” ou salve um doutor da aba Gerar notícia (botão ⤒).";box.append(e);return;}
+    e.textContent=bank.doctors.length?"Nenhum doutor com esse nome.":"Nenhum doutor cadastrado. Use “Novo doutor” ou salve um doutor da aba Gerar Imagem (botão ⤒).";box.append(e);return;}
   list.forEach(d=>{
     const c=document.createElement("div");c.className="dbdoc";
     const cv=document.createElement("canvas");cv.width=168;cv.height=168;const x=cv.getContext("2d");x.scale(168/76,168/76);drawDocPhoto(x,d,38,38,38);
@@ -2871,7 +2871,7 @@ function applyStateToUI(){
 /* Disclaimer: campos ⇄ estado */
 function syncDisc(){const D=state.disc;$("discText").value=D.text;$("ftDiscText").value=D.text;$("discSize").value=D.size;$("discSizeO").textContent=D.size+" px";$("discWeight").value=D.weight;
   $("discColor").value=D.color;$("discItalic").checked=!!D.italic;}
-/* Controles do alinhamento automático (aparecem na aba Gerar notícia e
+/* Controles do alinhamento automático (aparecem na aba Gerar Imagem e
    em Conteúdo › Detalhes; os dois ficam sincronizados) e do tamanho do rodapé */
 function syncFlow(){const F=state.flow;
   document.querySelectorAll('[data-flow="on"]').forEach(i=>i.checked=F.on);
