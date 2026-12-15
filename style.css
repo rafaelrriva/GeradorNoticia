@@ -509,3 +509,9 @@ dialog.xwide{width:min(980px,96vw)}
   .maintabs::-webkit-scrollbar{display:none}
   .maintabs button{padding:10px 12px;font-size:13px;gap:6px;margin-bottom:-1px}
 }
+
+/* ---------- Contorno da tag do evento ---------- */
+.evstroke{align-items:end}
+.colorrow{display:flex;align-items:center;gap:6px}
+.colorrow input[type=color]{width:38px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;flex:none}
+.colorrow .txt{width:92px;flex:none;font-family:ui-monospace,Menlo,monospace;font-size:13px}

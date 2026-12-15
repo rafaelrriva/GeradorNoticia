@@ -206,8 +206,11 @@ function freshFooter(brand="oncologia"){
     {id:"s2",title:"Patrocínio",logos:[]},
     {id:"s3",title:"Apoio educacional",logos:[]}]};
 }
+/* Contorno da tag do evento: espessura (px na tag dos formatos grandes, 68 px de
+   altura; nos menores é proporcional) e cor. Espessura 0 = sem contorno. */
+const DEFAULT_EVSTROKE={w:3,color:"#9e9e9e"};
 function freshState(){
-  return{v:5,tab:"content",cpFmt:"feed_cta",disc:{...DEFAULT_DISC},flow:{...DEFAULT_FLOW},footScale:1,headScale:1,siteShade:{on:false,a:.4},brand:"oncologia",tagText:"Oncologia",tagUpper:true,eventTag:"",
+  return{v:5,evStroke:{...DEFAULT_EVSTROKE},tab:"content",cpFmt:"feed_cta",disc:{...DEFAULT_DISC},flow:{...DEFAULT_FLOW},footScale:1,headScale:1,siteShade:{on:false,a:.4},brand:"oncologia",tagText:"Oncologia",tagUpper:true,eventTag:"",
     headline:"<b>BREAKWATER</b> reforça importância da terapia-alvo no câncer colorretal metastático com mutação BRAF V600E",
     subtitle:"",cta:"ASSISTA AGORA",zoom:24,docGap:1,dotsK:1,
     bg:{src:null,g:{cx:.5,cy:.5,z:1},per:{}},
@@ -1165,6 +1168,9 @@ function buildLayers(f,preview){
       const t2=up((state.eventTag||"").trim());
       if(t2){const w2=markWidth(t2,fs)+2*padX;const x2=t1?x+w1+fs*.37:x;const tt=tagText("Tag de evento – texto",t2,x2,w2,CC.black);
         add("Tag de evento – "+t2,"tag",{x:x2,y,w:w2,h},ctx=>{ctx.fillStyle=CC.white;rr(ctx,x2,y,w2,h,h/2);ctx.fill();
+          /* Contorno por dentro da pílula (não muda o tamanho da tag) */
+          const ES=state.evStroke||DEFAULT_EVSTROKE,lw=(+ES.w||0)*h/68;
+          if(lw>0){ctx.lineWidth=lw;ctx.strokeStyle=ES.color||DEFAULT_EVSTROKE.color;rr(ctx,x2+lw/2,y+lw/2,w2-lw,h-lw,(h-lw)/2);ctx.stroke();}
           if(!PSD_SPLIT)tt.draw(ctx);},undefined,{texts:[tt]});}
     }
     /* Texto da notícia (+ subtítulo) */
@@ -2866,7 +2872,18 @@ function applyStateToUI(){
   setRtes();syncSideBg();syncLookUI();renderBrands();renderDocs();syncFtSettings();renderSwatches();
   buildFormats();buildBoards();renderFmtChips();
   footerDirty=true;renderFtTemplates();renderFtLib();renderInspector();showTab(state.tab||"content");save();
-  syncDisc();renderCpFmt();syncFlow();renderLangs();
+  syncDisc();renderCpFmt();syncFlow();renderLangs();syncEvStroke();
+}
+function syncEvStroke(){const E=state.evStroke||(state.evStroke={...DEFAULT_EVSTROKE});
+  $("evStrokeW").value=E.w;$("evStrokeWO").textContent=+E.w?String(E.w).replace(".",",")+" px":"sem contorno";
+  $("evStrokeC").value=E.color;$("evStrokeHex").value=E.color;}
+function wireEvStroke(){
+  const ch=()=>{syncEvStroke();scheduleAll();save();};
+  $("evStrokeW").addEventListener("input",e=>{state.evStroke.w=+e.target.value;ch();});
+  $("evStrokeC").addEventListener("input",e=>{state.evStroke.color=e.target.value;ch();});
+  $("evStrokeHex").addEventListener("change",e=>{let v=e.target.value.trim();if(!v.startsWith("#"))v="#"+v;
+    if(/^#([0-9a-f]{3}){1,2}$/i.test(v)){if(v.length===4)v="#"+[...v.slice(1)].map(c=>c+c).join("");state.evStroke.color=v.toLowerCase();}ch();});
+  $("evStrokeReset").addEventListener("click",()=>{state.evStroke={...DEFAULT_EVSTROKE};ch();});
 }
 /* Disclaimer: campos ⇄ estado */
 function syncDisc(){const D=state.disc;$("discText").value=D.text;$("ftDiscText").value=D.text;$("discSize").value=D.size;$("discSizeO").textContent=D.size+" px";$("discWeight").value=D.weight;
@@ -2911,7 +2928,7 @@ function normalizeState(s){
   const d=freshState();
   const st={...d,...s,v:5,bg:{...d.bg,...s.bg},footer:{...d.footer,...s.footer,settings:{...FDEF,...(s.footer&&s.footer.settings)}},
     customFormats:s.customFormats||[],hiddenFormats:s.hiddenFormats||[],off:s.off||{},disc:{...DEFAULT_DISC,...(s.disc||{})},flow:{...DEFAULT_FLOW,...(s.flow||{})},footScale:s.footScale||1,headScale:s.headScale||1,siteShade:{on:false,a:.4,...(s.siteShade||{})},
-    pid:s.pid||uid(),langs:s.langs&&Array.isArray(s.langs.list)&&s.langs.list.length?s.langs:null};
+    evStroke:{...DEFAULT_EVSTROKE,...(s.evStroke||{})},pid:s.pid||uid(),langs:s.langs&&Array.isArray(s.langs.list)&&s.langs.list.length?s.langs:null};
   delete st.colors;delete st.look;
   if(s.v<5)st.tab="content";   /* nova primeira aba */
   if(s.v<3)Object.values(st.off).forEach(a=>{if(a&&a.head)delete a.head.al;});
@@ -2930,7 +2947,7 @@ async function restoreState(){
 (async function init(){
   state=freshState();
   loadLocalLogos();rebuildLib();buildFormats();
-  wireStatic();wireFooterTab();wireUpload();wireDocDlg();wireLogoEd();wireExport();wireAdmin();wireDisc();wireCrop();wireFlow();wireDocImport();wireHistory();wirePedido();
+  wireStatic();wireFooterTab();wireUpload();wireDocDlg();wireLogoEd();wireExport();wireAdmin();wireDisc();wireCrop();wireFlow();wireDocImport();wireHistory();wirePedido();wireEvStroke();
   await restoreState();
   applyStateToUI();renderAdminUI();
   fontsReady().then(()=>footerChanged(false,true));

@@ -52,7 +52,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23563f99'/%3E%3Crect x='6' y='19' width='20' height='7' rx='2' fill='%23f3f3f3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=202612151325">
+<link rel="stylesheet" href="style.css?v=202612151520">
 </head>
 <body>
 <!-- ============ TOPO: título, abas e status do banco ============ -->
@@ -265,6 +265,12 @@
           <h4>Tags</h4>
           <div class="field"><label for="tagText">Tag da marca</label><input class="txt" id="tagText" autocomplete="off"></div>
           <label class="check"><input type="checkbox" id="tagUpper"> Tags em maiúsculas</label>
+          <!-- Contorno da tag do evento (pílula branca) -->
+          <div class="row2 evstroke">
+            <div class="field"><label for="evStrokeW">Contorno da tag do evento <output id="evStrokeWO"></output></label><input type="range" id="evStrokeW" min="0" max="12" step="0.5"></div>
+            <div class="field"><label for="evStrokeHex">Cor do contorno</label>
+              <div class="colorrow"><input type="color" id="evStrokeC" aria-label="Escolher a cor do contorno"><input class="txt" id="evStrokeHex" maxlength="7" spellcheck="false" autocomplete="off"><button class="btn small" id="evStrokeReset" type="button" title="Voltar ao cinza padrão (3 px)">Padrão</button></div></div>
+          </div>
 
           <h4>Botão</h4>
           <div class="field"><label for="ctaText">Texto do botão (formatos com CTA)</label><input class="txt" id="ctaText" autocomplete="off"></div>
@@ -568,7 +574,7 @@
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <!-- Todo o comportamento da página está em script.js -->
-<script src="script.js?v=202612151325"></script>
+<script src="script.js?v=202612151520"></script>
 <script src="importar-rodape.js?v=202611301720"></script>
 <script>document.querySelectorAll(".acc > summary button").forEach(b=>b.addEventListener("click",e=>e.preventDefault()));</script>
 </body>
