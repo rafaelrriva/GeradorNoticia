@@ -2751,19 +2751,9 @@ const fmtFile=f=>(String(f.name||f.id).replace(/[\\/:*?"<>|]+/g," ").replace(/\s
 const langTag=()=>state.langs&&state.langs.list.length>1?" "+curLangCode():"";
 async function downloadOne(f){await fontsReady();footerDirty=true;saveBlob(await toBlob(renderFull(f)),fmtFile(f).replace(/\.png$/,langTag()+".png"));}
 function wireExport(){
-  $("pngsBtn").addEventListener("click",()=>busy($("pngsBtn"),"Gerando PNGs…",async()=>{
-    const list=visibleFormats();if(!list.length){toast("Ative ao menos um formato.");return;}
-    const JSZip=await loadScript(JSZIP_URL,"JSZip");await fontsReady();footerDirty=true;
-    const zip=new JSZip();const base=fileBase();
-    /* Vários idiomas: uma pasta por idioma (PT/, EN/, ES/) */
-    await forEachLang(async L=>{
-      const dir=L?L.code+"/":"";const used=new Set();
-      for(const f of list){let fn=fmtFile(f);for(let i=2;used.has(fn.toLowerCase());i++)fn=fmtFile(f).replace(/\.png$/," ("+i+").png");
-        used.add(fn.toLowerCase());zip.file(dir+fn,await toBlob(renderFull(f)));}
-    });
-    saveBlob(await zip.generateAsync({type:"blob"}),base+"-pngs.zip");
-  }));
-  $("psdBtn").addEventListener("click",()=>busy($("psdBtn"),"Gerando PSD…",async()=>{
+  /* Um botão só: .zip com o PSD (camadas editáveis) e os PNGs de todos os formatos.
+     Um idioma:  nome.psd + PNGs/…   ·   Vários: PT/nome-PT.psd + PT/PNGs/… (idem EN, ES) */
+  $("psdBtn").addEventListener("click",()=>busy($("psdBtn"),"Gerando PSD e PNGs…",async()=>{
     const list=visibleFormats();if(!list.length){toast("Ative ao menos um formato.");return;}
     const [ag,JSZip]=await Promise.all([loadScript(AGPSD_URL,"agPsd"),loadScript(JSZIP_URL,"JSZip")]);
     await fontsReady();footerDirty=true;
@@ -2795,10 +2785,15 @@ function wireExport(){
       children.push({name:f.name+" "+f.w+"×"+f.h,opened:false,artboard:{rect:{top:p.y,left:p.x,bottom:p.y+f.h,right:p.x+f.w},guideIndices:[],presetName:"Custom",color:{r:255,g:255,b:255},backgroundType:1},children:kids});
     }
     const bytes=ag.writePsdUint8Array({width:PW,height:PH,canvas:comp,children},{generateThumbnail:true});
-    zip.file(name+(LG?"-"+LG.code:"")+".psd",bytes);
+    const dir=LG?LG.code+"/":"";
+    zip.file(dir+name+(LG?"-"+LG.code:"")+".psd",bytes);
+    /* PNGs do mesmo idioma */
+    const used=new Set();
+    for(const f of list){let fn=fmtFile(f);for(let i=2;used.has(fn.toLowerCase());i++)fn=fmtFile(f).replace(/\.png$/," ("+i+").png");
+      used.add(fn.toLowerCase());zip.file(dir+"PNGs/"+fn,await toBlob(renderFull(f)));}
     });
     /* O Claude não entrega arquivos .psd soltos: o PSD vai dentro de um .zip */
-    await saveBlob(await zip.generateAsync({type:"blob"}),name+"-psd.zip");
+    await saveBlob(await zip.generateAsync({type:"blob"}),name+"-psd-pngs.zip");
   }));
 }
 

@@ -49,7 +49,7 @@ Em **Conteúdo › Importar notícia (.docx)**, com o idioma em **Todos (PT, EN,
 - Cada idioma tem os próprios textos (tag, tag do evento, texto, subtítulo, botão, disclaimer) e os próprios ajustes de posição e tamanho.
 - Marca, imagem de fundo, doutores, rodapé e formatos valem para todos.
 - A tag da marca e textos comuns do botão são traduzidos sozinhos (ex.: Oncologia → Oncology / Oncología; ASSISTA AGORA → WATCH NOW / MIRA AHORA).
-- **Baixar PNGs** gera uma pasta por idioma; **Baixar PSD** gera um PSD por idioma (no mesmo .zip). O PNG avulso leva o código do idioma no nome.
+- **Baixar PSD + PNGs** gera um .zip com uma pasta por idioma (PT/, EN/, ES/), cada uma com o PSD e a pasta PNGs/. O PNG avulso leva o código do idioma no nome.
 
 ## Últimas notícias
 
