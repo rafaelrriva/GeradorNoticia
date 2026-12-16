@@ -614,3 +614,6 @@ dialog::backdrop{background:rgba(5,6,5,.62);backdrop-filter:blur(6px)}
 .ped-warn{color:var(--orange)}
 .adminchip{border-radius:999px}
 .dbbanner.on .btn{color:#0e100f;border-color:rgba(14,16,15,.35);background:rgba(14,16,15,.06)}
+/* Logo “Gerador de Notícia” (branco) no topo */
+.top h1.logo{line-height:0}.top h1.logo img{height:34px;width:auto;display:block}
+@media(max-width:560px){.top h1.logo img{height:26px}}
