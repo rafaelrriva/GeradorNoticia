@@ -4,25 +4,9 @@
    → aba Gerar notícia → aba Banco de dados → ajustes para telas menores.
    ===================================================================== */
 /* ---------- Tokens de cor da interface (tema claro e escuro) ---------- */
-:root{
-  --bg:#f3f3f3; --surface:#ffffff; --surface-2:#faf9fc; --ink:#2a2a2a; --muted:#7f7f7f; --line:#e3e0ea;
-  --brand:#563f99; --brand-2:#b58fff; --brand-soft:#efe9fc; --on-brand:#f3f3f3; --danger:#d93636;
-  --board:#e7e5ec; --shadow:0 10px 30px rgba(42,42,42,.14); --check-a:#e9e7ee; --check-b:#f7f6fa;
-  color-scheme:light;
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#1c1b20; --surface:#26252b; --surface-2:#2d2c33; --ink:#f3f3f3; --muted:#a6a3ad; --line:#3b3942;
-    --brand:#b58fff; --brand-soft:#352c4d; --on-brand:#1c1b20; --danger:#ff8a80; --board:#151419; --shadow:0 10px 30px rgba(0,0,0,.45);
-    --check-a:#2b2a31; --check-b:#34333b; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#1c1b20; --surface:#26252b; --surface-2:#2d2c33; --ink:#f3f3f3; --muted:#a6a3ad; --line:#3b3942;
-  --brand:#b58fff; --brand-soft:#352c4d; --on-brand:#1c1b20; --danger:#ff8a80; --board:#151419; --shadow:0 10px 30px rgba(0,0,0,.45);
-  --check-a:#2b2a31; --check-b:#34333b; color-scheme:dark;
-}
+/* tokens: RivatoolsTheme v1/tokens.css */
+
+
 html,body{height:100%}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
@@ -524,31 +508,30 @@ dialog.xwide{width:min(980px,96vw)}
    As artes continuam em Montserrat (a fonte é do canvas, não da página).
    Esta camada vem por último e vale nos dois temas do sistema.
    ===================================================================== */
+/* Tokens: vêm do RivatoolsTheme (v1/tokens.css); aqui só os aliases com os nomes usados neste CSS.
+   O :root abaixo tem especificidade alta de propósito, para vencer o tema claro/escuro antigo definido acima. */
 :root,:root[data-theme],:root:not([data-theme="light"]){
   color-scheme:dark;
-  --s1:#151716; --s2:#1c1e1d; --s3:#252826; --line2:rgba(255,252,225,.16); --dim:#6f6d62;
-  --green:#0ae448; --lilac:#9d95ff; --pink:#f7bdf8; --orange:#ff8709; --blue:#00bae2; --yellow:#ffe066;
-  --bg:#0e100f; --surface:var(--s1); --surface-2:var(--s2); --ink:#fffce1; --muted:#a8a593; --line:rgba(255,252,225,.09);
-  --brand:var(--green); --brand-2:#7dffa3; --brand-soft:rgba(10,228,72,.09); --on-brand:#0e100f; --danger:#ff6b6b;
-  --board:#0a0b0a; --shadow:0 18px 48px rgba(0,0,0,.55); --check-a:#1f2120; --check-b:#262927;
-  --ui-font:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ease:cubic-bezier(.22,1,.36,1);
+  --surface:var(--s1); --surface-2:var(--s2); --ink:var(--fg);
+  --brand:var(--accent); --brand-2:var(--accent-2); --brand-soft:var(--wash); --on-brand:var(--accent-fg); --danger:var(--red);
+  --board:#0a0b10; --shadow:0 18px 48px rgba(0,0,0,.55); --check-a:#1f2027; --check-b:#26272f;
+  --ui-font:var(--font);
 }
 body{font-family:var(--ui-font);font-size:14.5px;background:var(--bg);
-  background-image:radial-gradient(1100px 480px at 85% -10%,rgba(10,228,72,.09),transparent 60%),radial-gradient(900px 420px at -10% 110%,rgba(157,149,255,.08),transparent 60%);background-attachment:fixed}
+  background-image:radial-gradient(1100px 480px at 85% -10%,rgba(var(--accent-rgb),.09),transparent 60%),radial-gradient(900px 420px at -10% 110%,rgba(157,149,255,.08),transparent 60%);background-attachment:fixed}
 body::before{background:var(--bg)}
-::selection{background:var(--green);color:#0e100f}
-:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+::selection{background:var(--accent);color:var(--accent-fg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 h1,h2,h3,h4{letter-spacing:-.02em}
-a{color:var(--green)}
+a{color:var(--accent)}
 
 /* Topo: transparente sobre o fundo, abas numa pílula */
-.top{background:linear-gradient(var(--bg) 70%,rgba(14,16,15,.0));border-bottom:0;padding:14px 22px}
+.top{background:linear-gradient(var(--bg) 70%,rgba(14,15,20,.0));border-bottom:0;padding:14px 22px}
 .top h1{font-size:20px;letter-spacing:-.025em}
-.top h1 .i{color:var(--green);filter:drop-shadow(0 0 10px rgba(10,228,72,.45))}
+.top h1 .i{color:var(--accent);filter:drop-shadow(0 0 10px rgba(var(--accent-rgb),.45))}
 .maintabs{align-self:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--s1)}
 .maintabs button{border:0;border-radius:999px;padding:8px 16px;margin:0;font-weight:600;font-size:13.5px;color:var(--muted);transition:background .2s var(--ease),color .2s}
-.maintabs button[aria-selected="true"]{background:var(--ink);color:#0e100f;border-bottom:0}
+.maintabs button[aria-selected="true"]{background:var(--ink);color:var(--accent-fg);border-bottom:0}
 .maintabs button:not([aria-selected="true"]):hover{background:var(--s2);color:var(--ink)}
 @media(max-width:760px){.maintabs{border-radius:999px}.maintabs button{padding:7px 12px;margin:0}}
 
@@ -558,62 +541,62 @@ a{color:var(--green)}
 .btn:hover{border-color:var(--ink);transform:translateY(-1px)}
 .btn:active{transform:none}
 .btn.small{border-radius:999px;padding:6px 12px;font-size:12.5px}
-.btn.primary{background:linear-gradient(110deg,var(--green),#7dffa3 55%,var(--blue));border-color:transparent;color:#0e100f;font-weight:800;
-  box-shadow:0 0 0 1px rgba(10,228,72,.45),0 8px 26px rgba(10,228,72,.25)}
-.btn.primary:hover{filter:none;border-color:transparent;box-shadow:0 0 0 1px #3bff70,0 12px 36px rgba(10,228,72,.42),0 0 60px rgba(0,186,226,.18)}
+.btn.primary{background:linear-gradient(110deg,var(--accent),var(--accent-2) 55%,var(--blue));border-color:transparent;color:var(--accent-fg);font-weight:800;
+  box-shadow:0 0 0 1px rgba(var(--accent-rgb),.45),0 8px 26px rgba(var(--accent-rgb),.25)}
+.btn.primary:hover{filter:none;border-color:transparent;box-shadow:0 0 0 1px var(--accent-2),0 12px 36px rgba(var(--accent-rgb),.42),0 0 60px rgba(var(--accent-b-rgb),.18)}
 .btn.danger{color:var(--danger);border-color:rgba(255,107,107,.35)}
 .btn:disabled,.btn:disabled:hover{opacity:.45;transform:none;box-shadow:none}
-.linkbtn{color:var(--green)}
+.linkbtn{color:var(--accent)}
 .ico{border-radius:999px}
 .ico:hover{background:var(--s3);color:var(--ink)}
 
 /* Campos */
 .txt,select{background:var(--s2);border:1px solid var(--line2);border-radius:12px;color:var(--ink);padding:9px 12px}
-.txt:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(10,228,72,.16)}
+.txt:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.16)}
 .txt::placeholder{color:var(--dim)}
-input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--green)}
+input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
 select option{background:var(--s2);color:var(--ink)}
 
 /* Cartões e seções: bem arredondados, borda fina */
 .card,.cstep{background:var(--s1);border:1px solid var(--line);border-radius:22px}
-.cstep h3 .n{background:var(--green);color:#0e100f}
+.cstep h3 .n{background:var(--accent);color:var(--accent-fg)}
 .sec{border-radius:22px}
 details.sec>summary{border-radius:22px}
-.langstep{border:1px solid rgba(10,228,72,.4);background:var(--brand-soft)}
+.langstep{border:1px solid rgba(var(--accent-rgb),.4);background:var(--brand-soft)}
 
 /* Seletores segmentados (marca, idioma, posição do tratamento) em pílula */
 .brands{border-radius:999px;background:var(--s1);border-color:var(--line)}
 .brands button{border-radius:999px;font-weight:600}
-.brands button[aria-pressed="true"]{background:var(--ink);color:#0e100f}
-.brands button[aria-pressed="true"] .dot{box-shadow:0 0 0 2px #0e100f}
+.brands button[aria-pressed="true"]{background:var(--ink);color:var(--accent-fg)}
+.brands button[aria-pressed="true"] .dot{box-shadow:0 0 0 2px var(--accent-fg)}
 .tposseg{border-radius:999px;border-color:var(--line2);background:var(--s2)}
-.tposseg button[aria-pressed="true"]{background:var(--green);color:#0e100f}
+.tposseg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
 
 /* Janelas */
 dialog{background:var(--s1);border:1px solid var(--line2);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);color:var(--ink)}
 dialog::backdrop{background:rgba(5,6,5,.62);backdrop-filter:blur(6px)}
 
 /* Aviso rápido: pílula creme */
-.toast{background:var(--ink);color:#0e100f;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.toast{background:var(--ink);color:var(--accent-fg);border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 12px 34px rgba(0,0,0,.5)}
 
 /* Logos e miniaturas ficam sobre fundo claro (logos são feitos para fundo branco) */
 .ltile{border-radius:14px;border-color:var(--line2)}
 .ltile .nm{background:#fff;color:#555}
-.ltile .adm button{background:#0e100f;color:var(--ink)}
+.ltile .adm button{background:var(--accent-fg);color:var(--ink)}
 .nchip{background:var(--s2);border-color:var(--line2);color:var(--ink);border-radius:999px}
 .prev{border-radius:14px}
 
 /* Barras e faixas */
 .boardbar{border-bottom-color:var(--line)}
-.pedbar{border-color:rgba(10,228,72,.45);background:var(--brand-soft);border-radius:18px}
+.pedbar{border-color:rgba(var(--accent-rgb),.45);background:var(--brand-soft);border-radius:18px}
 .dbbanner,.dbBanner{border-radius:18px}
 .hist-item{border-radius:16px;background:var(--s2)}
-.hist-item.cur{border-color:rgba(10,228,72,.5);background:var(--brand-soft)}
+.hist-item.cur{border-color:rgba(var(--accent-rgb),.5);background:var(--brand-soft)}
 .ped-item{border-radius:16px;background:var(--s2)}
-.ped-tag{color:#0e100f}
+.ped-tag{color:var(--accent-fg)}
 .ped-warn{color:var(--orange)}
 .adminchip{border-radius:999px}
-.dbbanner.on .btn{color:#0e100f;border-color:rgba(14,16,15,.35);background:rgba(14,16,15,.06)}
+.dbbanner.on .btn{color:var(--accent-fg);border-color:rgba(14,15,20,.35);background:rgba(14,15,20,.06)}
 /* Logo “Gerador de Notícia” (branco) no topo */
 .top h1.logo{line-height:0}.top h1.logo img{height:34px;width:auto;display:block}
 @media(max-width:560px){.top h1.logo img{height:26px}}
